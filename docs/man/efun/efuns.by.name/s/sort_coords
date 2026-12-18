@@ -1,9 +1,0 @@
-sort_coords - sorts a set of points in terms of distance from an origin.
-
-mixed *sort_coords (int *, mixed *, int);
-
-Takes an origin, an array of points in the same space, and a number giving
-the number of dimensions of that space, with which all points must correspond.
-Returns the points in order of distance from the origin.
-
-See also: calc_distance, query_in_range.

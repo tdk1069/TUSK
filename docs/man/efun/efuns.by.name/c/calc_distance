@@ -1,9 +1,0 @@
-calc_distance - calculates the distance of a set of points from an origin.
-
-float *calc_distance (int *, mixed *, int);
-
-Takes an origin, an array of points in the same space, and a number giving
-the number of dimensions of that space.  Returns the array of distances of
-each point of the input from the origin.
-
-See also: sort_coords, query_in_range.

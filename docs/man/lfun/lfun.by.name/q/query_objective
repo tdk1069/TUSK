@@ -1,9 +1,0 @@
-Nightmare mudlib living lfun: query_objective()
-
-string query_objective()    { return objective(gender); }
-
-This returns the objective pronoun depending on the gender.
-TP->query_objective(); will return him, her or it.
-
-See also: objective(), query_possessive(), query_subjective() 
-Defined in /std/living/living.c

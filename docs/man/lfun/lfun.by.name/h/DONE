@@ -1,5 +1,0 @@
-Wed May  3 13:16:41 2006   Devon Fisher   (Moloch at c-68-51-119-52.hsd1.in.comcast.net)
-
-	* hit_player: Adjusted to reflect new method of handling damage types. 
-	Same for hit_player_as 
-

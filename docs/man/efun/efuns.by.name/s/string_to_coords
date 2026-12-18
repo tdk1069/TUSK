@@ -1,9 +1,0 @@
-string_to_coords - converts co-ordinate strings to arrays of ints.
-
-int *string_to_coords (string, ...);
-
-Takes a string of the form ".x.y.z", explodes it on "." and returns an array
-of the component numbers.  A second, optional, boolean argument (default 0)
-determines whether the numbers are reversed.
-
-See also: coords_to_string.
