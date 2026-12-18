@@ -1,0 +1,56 @@
+
+5) KEYS
+
+How to make a key:
+
+First off, you need to start out now with two basic lines of code.
+
+#include <std.h>
+inherit KEY;
+
+Then in 'create' there are a few functions specific to keys.
+
+set_key_id("drow_door_key");
+          /* This is very important. When you try to open a door   */
+          /* This is what the door checks to see if the key can    */
+          /* open the door! If it doesn't match, then the door     */
+          /* will remain shut! Don't forget to define set_id too!  */
+
+set_break_chance(x);
+set_wrong_break_chance(x);
+
+These are the chances of the key wearing if it is used in the right and wrong 
+locks respectively, expressed as a percentage. So you could have 
+set_wrong_break_chance(100); this means that the key would automatically snap if used in an incorrect lock.
+
+set_break_increment(x);
+set_wrong_break_increment(x);
+ 
+These define how much the chance of breaking rises each time the key is used. So if you had a key that has a break chance of 5, and a break increment of 10, the 
+next time it is used, the chance of breakage (well, wear really) will be 15, 
+then 25 etc.
+
+set_wears(x);
+
+When the 'break chance' comes up, the key doesn't automatically snap, but rather 'wears', printing a message to the player. How many times it can wear is set 
+here....after this number the key breaks (with another message) and is 
+destroyed. The default is once.
+
+set_break_message(string);
+set_wrong_break_message(string);
+
+These are the messages displayed to the player when the key is destroyed due to 
+wear. The message displayed depends on whether the wear was caused by use in the right or wrong lock.
+
+set_increment_message(string);
+set_wrong_increment_message(string);
+
+These messages are displayed when the items 'wears' but doesn't break. Again, 
+which they get depends on whether the wear is due to using the key in the right 
+lock or not.
+
+An example of a key:
+    %^GREEN%^/d/sea/shipwreck/obj/sailorkey.c
+
+
+

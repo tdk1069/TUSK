@@ -1,0 +1,16 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   hour()%^RESET%^
+
+int hour(int);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+
+Returns the hour part of the time parameter, according to mud time.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/time/time.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+query_night(), date(), day(), month(), year(), minutes(), season(),
+convert_time(), display_time(), short_time()
+
+Contact the Docs department with any errors in this document. 

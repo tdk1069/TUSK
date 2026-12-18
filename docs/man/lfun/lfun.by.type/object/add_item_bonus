@@ -1,0 +1,126 @@
+%^CYAN%^Elephant Mudlib Local Function:%^RESET%^   add_item_bonus()
+
+%^CYAN%^SYNTAX%^RESET%^
+
+int add_item_bonus(mixed type, mixed val, int who, function test,
+                   mixed message, function callback, string tag)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+The add_item_bonus function is a way to add and remove persistent_mods
+when certain item specific events occur. Initially these are wield/unwield
+and wear/remove. Without a system for doing so, a coder would have to write
+set_wear, set_unwield etc functions and then manually write the code. This
+can be quite a lot for an inexperienced Wizard, and there are certain errors
+that come up repeatedly.
+
+Add_item_bonus creates a way to take care of this with a single line in
+the create() function of the weapon or item of clothing.
+
+Note that item bonuses are NOT persistent. As all players remove/unwield all
+items on logout, persistence would add nothing here, even though it hooks
+into the persistent mods system itself to handle buff stacking.
+
+Any bonuses added via add_item_bonus are of type C_ITEM (see add_persistent_mod
+for more details).
+
+Add_item_bonus returns an int 'handle' which can be used with 
+remove_item_bonus. It is not necessary to do this in the VAST majority of
+cases, as the system handles adding/removing by default.
+
+%^YELLOW%^Type%^RESET%^
+The type variable sets the type of modification that is needed, and uses the 
+same format as for persistent_mods and buffs. Thus T_WC would change a 
+weapon class, T_HIT_RATE would improve the hit chance of the wielder etc. You
+can see a full list of available mods in /include/persistence.h
+
+As skill and stat bonuses form 90%+ of all item_bonuses a shorthand exists
+for these, and you can give the name of any valid skill or stat instead of a
+T_* value. Thus the following are both valid:
+
+add_item_bonus(T_HP,10);
+add_item_bonus("wisdom",2);
+
+%^YELLOW%^Val%^RESET%^
+This is the amount that you wish to modify the mod type by. Typically this
+is an int, but there are exceptions (T_PROPERTY, T_ARMOUR and T_RESISTANCE
+as examples, each of which takes a mappping). The format of the value is 
+exactly as per persistent_mods.
+
+Again a shorthand exists for stats and skills. Via a persistent mod you 
+would have to do:
+
+add_persistent_mod(T_STAT,(["strength":2])); or
+add_mod_stat((["strength":2]));
+
+While you can do exactly this with an item bonus, is is also permissable to
+do:
+
+add_item_bonus("strength",2);
+
+%^YELLOW%^Who%^RESET%^
+This and all following args are optional.
+
+If 'who' is not specified, the mod will be applied to the current player. If
+you wish to be explicit you can instead give 'BONUS_PLAYER' to state the 
+player gets the mod or 'BONUS_OBJECT' if you want the current object to get
+the mod. An example of the player getting it could be a strength bonus,
+whereas a wc bonus might apply to the object itself.
+
+%^YELLOW%^Test%^RESET%^
+If a test function is specified (and any such function must be a LOCAL 
+function, i.e. defined in the same object) then it will be called and the
+mod will only apply if it returns non-zero. The current player will be passed
+as an argument.
+
+%^YELLOW%^Message%^RESET%^
+A message can be displayed to the player on successful application of the mod
+if desired. There are 3 valid values for message:
+
+0:         No message is displayed, and normal wield/wear messages will be shown
+
+<string>:  In which case this string will be displayed on wield/wear, and the
+           default unwield/remove message will be displayed
+
+<array>:   In which case element 0 will be displayed on wield/wear and
+           element 1 on remove.
+
+In all cases other people in the room see a standard wield/remove etc message.
+
+%^YELLOW%^Callback%^RESET%^
+If a function pointer is passed (again to a LOCAL function), then this
+function will be called on mod removal (i.e. unwield, remove). The current
+player will again be passed. (Note: While we say 'current player' this will
+be the person actually doing the remove/unwield if this differs from TP, e.g.
+a pair of gloves being removed due a sever. The system correctly selects the 
+wearer not TP in this case)
+
+The callback cannot prevent the removal. 
+
+%^YELLOW%^Tag%^RESET%^
+It is possible to specify a tag which will be passed to and set within the
+persistent mod. This can then be queried if desired via normal mod handling
+functions. It is suggested to never remove mods manually as it will cause
+sync issues, and thus this is really only for optional testing if desired.
+
+%^CYAN%^EXAMPLES%^RESET%^
+
+add_item_bonus("attack",5);
+add_item_bonus(T_HP,10,BONUS_PLAYER);
+add_item_bonus(T_WC,2,BONUS_OBJECT);
+add_item_bonus("wisdom",2,BONUS_PLAYER,(: $1->query_class() == "cleric" :));
+add_item_bonus("wisdom",2,0,0,({"You feel really wise as you wear the ring!",
+                                "You feel your wisdom drain away as you "
+                                "remove the ring."}));
+add_item_bonus(T_RESISTANCE, ([DAMAGE_FIRE : -15]) ); // +15% Fire resistance
+
+%^CYAN%^SEE ALSO%^RESET%^
+remove_item_bonus
+add_persistent_mod
+remove_persistent_mod
+add_buff
+remove_buff
+
+%^CYAN%^LOCATION%^RESET%^
+/std/item_bonus.c
+
+Contact the Docs department with any errors in this document. 

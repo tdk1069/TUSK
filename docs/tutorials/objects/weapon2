@@ -1,0 +1,31 @@
+
+14) SOME OPTIONAL EXTRA FUNCTIONS
+
+There are a few more functions that, while not necessary, can be used
+to 'spice' up a weapon somewhat. (For 'spice up' read 'annoy players' :)
+These all go in the create() function.
+
+set_decay_rate(1000);
+         /* Weapons will decay regardless of whether               */
+         /* set_decay_rate is defined. Using this can allow you to */
+         /* cause a weapon to decay faster 'or' slower - but you   */
+         /* should have a good reason for the latter. For every    */
+         /* 1000 points of damage absorbed by armour hit by the    */        
+         /* weapon, the weapons' wc decays by one. Some weapons    */  
+         /* may be required by Balance to have high decay rates.   */
+         /* The more armour a enemy wears, the faster the weapon   */ 
+         /* will decay, due to impact and so on.                   */
+	 /* Setting it higher will make the weapon therefore wear  */
+	 /* more slowly, while a low decay rate makes for a very   */
+	 /* fast decay.                                            */
+
+set_skill_level(50);
+         /* This sets a minimum skill level for the weapon. Only a */
+         /* player with this skill or above in the weapon's type   */
+         /* will be able to wield it.                              */
+
+Weapons can be made to do specific types of damage. See the 
+tutorial on 'Damage Types' in the Advanced tutorials section.
+
+
+

@@ -1,0 +1,21 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   identify()%^RESET%^
+
+string identify(mixed);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Accepts a variable of any type, and returns a string that identifies
+that variable.  If it cannot figure out what type it is, it will 
+return "UNKNOWN".
+
+%^CYAN%^EXAMPLES%^RESET%^
+identify(this_player()) might return "OBJ(stab /std/wizard#1)".
+identify(100) returns "100".
+identify( (["a":1])["b"] ) returns "UNDEFINED".
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/mixed/identify.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+resolv_str(), to_float(), to_int()
+
+Contact the Docs department with any errors in this document. 

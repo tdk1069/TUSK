@@ -1,0 +1,19 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   nominative()%^RESET%^
+
+string nominative(mixed);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the third person nominative pronoun appropriate for the 
+gender of the object passed as an argument.
+
+%^CYAN%^EXAMPLES%^RESET%^
+nominative(find_player("stab")) returns "he".
+nominative("female") returns "she".
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/language/gender.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+possessive(), objective()
+
+Contact the Docs department with any errors in this document. 

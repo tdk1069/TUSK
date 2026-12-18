@@ -1,0 +1,21 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   abs()%^RESET%^
+
+int abs(mixed);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the absolute value of the input argument number (ie strips
+off any sign).
+
+This should be used in preference to the obsolete absolute_value().
+
+%^CYAN%^EXAMPLES%^RESET%^
+abs(134) returns 134.
+abs(-45) returns 45.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/misc/math.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+max(), min(), sign(), range()
+
+Contact the Docs department with any errors in this document. 

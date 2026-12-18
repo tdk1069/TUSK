@@ -1,0 +1,72 @@
+%^CYAN%^SYNTAX%^RESET%^
+
+  varargs string *parse_args (string arg_str, int parse_quotes)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+
+  parse_args will split a string up into tokens delimited by whitespace.  Lea-
+  ding and trailing whitespace are discarded.  Consecutive whitespace characters
+  are treated as a single space.
+
+  If the second argument is true, this function looks for backstrokes and single
+  quotes being used to escape spaces and tabs and splits the input string accor-
+  dingly.  Backstrokes escape spaces, tabs, single quotes and other backstrokes.
+  Unescaped backstrokes will be discarded even if the following character cannot
+  be escaped.
+
+  Returns an array of strings, unless there are unmatched quotes in the argument
+  string, in which case it returns zero.
+
+%^CYAN%^EXAMPLES%^RESET%^
+
+  parse_args ("a b")
+    returns ({ "a", "b" })
+
+  parse_args ("a  b  c	")
+    returns ({ "a", "b", "c" })
+
+  parse_args ("'a' \b")
+    returns ({ "'a'", "\b" })
+
+  parse_args ("a\ b", 1)
+    returns ({ "a b" })
+
+  parse_args ("'a b'", 1)
+    returns ({ "a b" })
+
+  parse_args ("a\\b", 1)
+    returns ({ "a\b" })
+
+  parse_args ("a\b", 1)
+    returns ({ "ab" })
+
+  parse_args ("a'b", 1)
+    returns 0
+
+  parse_args ("a\'b", 1)
+    returns ({ "a'b" })
+
+  parse_args ("a   b", 1)
+    returns ({ "a", "b" })
+
+  parse_args ("a\   b", 1)
+    returns ({ "a ", "b" })
+
+  parse_args ("'a   b'", 1)
+    returns ({ "a   b" })
+
+  parse_args ("one\ two 'three four'	five si'x' \'seven\'", 1)
+    returns ({ "one two", "three four", "five", "six", "'seven'" })
+
+%^CYAN%^LOCATION%^RESET%^
+
+  /adm/obj/sefun/interactives/parse_args.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+
+  getopt
+
+%^CYAN%^BUGS%^RESET%^
+
+  Contact the docs department about any errors in this document.
+  Contact the core department about any errors in this function.

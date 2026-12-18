@@ -1,0 +1,143 @@
+11) DAMAGE TYPES
+
+The basis of all combat on the mud is that players can use weapons, melee,
+magic, or miracles to damage other players or monsters. Much of this happens
+behind the scenes in long, tricky files that even Larnen struggles to 
+understand. What's important for you as a coder is that you can manipulate
+how damage is done or prevented. You can make flaming swords that slash
+people to bits while burning them terribly. You can make magical swords
+that deal no physical damage but inflict horrible magical wounds. You can
+make monsters that will never be harmed by a bladed weapon. You can make
+armour that makes the wearers immune to all weapons except for blunts (but
+good luck getting it approved!). The possibilities are endless!
+
+So, how does it all work? Well, first off, you must know that there are
+only certain types of damage that can be done. These all are listed in the
+file:
+    /include/damage_types.h
+
+There are four very basic types of damage:
+
+DAMAGE_MAGIC       - magical damage
+DAMAGE_PHYSICAL    - physical damage, ie an actual 'hit'
+DAMAGE_SPIRIT      - spiritual damage, such as an undeads chilling touch
+DAMAGE_MENTAL      - an attack directly to the mind or chi, as used by monks
+
+Any weapon or spell may use one of these four types of damage and only one.
+In addition, however, there are other types of damage that a weapon or 
+spell may do above or beyond these basic four:
+
+DAMAGE_FIRE          All forms of heat damage
+DAMAGE_COLD          All forms of water/cold damage
+DAMAGE_ELEC          All forms of air/electricity
+DAMAGE_PIERCE        Bows, stabbings etc
+DAMAGE_CRUSH         Maces, rockfalls etc
+DAMAGE_SLASH         Swords, claws etc
+DAMAGE_HOLY          Holy damage
+DAMAGE_UNHOLY        Unholy damage
+DAMAGE_ACID          Acid...duh
+DAMAGE_SILVER        Silver/silver coated weapons
+DAMAGE_IRON          Iron/iron coated weapons
+DAMAGE_ENERGY        Energy of a non-magic variety
+DAMAGE_BRONZE        Bronze/bronze coated weapons
+
+So, a Big Honkin' Orc Mace would most do DAMAGE_PHYSICAL and DAMAGE_CRUSH.
+A Magical Flaming Sword would do DAMAGE_MAGIC, DAMAGE_SLASH, and
+    DAMAGE_FIRE.
+
+All weapons do a certain type of damage by default. All will do
+DAMAGE_PHYSICAL. Beyond that, they fall into the following categories
+based on whatever you have put in "set_type()":
+     DAMAGE_SLASH        - swords, claws, whips, etc
+     DAMAGE_CRUSH        - maces, falling, melee etc
+     DAMAGE_PIERCE       - bows, needles, daggers etc
+
+Thus our Big Honkin' Orc Mace will do what it's supposed to by default.
+It's nothing more than a big chunk of metal, supposed to physically
+crush someone. A Flaming Sword, however, will NOT do what it's
+supposed to by default because all swords will do DAMAGE_PHYSICAL and
+DAMAGE_SLASH - but not DAMAGE_FIRE. So, to make your Flaming Sword work, 
+you'll have to manipulate the damage types. 
+
+Here's how.
+
+Before doing ANYTHING with damage types or resistances you must now add:
+
+#include <damage_types.h>
+
+This simply tells the weapon/spell/object to reference all of those damage
+types listed above. Since all weapons and monsters will come with a default
+damage type, you will only need to do anything when you want to do something 
+special. There are two ways to manipulate the way a weapon does damage. If
+you wish to simply add a damage type, you can use 'add_damage_type.' To our
+basic Sword, we can do:
+
+    add_damage_type(DAMAGE_FIRE);
+
+And we now have a Flaming Sword. If we wished later to remove this, we
+could simply use 'remove_damage_type()':
+
+    remove_damage_type(DAMAGE_FIRE);
+
+If we wanted to make this a very magical flaming sword (think a light 
+saber here - something that does ONLY magical burning sorts of damage),
+we would simply:
+
+     add_damage_type(DAMAGE_FIRE | DAMAGE_MAGIC);
+
+I can hear you saying 'wait, wait! But you said that any weapon must have only
+one of the four basic types of damage!' That's the beauty of it! Since a weapon
+only have one of the four basic damage types, when you did
+'add_magic_type(DAMAGE_MAGIC)', you automatically undid the physical damage
+that the weapon did. So, by doing 'add_damage_type(DAMAGE_MAGIC | DAMAGE_FIRE)',
+we have made our Magical Flaming Sword. This really is not something that should
+happen frequently - a sword that has been enchanted so that it burns people
+would likely still be an iron sword that has been enchanted. The damage,
+in other words, would be DAMAGE_PHYSICAL and DAMAGE_FIRE but not really
+DAMAGE_MAGIC.
+
+As you can see, the possibilities here are limitless. An Ice Mace?  Easy -
+create a normal mace and add_damage_type(DAMAGE_COLD). Etc.
+
+We noted above that there are two ways of manipulating damage. The second is
+quite simple as well: set_damage_type(). This will do exactly what it says - 
+it will set the damage type to whatever we specify. The difference between
+add_damage_type() and set_damage_type() is that set_damage_type() will override
+ALL damages that exist. So, if we have a Magical Flaming Sword, and in
+a special hit function, we do:
+    set_damage_type(DAMAGE_ACID)
+we would remove all damage types EXCEPT for DAMAGE_ACID. Obviously, we
+won't often use this. Its primary use would be to create a weapon that
+does 100% of one type of damage. A sword with set_damage_type(DAMAGE_ACID)
+would thus ONLY do acid damage. (Note: this will probably happen more
+often in spells, miracles, or specials. It's easy to imagine falling
+into an acid pit and taking damage that is only acid. It's much harder
+to imagine a sword that does acid damage without also doing physical
+damage).
+
+To add one more layer to all of this, weapons may also be made of a specific
+metal, and if so, they should do that sort of damage. This can be 
+particularly important. A werewolf, for instance, might take
+severe damage from a silver knife but not a bronze one. To make a 
+silver knife to slay the werewolf, we would do:
+    add_damage_type(DAMAGE_SILVER);
+Pretty easy really. Keep in mind, however, that a weapon may only have
+one metal type set: DAMAGE_SILVER, DAMAGE_BRONZE, or DAMAGE_IRON. The
+default for most metal weapons is DAMAGE_IRON.
+
+Querying if something does a specific damage type:
+
+To query is something does a specific damage type, do:
+
+    (query_damage_type() & DAMAGE_COLD)
+That would tell you if it does cold damage. To see if it does cold OR magic,
+do:
+
+    (query_damage_type() & (DAMAGE_COLD | DAMAGE_MAGIC))
+
+%^GREEN%^How does this work with armour?
+
+Normal armour will ONLY protect against things that contain DAMAGE_PHYSICAL.
+If you do not have this (which exists by default unless you explicitly
+remove it, or use set_damage_type) the attack passes straight through
+normal armour.

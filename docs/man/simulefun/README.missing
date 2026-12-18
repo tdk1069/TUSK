@@ -1,0 +1,39 @@
+The following simul-efuns exist but do not have man-pages
+
+  ansi
+  bits
+  comdesc
+  communications
+  dump_variable
+  economy
+  events
+  format_string
+  functionise
+  gender
+  glob2re
+  gradual
+  hilbert
+  idle
+  light
+  mask_array
+  math
+  messageclass
+  mud_info
+  overrides
+  pad_array
+  person
+  personal_log
+  positions
+  rebind
+  reorder
+  reverse_array
+  rfc822
+  rpath
+  security
+  singularize
+  slur
+  statemachine
+  substmapping
+  time
+
+- Azazel, 12.v.04.

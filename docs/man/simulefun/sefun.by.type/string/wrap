@@ -1,0 +1,17 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   wrap()%^RESET%^
+
+varargs string wrap(string str, int width);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Wraps the input string to the width specified so that lines aren't
+wider than the screens.  Not normally necessary as the message() efun
+does this automatically now, but occasionally useful when formatting
+information for output.  If no width is specified, it defaults to 80.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/wrap.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+arrange_string(), format_page(), sprintf()
+
+Contact the Docs department with any errors in this document. 

@@ -1,0 +1,15 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   strip_colours()%^RESET%^
+
+string strip_colours(string);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the input string with all colour sequences stripped out from
+it.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/centre.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+center()
+
+Contact the Docs department with any errors in this document. 

@@ -1,0 +1,56 @@
+16) MISCELLANEOUS
+
+This section contains some little, miscellaneous things that could be of use.
+
+-  Changing Descriptions.
+   Suppose you want a baker, who is busy baking bread in the 
+   morning and rests during the evening. If you wanted to have his
+   description change at different points during the day, or if a 
+   certain guild or alignment of player looked at him, then this is
+   possible by using 'COMBINE'. To find out more, have a look at
+   the following file for the basics:-
+
+   '/doc/coding/tutorials/rooms/rooms5' 
+
+   For more specific examples after you've read this file, look at:-
+
+   '/doc/coding/tutorials/advanced/combine'
+
+-  Monster Specific Actions.
+   You've coded a great monster and you want to give it a spell, or
+   a specific attack. The best way to do this, is to use add_actions()!
+   To find out the 'general' basics of how add_actions work, look at:-
+
+   '/doc/coding/tutorials/rooms/rooms3'
+
+   This lays down the general rules. For specific examples for monsters
+   and their actions and spells, take a look at:-
+
+   '/doc/coding/tutorials/advanced/actions'
+
+- Underwater Monsters
+  If you want your monsters to be able to move and breathe underwater, you
+  need to just #include <movecosts.h> and then add the following lines to
+  your create function:
+
+  set_move_mode(MOVE_SWIM);  // To make it swim by default; and
+  
+
+- Death 'shouts'. 
+  You can change the standard messages sent to all users when a 
+  player dies, by adding a function to your monster called 
+  'query_death_shout()'. It takes the player (remember players are
+  classed as 'objects'!) being killed as an argument (defined as 
+  'dead') , and then returns a STRING. It is this string that is 
+  printed instead. The following is an example:
+
+string query_death_shout(object dead)
+   {
+   return dead->query_cap_name()+" gets horribly maimed and eaten " 
+                "by the Great Demon!";
+   }
+
+
+Larnen 31/08/94
+
+Updated by Thom - 11th Jan '98

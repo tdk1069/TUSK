@@ -1,0 +1,21 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   log_file()%^RESET%^
+
+void log_file(string file, mixed what);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+This logs the argument "what" into the file specified in the argument
+"file" in the mud's log directory.
+
+Any object may log into the mud's insecure directories, such as the
+reports directory, but some (such as the security log) require the
+object to possess UID_ROOT or UID_LOG.
+
+%^CYAN%^EXAMPLES%^RESET%^
+log_file("players/enter",this_player()->query_name()+" (enter)\n");
+This will log the fact that the player entered the mud into the
+file in /log/players/enter, assuming that /log is the log directory.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/file/log_file.c
+
+Contact the Docs department with any errors in this document. 

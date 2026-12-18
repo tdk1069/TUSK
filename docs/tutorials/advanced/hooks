@@ -1,0 +1,109 @@
+9) HOOKS AND HOW TO USE THEM
+
+Hooks are a mechanism to cause an event to occur under a certain set of
+conditions in an object you cannot directly modify. For example, suppose you
+want something to happen if a player wields a specific sword. Youd put some
+code into the sword, right? But what if you want something to occur when
+they wield ANY sword? You would need to add code into /std/weapon, which
+wouldn't be practical. Likewise, if you want something to happen every time
+a player moves, you'd have to modify the player code, and that would only
+happen if it was a hugely important effect.
+
+So what we need is a way to 'hook into' certain common actions (wielding,
+moving, attacking etc) in a way that we can cause code to run when this
+happens, and we need to be able to add and remove them dynamically, without
+recoding anything. Enter hooks stage left.
+
+When you register a hook against an action, your hook will get called everytime
+that action occurs. Depending on the hook you can prevent the action from
+occuring, or just let you know it has happenned.
+
+Each set of hooks has its own add and query commands. Thus to add an
+'attack' hook to the current player, which calls function 'f' you would do:
+
+    TP->add_hook_attack(f);
+
+And to see what attack hooks exist:
+
+    TP->query_hook_attack();
+
+You can specify the function to call either as a function variable (as per
+the above) or in the (: func :) format you may be more familiar with.
+
+There are a number of hooks that you can use, which I will specify below:
+
+Hook Name:       Attack
+When Called:     When someone tries to attack something
+Prevent Action:  Yes. Return non-zero for it to exit quietly
+Arguments:       The creature being attacked
+
+Hook Name:       Attacked
+When Called:     When someone is under attack
+Prevent Action:  Yes. Return a string to print it. Or an int for default.
+Arguments:       The person doing the attack
+
+Hook Name:       Kill
+When Called:     When someone has killed something
+Prevent Action:  No
+Arguments:       The object that has been killed (prior to it actually dying)
+
+Hook Name:       Move
+When Called:     When someone tries to move
+Prevent Action:  Yes. Return non-zero to prevent move.
+Arguments:       The destination being moved to (string or object)
+
+Hook Name:       Postmove
+When Called:     When someone has moved.
+Prevent Action:  No.
+Arguments:       None.
+
+Hook Name:       Prewield
+When Called:     When someone tries to wield any object
+Prevent Action:  Yes. Cannot assume that wield will be successful though.
+Arguments:       The object being wielded
+
+Hook Name:       Postwield
+When Called:     When someone has wielded any object
+Prevent Action:  No. Can assume wield has been successful
+Arguments:       The object being wielded
+
+Hook Name:       Unwield
+When Called:     When someone has unwielded any object
+Prevent Action:  No. Unwield will always succeed
+Arguments:       The object being unwielded
+
+The function will get called with the actual hook as the first
+argument and the argument listed above after this. This is so you can
+remove the hook if you wish. Eg:
+
+    TP->add_hook_move( (: wibble :) );
+
+Will result in:
+
+int wibble(function f, mixed dest)
+
+being called. You coudl then remove the hook (if you no longer need it after
+this call) by doing:
+
+    TP->remove_hook_move(f);
+
+Finally you can add additional arguments to the hook in the normal way (you
+HAVE read /doc/coding/lpc/types/function, yes?). For eg:
+
+    TP->add_hook_move( (: wibble, TP :) );
+
+To pass TP as well. Dont forget though that local variables are not valid
+in function pointers, so if you wishd to pass the local variable 'x' (global
+variables are fine) then youd need to do $(x), ie:
+
+    TP->add_hook_move( (: wibble, $(x) :) );
+
+Generally speaking due to the complexities of working with function pointers
+and the need to understand what they are and how they work, I would avoid
+using hooks too much unless a) you understand function pointers back to
+front and b) there is no other way to get the effect you want.
+
+All in all though, hooks add flexibility to the effects you can implement as
+a coder.
+
+Written by: Larnen (November 2005)

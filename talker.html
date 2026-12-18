@@ -53,6 +53,7 @@
 <div class="container">
     <div class="editor" id="editor">
         <h2>Dialogue Editor</h2>
+        <p style="color:#666; font-size:0.85em; margin-top:-10px;">Tip: conversations can now be edited directly in the World Builder's monster editor (Conversation section) and are exported with the monster.</p>
         <div id="states-container"></div>
         <button class="btn-add-state" onclick="addState()">+ Add New Page (State)</button>
     </div>
@@ -173,8 +174,13 @@
     }
 
     function removeState(index) {
-        if(confirm("Delete this page? This will shift index numbers for pages below it.")) {
+        if(confirm("Delete this page? Options that went to it will exit the conversation instead.")) {
             states.splice(index, 1);
+            // Pages after the deleted one are renumbered: keep every "Goes To" pointing at the same page.
+            states.forEach(s => s.options.forEach(o => {
+                if (o.target === index) o.target = -1;
+                else if (o.target > index) o.target--;
+            }));
             render();
         }
     }
@@ -196,21 +202,22 @@
 
     function escapeHtml(text) {
         if (!text) return "";
-        return text.replace(/"/g, "&quot;");
+        return String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
     function generateCode() {
-        let code = `int set_up_talk()\n{\n    set_talk(({\n`;
+        let code = `// In the monster file:\n//   inherit TALKER;\n//   inherit MONSTER;\n//   int set_up_talk();\n// and in create():\n//   set_pre_talk_fun((: set_up_talk :));\n\nint set_up_talk()\n{\n    set_talk(({\n`;
         states.forEach((state, i) => {
             code += `        // Page ${i}\n        ({\n`;
             state.options.forEach(opt => {
-                const safePlayer = opt.player ? opt.player.replace(/"/g, '\\"') : "";
-                const safeNPC = opt.npc ? opt.npc.replace(/"/g, '\\"') : "";
+                const lpc = t => (t || "").replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+                const safePlayer = lpc(opt.player);
+                const safeNPC = lpc(opt.npc);
                 code += `            ({ "${safePlayer}",\n               "${safeNPC}", ${opt.target} }),\n`;
             });
             code += `        }),\n`;
         });
-        code += `    }));\n}`;
+        code += `    }));\n    return 1;\n}`;
         output.value = code;
     }
 

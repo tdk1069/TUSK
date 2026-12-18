@@ -1,0 +1,19 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   one_of()%^RESET%^
+
+mixed one_of(mixed *);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Accepts an array of any type and returns a randomly chosen element
+from that array.
+
+%^CYAN%^EXAMPLES%^RESET%^
+one_of(({1,2,3})) can return either 1, 2 or 3
+one_of(({"fish",4,8.4,this_player()})) might return "fish".
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/misc/one_of.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+shuffle_array()
+
+Contact the Docs department with any errors in this document. 

@@ -1,0 +1,95 @@
+
+8) SENSES AND SEARCHES
+
+There are a few commands that are automatically present in every 
+room. The three that we will deal with here are 'search', 'smell', 
+and 'listen'. Others exist, such as 'hide', but these are of little 
+use to us as a designer. Typing simply 'help hide' can give you all 
+you need to know about such a command.
+
+Normally, when you search, you get the message 'You find nothing 
+special.' What if searching a box should give the player a clue? 
+You could do this using the command 'set_search'. There are two 
+forms of this command, both of which, like set_smell and set_listen 
+that follow, would normally go in the create() function:
+
+set_search("box","You find a scrap of blue paper in the box."); and
+set_search("bin", (: "search_function" :) );
+
+The first case makes it so that whenever the player types 'search 
+box', he receives the message 'You find a scrap of blue paper in 
+the box.' If you would like the player to get a message upon typing 
+just 'search' on its own, you would switch 'box' to '""'. An 
+example would be:
+
+set_search("","You find tracks in the grass");
+
+Thus if the player types 'search' he sees 'You find tracks in the grass.'
+
+The second form uses our friend the function pointer. When the 
+player types 'search bin', the function 'search_function' in 
+the current object is called. The function can do all sorts of 
+things, like bringing into existence the piece of paper in our 
+example, which the player can then pick up and read.  If you are
+unclear about how function pointers work, refer to the tutorial about
+them in the Advanced section of the documentation.
+
+Set_smell and set_listen are almost identical to set_search. The 
+only big significant difference is that set_smell("","blah") and 
+set_listen("","blah) work like set_search("","blah), while 
+set_smell("default","blah") would give a string printed 
+automatically. i.e. you ALWAYS smell a 'default' smell, but need 
+to type 'smell' before you can small a '""' one.
+
+They can take the forms:
+
+set_smell("default","There's a strong smell in here!");
+set_smell("cat","Yes, it's the cat!");
+set_smell("","Sniff, sniff");
+set_listen("default","You hear the crashing of waves on the distant "
+           "shore.");
+set_listen("","You listen carefully.");
+set_listen("waves", (: "hear_waves" :) );
+
+An example of 'hear_waves' could be as shown below. The str passed 
+to the function is the thing that is being listened to, int this 
+case 'waves'. This may seem pointless, but it allows several 
+smells/listens to be done in one function, it being able to sort 
+out which is required from the passed str:
+
+string hear_waves(string str)
+{
+    if(this_player()->query_race != "elf")
+       return "The waves crash against a distant shore.";
+    else 
+       return "Your keen hearing picks out a murmuring voice,"
+              "almost drowned out by the sound of the water.";
+}
+
+Thus only an elf can hear the murmuring voice.
+
+There are two main differences between set_search and the latter two 
+functions:
+
+- Default listens and smells automatically show up when a player
+  enters or looks in a room. This allows for a non-visual
+  description of a room even though it may be totally dark. Maybe a 
+  player can escape the maze by following his nose? This is a great 
+  feature that should be used as much as possible! Default searches 
+  are like '""' listens and smells, while default listens and 
+  smells are printed without the player having to type 'smell' 
+  or 'listen'.
+
+- The functions called by the function pointer in set_smell and
+  set_listen return a string to be printed. Functions called from  
+  set_search do not return a string. Any printed text must be done 
+  within the called function in a set_search.
+
+Examples:
+
+set_search()
+    %^GREEN%^/d/underdark/drow/crypt/rooms/og_room.c%^RESET%^ (returns a string)
+    %^GREEN%^/d/outlands/lizardmen/rooms/swamp21.c%^RESET%^ (function pointer)
+
+set_listen() and set_smell()
+    %^GREEN%^/d/outlands/lizardmen/rooms/swamp1.c %^RESET%^

@@ -1,0 +1,9 @@
+coords_to_string - takes an array of ints and returns a co-ordinate string.
+
+string coords_to_string (int *, ...);
+
+Takes an array of numbers, and returns a string comprising the elements of
+the array delimited by ".".  A second, optional, boolean argument (default 0)
+determines whether the numbers are reversed.
+
+See also: string_to_coords.

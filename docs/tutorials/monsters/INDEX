@@ -1,0 +1,38 @@
+Greetings and welcome to this tutorial on how to build monsters. This
+is probably the most used, because every Wizard wants to have players
+die at the hands (or claws) of their fiendish monsters. What follows 
+is a basic introduction in how to create monsters, followed by more
+advanced monsters - so enjoy!                          
+
+                          MONSTER TUTORIAL
+                          ================
+
+1)  Basic Monsters
+2)  More Advanced Functions
+3)  Intelligent Monsters
+4)  Monsters That Follow
+5)  Monsters In Teams
+6)  Resistance And Immunities
+7)  Non-Standard Body Types
+8)  Death Functions
+9)  Monsters With Attached Commands
+10) Roaming Monsters
+11) Monsters and Movemodes
+12) Waiters and Barkeepers
+13) Shopkeepers
+14) Undead
+15) Horses
+16) Miscellaneous
+
+Remember! As you progress down the chapters, it becomes more complex,
+but more interesting too :)
+
+Also make sure you read the Approval Tips in /doc/coding/approval about how
+to decide what level your monsters should be, what treasure/kit they should
+have etc!
+
+Thom - 15th Jan '98
+Updated - Leefuss 12/02
+Update - Larnen 9/04
+
+Please mail docs with any changes or suggestions.

@@ -1,0 +1,22 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   recurse_dir()%^RESET%^
+
+string *recurse_dir(string *dirs);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Accepts an array of directories, and recurses down each of these
+and returns a list of files that were found in those directories.
+
+Take care when using this simul_efun, as passing arguments such
+as "/" will result in it recursing through thousands of files and
+cause significant lag, as well as possibly bugging.
+
+%^CYAN%^EXAMPLES%^RESET%^
+recurse_dir(({"/adm/obj","/adm/db"}))
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/file/recurse_dir.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+glob()
+
+Contact the Docs department with any errors in this document. 

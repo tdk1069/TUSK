@@ -1,0 +1,15 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   mud_currencies()%^RESET%^
+
+string *mud_currencies()
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns an array of strings containing the currently valid currencies
+that may be used in transactions on the mud.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/misc/economy.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+currency_rate(), exchange_value(), currency_inflation(), currency_weight(),
+
+Contact the Docs department with any errors in this document. 

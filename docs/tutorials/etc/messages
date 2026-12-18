@@ -1,0 +1,77 @@
+                                MESSAGE CLASSES
+                                ===============
+
+Elephant Mud now uses the efun 'message' to display messages to the players'
+screen. If you still use 'write', 'say' and the like, these are now
+simul-efuns that convert what you have sent into 'message' format. Using
+message() is more versatile, and quicker, so use it wherever possible!
+
+The great thing about message() is that messages can now be sent as a member
+of a certain 'class'. You can then block certain classes. As an example,
+if we have:
+
+message("my_combat","You hit the Orc.",this_player());
+
+It sends the message "You hit the Orc" to the current player as a class
+'my_combat' message. Whereas:
+
+message("other_combat","The Orc hits you.",this_player());
+
+Is obviously of class 'other_combat'. So - suppose the player doesnt really
+want to see all the 'The Orc hits you' types messages, but still wants to 
+see HIS combat messages (eg 'You hit the Orc'), he can achieve this by
+just disabling class 'other_combat'. It is very rare that you will need to
+enable/disable classes, so see an Admin about this. 
+
+Its obviously important, then, that you know what class you should put 
+messages into, since otherwise they may not appear when they should. Suppose
+for example, you have a wand that does damage. Well, an attack from another
+player should be under 'other_combat'. If you did:
+
+message("tell","Fred zaps you with the wand!",the_target);
+
+Then we could get into trouble! What if the target has blocked tells? He
+wont see that he is under attack! Below, then, we list the available message
+classes and what to use them for:
+
+Class Name      Used For
+----------------+-------------------------------------------------------
+info            | Information, like lists, menus, etc.
+more            | Information being sent out a page at a time.
+prompt          | Prompts.
+help            | For help information
+talk            | Local communications like say, whipser, etc.
+tell            | Remote communication like tell (not including channels)
+warmage         | A class/guild lines' class is the name of the class/guild 
+environment     | An event happening in the environment, like the sun setting
+my_action       | Text describing an action I have taken
+other_action    | Text describing an action others have taken
+my_combat       | Combative actions taken by the player
+other_combat    | Combative actions taken by another
+system          | Wizard command output, like ls, etc.
+shout           | Text being displayed to all users
+broadcast       | Same as shout, except that it cannot be blocked by codeblock
+smell           | Text describing area olfactory input
+listen          | Text describing area auditory input
+room_description| Text describing area visual iinput
+room_exits      | Text describing room exits
+living_item     | Text describing a living item
+inanimate_item  | Text describing non-living items
+---------------------------------------------------------------------------
+
+The ones that you will be mainly using are:
+my_action, other_action, my_combat, other_combat, info, talk, tell,
+environment and shout.
+
+The following must only be used in the user object:
+room_description, room_exits, living_item, inanimate_item 
+
+The following message classes cannot be blocked:
+broadcast, info, more, room_description, room_exits, smell, listen, system,
+prompt, inanimate_item, living_item
+
+All text is wrapped automatically EXCEPT in the following situations:
+
+- If the message class starts with "N".  Example: "Ninfo"
+- If you use the efuns: printf() or notify_fail()
+- If the message is of class "prompt".

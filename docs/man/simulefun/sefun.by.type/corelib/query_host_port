@@ -1,0 +1,16 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   query_host_port()%^RESET%^
+
+int query_host_port();
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the port number the mud is configured for.  This should
+be used in preference to hard-coding the number in code, to
+ensure portability if it should ever be changed.
+
+%^CYAN%^LOCATION
+/adm/obj/sefun/corelib/mud_info.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+version(), architecture(), mud_name(), mudlib_version(), server(), mudlib()
+
+Contact the Docs department with any errors in this document. 

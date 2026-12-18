@@ -1,0 +1,50 @@
+The various domians on Elephant Mud should each accept different currencies.
+For example, the main town takes silver pieces as standard, as does the newbie
+domain. The other legal currencies are:
+
+Platinum (worth 200 silver)
+Gold     (worth 20 silver)
+Electrum (worth 10 silver)
+Silver
+Copper   (worth 1/10th of a silver).
+
+Platinum coins will be rare indeed! This is change from the normal use of
+Gold as the base currency, since otherwise we need HUGE quantities of copper
+and silver for even the smallest purchases! ( I once saw a pub changing
+about 16000 copper for a coffee!).
+
+The mud works in SILVER. When you do set_value(20) in an object, you are
+saying that it is worth 20 SILVER pieces. You dont need to worry about the
+exchange rates or anything. Pubs, shops and banks will work them out
+automatically depending on the curreny that they are using. See the file
+on shops and pubs for how to set the curreny that they will accept.
+
+To give a monster money, you should do something like:
+
+monster->add_money("gold",2);
+
+This obviously giving the monster 2 gold coins, which will be seen when it 
+dies. This is better than creating a pile of coins on the monster. After all
+when you look at a player you dont see how much SHE is carrying, so why 
+should monsters be different!
+
+Inflation is a BIG problem on a mud. People soon start lugging about hundreds
+of thousands of coins. For this reason, wizards must STRICTLY adhere to
+the document on money in the /doc/approval/balance directory or be SHOT!
+We may introduce a dynamic exchange rate, much like that in real life. ie if
+there are huge piles of gold in circulation, the value of gold will begin
+to drop. People start getting less for their money, so they switch to 
+another currency, say copper. As lots of gold goes OUT of circulation, its
+value rises again, while that of copper plummets. This should encourage 
+players to not all use the same currency. We may even get people playing
+the Mud Stock Market! (*sheesh*).
+
+
+*TEMPORARY NOTE* The change to silver hasnt taken place yet. When it does, 
+we will 'do something' to the bank accounts. Youll have plenty of warning, so
+there is NO excuse for your area no conforming to the money balance docs at
+that point. We must all be sure our areas are balanced (me too!) or itll
+just fail to work!
+
+Larnen
+

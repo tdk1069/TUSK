@@ -2,146 +2,118 @@
 
 ### 1️⃣ Creating and Navigating Rooms
 
-* The project starts with a **single room** at Z-level 0.
-* Use the **compass overlay** to *dig* new rooms:
+* A new project starts with a **single room** ("The Start") at level 0. The start room is marked with a yellow dot and is where reachability checks begin.
+* **Dig** with the compass, the **arrow keys**, or the **numpad** (7/9/1/3 for diagonals). **PgUp / PgDn** dig up and down.
+* Moving in a direction **follows an existing exit** if the room has one; otherwise it digs:
+  * links to a room already sitting in that grid cell, or
+  * creates a new room there (it inherits terrain and light from the room you came from).
+* **Shift + direction** digs a **copy** of the current room — handy for corridors and forests.
+* Tick **Name rooms as I dig** on the compass to jump straight to the name field after each new room (press Enter or Esc to return to the map).
+* **Double-click** empty map space to create an unlinked room; **Shift-drag** from one room onto another to link them.
+* **Drag** rooms to tidy the map. Exit names never change when you move rooms.
 
-  * Cardinal & diagonal directions: **N, NE, E, SE, S, SW, W, NW**
-  * Vertical movement: **UP** and **DOWN**
-* Digging in a direction will:
+### 2️⃣ Levels
 
-  * Create a new room if one doesn’t exist
-  * Automatically link the rooms with exits
-  * Move you into the newly created (or existing) room
+* The compass shows **◀ Level N ▶**. Use it (or `[` and `]`) to view any level, including empty ones.
+* Rooms on the level below appear as faint dotted outlines, to help line up stairs and shafts.
+* ▲ / ▼ inside a room mean it has an exit to a higher / lower level.
 
-Click any room on the map to make it the **active room**.
+### 3️⃣ Editing the Active Room
 
----
+The **Room** tab always shows the selected room.
 
-### 2️⃣ Editing the Active Room
+* **Room Name** → `set_short`, **Room Description** → `set_long`
+* Terrain, path, light, night light, combat modifier, ceiling height, unpickable doors
+* **File Name** (optional): pins the room's `.c` name. Left blank it is generated from the room name.
+* **Senses & Details** → `set_items`, `set_listen`, `set_smell`, `set_search` (keywords are comma separated)
+* **Special features**: atmospheric messages, fishing, stable
+* **Comments** are written at the top of the room file
+* **Copy Room / Paste Room** (Ctrl+C / Ctrl+V) copy everything except position and file name
 
-The **Room** tab always applies to the currently selected room.
+### 3½ Description Variations (DAYCHANGE & friends)
 
-You can edit:
+Descriptions can change with the time of day, the season, or who is looking — the mudlib's `comdesc.h` macros.
 
-* **Room Name** → exported as `set_short`
-* **Room Description** → exported as `set_long`
-* **Room Details** → exported as `set_items`
+* Put the cursor where the changing text should go and click one of the **Vary:** buttons above the description:
+  * **☀ Time** — Night / Dawn / Day / Dusk (`DAYCHANGE`)
+  * **❄ Season** — Winter / Spring / Summer / Autumn (`SEASONCHANGE`)
+  * **⚖ Align** — Good / Neutral / Evil (`ALIGNCHANGE`; neutral is -200 to 200)
+  * **⚔ Class** / **♟ Race** — text for particular classes or races, plus a default for everyone else (`CLASSCHANGE`, `RACECHANGE`)
+* Fill in the versions and click **Insert**. A marker such as `[[Time 1]]` appears in your text; everything else stays plain text.
+* Leave a version empty to show nothing at that time — no stray double spaces are left behind.
+* Click a chip under the description (or double-click a marker) to edit it; **✕** removes it.
+* **Preview as a player sees it** shows the finished text for any combination you pick.
+* The same buttons are in the **Senses & Details** editor (so `look flowers` can change with the seasons) and on monster and object long descriptions.
+* **☀ Light changes with time of day** (under Light Level) exports `set_light(DAYCHANGE(night, dawn, day, dusk))`.
 
-Room details represent things players can `look at` (e.g. signs, furniture, markings).
+On export the description becomes `set_long(COMBINE(({ ... })))` and `#include <comdesc.h>` is added to that room only. Markers can be moved or copied around the text freely; **Check Area** flags any marker whose variation was deleted.
 
----
+### 4️⃣ Exits & Doors
 
-### 3️⃣ Objects
+Each exit row shows its direction, destination (click to go there), and buttons for **Door**, **✎ edit** and **✕ remove**.
 
-Objects are managed in two layers:
+* **+ Add Exit** links to any room on any level with any direction word (`enter`, `climb`, `portal`…).
+* Leave the **return direction** empty for a **one-way** exit. Rooms that can be entered one-way but have no exit back list it as an "in" row.
+* A ⚠ next to a direction means the room has two exits with that name.
+* See **DOORS.md** for doors and keys.
 
-#### Global Object Library
+### 5️⃣ Objects
 
-* Defined once
-* Reusable across multiple rooms
-* Edited in the **Obj** tab
+Objects live in a **global library** (Obj tab) and are placed into rooms or monster inventories.
 
-Supported types:
+* Types: simple, key, weapon, armour, clothing, container / bag
+* The **ID** field is comma separated; the first word is the object's name and file name
+* The list shows how often each object is used; **⧉** duplicates, **✕** deletes (and removes it everywhere after asking)
+* Use the filter box when the library gets long
 
-* Simple objects
-* Weapons (with weapon type)
-* Armour (cloth, leather, mail, plate)
+### 6️⃣ Monsters
 
-#### Room Contents
+Monsters also live in a **global library** (Mon tab) and are placed into rooms.
 
-* Add objects from the library into the current room
-* Objects placed in rooms are exported with `add_object()`
+* ID, short / long description, level adjustment, **gender**, race, class, alignment, mount flag
+* **Inventory**: worn and wielded automatically on load
+* **Class skills**: pick from the class's skill list (changing class asks before clearing them)
+* **Combat mechanics**: add, **✎ edit** or remove; blank cooldown means 2s, blank priority means 1, and 0 is kept as 0
+* **Chatter**: in- and out-of-combat lines
+* **Conversation (set_talk)**: pages of player options, NPC responses and "goes to" targets. Players start it with `talk to <name>`. Put several commands on separate lines (e.g. `smile` then `say Hello!`) and the NPC does them in order. Deleting a page keeps other targets pointing at the right pages. A monster with a conversation is exported as a talker (`inherit TALKER;`, `set_pre_talk_fun((: set_up_talk :));`).
 
----
+### 7️⃣ Dialogs
 
-### 4️⃣ Monsters
+Changes in a dialog show up immediately, but **Cancel**, **Esc**, **×** or clicking outside the dialog undo everything done in it (asking first if anything changed). **Save Changes** keeps them.
 
-Monsters are **room-specific**.
+### 8️⃣ Saving, Undo and Export
 
-For each monster you can define:
-
-* ID name and short description
-* Race, class, gender
-* Level (relative to area base level)
-* Alignment (slider with descriptive labels)
-* Inventory / loot
-
-On export:
-
-* Monsters automatically wear and wield gear
-* Duplicate monster definitions are reused where possible
-
----
-
-### 5️⃣ Saving and Loading Projects
-
-Use the **File** tab to:
-
-* Save the entire project as a JSON file
-* Reload a project later
-* Share projects between machines
-
-All data is stored client-side.
-
----
-
-## 🗺️ Map Symbols & Visual Indicators
-
-Each room is represented as a square on the map.
-
-### Room Colors
-
-* **Orange** — Active room
-* **Blue-grey** — Inactive room on the current Z-level
-
-Rooms on other Z-levels are hidden.
+* Every change is **autosaved in your browser**, and your last session is restored when you reopen the page.
+* **Ctrl+Z / Ctrl+Y** undo and redo (also on the compass).
+* **Save Project (JSON)** / Ctrl+S downloads a portable project file. The File tab shows ● when there are changes not yet saved to a file, and the browser warns before you close the tab.
+* **LPC** tab: live preview of the generated code for any room, object or monster.
+* **Check Area** lists probable mistakes. **Export .zip** runs the same check first and lets you export anyway.
 
 ---
 
-### Connection Lines
+## 🗺️ Map Symbols
 
-* Lines between rooms represent exits
-* Only exits on the **current Z-level** are drawn as lines
+| Symbol | Meaning |
+| --- | --- |
+| Orange square | Selected room |
+| Blue-grey square | Other room on this level |
+| Dotted outline | Room on the level below |
+| 🟡 dot (top-left) | Start room |
+| 🟣 dot (top-right) | Monsters present |
+| 🟢 dot (bottom-right) | Objects present |
+| 🔵 dot (bottom-left) | Details / senses present |
+| ▲ / ▼ | Exit up / down |
+| Small square on a line | Door (red locked, orange closed, grey open) |
+| Orange arrow on a line | One-way exit |
+| Dashed purple line | Custom-named exit |
 
-Vertical exits are shown using arrows instead.
+## ⌨️ Shortcuts
 
----
+Press **?** in the builder for the full list.
 
-### Z-Level Indicators
+## 🧠 Tips
 
-Inside each room square:
-
-* ▲ Arrow — Room has an **UP** exit
-* ▼ Arrow — Room has a **DOWN** exit
-
-These indicate vertical links even when the destination room is on another level.
-
----
-
-### Corner Dots (Room Contents)
-
-Small colored dots indicate room contents at a glance:
-
-| Dot Color | Meaning                            |
-| --------- | ---------------------------------- |
-| 🟣 Purple | Monsters present                   |
-| 🟢 Green  | Objects present                    |
-| 🔵 Blue   | Room details (`set_items`) present |
-
-Dots appear on the room’s corners to avoid covering the room itself.
-
----
-
-### Camera Controls
-
-* **Click and drag empty space** to pan the map
-* The active room stays centered logically but the camera is free-moving
-
----
-
-## 🧠 Tips & Best Practices
-
-* Use **diagonal rooms sparingly** unless your mudlib supports them
-* Name rooms early to avoid duplicate filenames
-* Keep object ID names short and lowercase
-* Let the base level do the scaling work — don’t over-tune monsters
+* Name rooms early (or tick *Name rooms as I dig*)
+* Keep IDs short and lowercase
+* Let the base level do the scaling — don't over-tune monsters
+* Run **Check Area** before exporting

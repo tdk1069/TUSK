@@ -1,0 +1,21 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   pluralize_short()%^RESET%^
+
+string pluralize_short(string);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Accepts the short description for an object, and returns the correct
+plural form of the description, stripping away articles and so on to
+make it grammatically correct.
+
+%^CYAN%^EXAMPLES%^RESET%^
+pluralize_short("a huge broadsword") returns "huge broadswords".
+pluralize_short("fluffy sheep") returns "fluffy sheep".
+pluralize_short("an old woman") returns "old women".
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/language/consolidate.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+pluralize(), consolidate(), query_string_numbers()
+
+Contact the Docs department with any errors in this document. 

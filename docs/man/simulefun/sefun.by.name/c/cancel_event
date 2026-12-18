@@ -1,0 +1,20 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   cancel_event()%^RESET%^
+
+varargs int cancel_event(object ob, int id);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+If "id" is not specified, then this cancels ALL pending events for
+the specified object, and if "id" is the id of one of the events in the 
+queue then this cancels that particular event only.  Simply calling 
+this function without any parameters would cancel all the events in
+the current object.
+
+This returns an integer containing the number of events cancelled.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/time/events.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+event(), event_with_ob(), event_pending()
+
+Contact the Docs department with any errors in this document. 

@@ -1,0 +1,10 @@
+get_connected - returns points from an array which are connected to an origin.
+
+mixed *get_connected (int *, mixed *, int);
+
+Takes an origin, an array of points in the same space, and a number giving
+the number of dimensions of that space, with which all points must correspond.
+Returns the points of the input which are directly connected (recursively
+adjacent) to the origin.
+
+See also: get_adjacent, group_coords.

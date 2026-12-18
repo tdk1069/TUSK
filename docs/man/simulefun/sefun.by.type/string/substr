@@ -1,0 +1,20 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   substr()%^RESET%^
+
+string substr(string str, string match, string replace);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Recursively replaces all occurences of the match parameter with the
+replace parameter in the input string str, and returns the result.
+
+Very similar to replace_string(), and exists for backward compatibility.
+
+%^CYAN%^EXAMPLES%^RESET%^
+substr("run Fido run!","run","die") returns "die Fido die!".
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/substr.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+replace_string()
+
+Contact the Docs department with any errors in this document. 

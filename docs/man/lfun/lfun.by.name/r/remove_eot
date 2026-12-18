@@ -1,0 +1,23 @@
+%^CYAN%^Elephant Mudlib Local Function:%^RESET%^   remove_eot()
+
+%^CYAN%^SYNTAX%^RESET%^
+
+void remove_eot(int handle)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Removes an Effect over Time. It is called with the handle of the EoT in 
+question and causes it to immediately be removed from the target.
+
+%^CYAN%^EXAMPLES%^RESET%^
+remove_eot(4574)
+
+%^CYAN%^SEE ALSO%^RESET%^
+add_eot
+add_buff
+remove_buff
+
+
+%^CYAN%^LOCATION%^RESET%^
+/std/persistence.c
+
+Contact the Docs department with any errors in this document. 

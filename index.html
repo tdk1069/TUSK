@@ -2,67 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>MUD World Builder Pro v8.8</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-    <style>
-        :root { --bg: #0f0f0f; --panel: #1a1a1a; --accent: #4a90e2; --text: #e0e0e0; --border: #333; --danger: #c0392b; --success: #27ae60; --modal-bg: #222; }
-        body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; display: flex; height: 100vh; overflow: hidden; }
-        
-        /* Sidebar */
-        #sidebar { width: 380px; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 10; }
-        .tabs { display: flex; background: #111; border-bottom: 1px solid var(--border); }
-        .tab-btn { flex: 1; padding: 10px 5px; border: none; background: none; color: #777; cursor: pointer; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; border-bottom: 2px solid transparent; }
-        .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: #1a1a1a; }
-        .tab-content { padding: 15px; flex-grow: 1; overflow-y: auto; display: none; }
-        .tab-content.active { display: block; }
-
-        /* General UI */
-        label { display: block; font-size: 0.7rem; color: #888; margin-bottom: 4px; text-transform: uppercase; font-weight: 700; margin-top: 10px; }
-        input, textarea, select { width: 100%; background: #000; color: #fff; border: 1px solid #444; padding: 8px; box-sizing: border-box; margin-bottom: 5px; border-radius: 4px; font-family: inherit; }
-        button.action-btn { width:100%; padding: 8px; border:none; border-radius:4px; color:white; cursor:pointer; font-weight:bold; margin-top:5px; }
-        .btn-green { background: var(--success); }
-        .btn-blue { background: var(--accent); }
-        .btn-red { background: var(--danger); }
-        .btn-grey { background: #444; }
-        .btn-sm { padding: 2px 8px; font-size: 0.75rem; width: auto; margin:0; }
-
-        /* Lists */
-        .list-item { background: #222; padding: 8px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-        .list-item:hover { background: #2a2a2a; }
-        .list-item h4 { margin: 0; font-size: 0.9rem; color: #fff; pointer-events: none; }
-        .list-item span { font-size: 0.75rem; color: #888; pointer-events: none; }
-        
-        /* Exits List */
-        .exit-row { display: flex; justify-content: space-between; align-items: center; padding: 6px; background: #252525; border-bottom: 1px solid #333; font-size: 0.85rem; }
-        .exit-dir { font-weight: bold; color: var(--accent); width: 40px; }
-        .exit-dest { flex-grow: 1; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 5px; }
-        
-        /* Modal */
-        #modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(3px); }
-        #modal-box { background: var(--modal-bg); width: 600px; max-height: 90vh; border: 1px solid #444; border-radius: 6px; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-        #modal-header { padding: 15px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; background: #1a1a1a; }
-        #modal-body { padding: 20px; overflow-y: auto; }
-        #modal-footer { padding: 15px; border-top: 1px solid #333; display: flex; justify-content: flex-end; gap: 10px; background: #1a1a1a; }
-
-        /* Alignment Slider */
-        .align-container { background: #111; padding: 10px; border-radius: 4px; text-align: center; margin-bottom: 10px; border: 1px solid #333; }
-        .align-val { color: var(--accent); font-weight: bold; font-size: 1.1rem; display: block; margin-bottom: 5px; }
-
-        /* Map */
-        #canvas-container { flex-grow: 1; position: relative; }
-        canvas { display: block; }
-        #compass-overlay { position: absolute; top: 20px; left: 400px; background: rgba(26,26,26,0.8); padding: 10px; border-radius: 8px; border: 1px solid var(--border); backdrop-filter: blur(4px); z-index: 5; }
-        .compass-grid { display: grid; grid-template-columns: repeat(3, 35px); gap: 5px; }
-        .dir-btn { width: 35px; height: 35px; background: #333; border: 1px solid #444; color: #fff; cursor: pointer; border-radius: 4px; font-size: 11px; font-weight: bold; }
-        .dir-btn:hover { background: var(--accent); }
-        .z-btns { display: flex; gap: 5px; margin-top: 8px; }
-        .z-btn { flex: 1; padding: 5px; font-size: 10px; background: #222; border: 1px solid #444; color: white; cursor: pointer; }
-
-        /* Tags */
-        .tag-pill { background:#333; padding:2px 6px; border-radius:3px; margin-right:5px; margin-bottom:5px; font-size:0.8rem; border:1px solid #555; display:inline-block; }
-        .tag-pill .remove { color:#c0392b; cursor:pointer; font-weight:bold; margin-left:4px; }
-    </style>
+    <title>MUD World Builder Pro v9</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -70,100 +11,109 @@
     <div id="modal-box">
         <div id="modal-header">
             <h3 id="modal-title" style="margin:0">Edit</h3>
-            <button onclick="closeModal()" style="background:none; border:none; color:#888; cursor:pointer; font-size:1.2rem;">&times;</button>
+            <button class="close-x" title="Cancel (Esc)" onclick="cancelModal(true)">&times;</button>
         </div>
         <div id="modal-body"></div>
         <div id="modal-footer">
-            <button class="action-btn btn-grey" style="width:auto" onclick="closeModal()">Cancel</button>
-            <button class="action-btn btn-green" style="width:auto" onclick="saveModal()">Save Changes</button>
+            <button class="action-btn btn-grey" id="modal-cancel" style="width:auto" onclick="cancelModal(false)">Cancel</button>
+            <button class="action-btn btn-green" id="modal-save" style="width:auto" onclick="saveModal()">Save Changes</button>
         </div>
     </div>
 </div>
 
-<div id="compass-overlay">
-    <div class="compass-grid">
-        <button class="dir-btn" onclick="dig('nw')">NW</button>
-        <button class="dir-btn" onclick="dig('n')">N</button>
-        <button class="dir-btn" onclick="dig('ne')">NE</button>
-        <button class="dir-btn" onclick="dig('w')">W</button>
-        <div style="text-align:center; line-height:35px; color:#555">┼</div>
-        <button class="dir-btn" onclick="dig('e')">E</button>
-        <button class="dir-btn" onclick="dig('sw')">SW</button>
-        <button class="dir-btn" onclick="dig('s')">S</button>
-        <button class="dir-btn" onclick="dig('se')">SE</button>
-    </div>
-    <div class="z-btns">
-        <button class="z-btn" onclick="dig('up')">UP ▲</button>
-        <button class="z-btn" onclick="dig('down')">DWN ▼</button>
-    </div>
-    <div class="z-btns">
-        <button class="z-btn" onclick="zoomOut()">ZOOM −</button>
-        <button class="z-btn" onclick="zoomReset()" id="zoom-label">100%</button>
-        <button class="z-btn" onclick="zoomIn()">ZOOM +</button>
+<div id="macro-overlay">
+    <div id="macro-box">
+        <div class="modal-header"><h3 id="macro-title" style="margin:0">Variation</h3><button class="close-x" title="Cancel (Esc)" onclick="closeMacroEditor()">&times;</button></div>
+        <div id="macro-body"></div>
+        <div class="modal-footer">
+            <button class="action-btn btn-grey" style="width:auto" onclick="closeMacroEditor()">Cancel</button>
+            <button class="action-btn btn-green" id="macro-save" style="width:auto" onclick="saveMacroEditor()">Save</button>
+        </div>
     </div>
 </div>
 
-<div id="room-tooltip" style="display:none; position:fixed; background:rgba(26,26,26,0.95); border:1px solid #444; padding:6px 10px; border-radius:4px; font-size:0.8rem; pointer-events:none; z-index:20; color:#fff; max-width:220px;"></div>
+<div id="room-tooltip"></div>
+<div id="toast-stack"></div>
 
 <div id="sidebar">
     <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('basic')">Room</button>
-        <button class="tab-btn" onclick="showTab('objects')">Obj</button>
-        <button class="tab-btn" onclick="showTab('monsters')">Mon</button>
-        <button class="tab-btn" onclick="showTab('file')">File</button>
+        <button class="tab-btn active" data-tab="basic" onclick="showTab('basic')">Room</button>
+        <button class="tab-btn" data-tab="objects" onclick="showTab('objects')">Obj</button>
+        <button class="tab-btn" data-tab="monsters" onclick="showTab('monsters')">Mon</button>
+        <button class="tab-btn" data-tab="lpc" onclick="showTab('lpc')">LPC</button>
+        <button class="tab-btn" data-tab="file" id="file-tab-btn" onclick="showTab('file')">File</button>
     </div>
 
     <div id="tab-basic" class="tab-content active">
-        <h3>Current Room</h3>
+        <h3>Current Room <span id="room-file-hint" class="muted small"></span></h3>
         <label>Room Name</label>
-        <input type="text" id="r-name" oninput="syncRoom()">
+        <input type="text" id="r-name" oninput="syncRoom()" onkeydown="if(event.key==='Enter') this.blur()">
         <label>Room Description</label>
-        <textarea id="r-long" rows="8" oninput="syncRoom()"></textarea>
-        
-        <label>Terrain</label>
-        <select id="r-terrain" onchange="syncRoom()">
-            <option value="forest">Forest</option>
-            <option value="plains">Plains</option>
-            <option value="hills">Hills</option>
-            <option value="mountains">Mountains</option>
-            <option value="jungle">Jungle</option>
-            <option value="desert">Desert</option>
-            <option value="swamp">Swamp</option>
-            <option value="arctic">Arctic</option>
-            <option value="ocean">Ocean</option>
-            <option value="river">River</option>
-            <option value="cave">Cave</option>
-            <option value="road">Road</option>
-            <option value="indoor">Indoor</option>
-        </select>
+        <div id="r-long-bar"></div>
+        <textarea id="r-long" rows="8" oninput="syncRoom()" ondblclick="macroDblClick('room-long', this)"></textarea>
+        <div id="r-long-macros"></div>
 
-        <label>Path</label>
-        <select id="r-path" onchange="syncRoom()">
-            <option value="0">None</option>
-            <option value="1">Major Road (large, horse-friendly)</option>
-            <option value="2">Path (single horse)</option>
-            <option value="3">Faint Path (foot only)</option>
-        </select>
+        <div class="row">
+            <div class="col">
+                <label>Terrain</label>
+                <select id="r-terrain" onchange="syncRoom()">
+                    <option value="forest">Forest</option>
+                    <option value="plains">Plains</option>
+                    <option value="hills">Hills</option>
+                    <option value="mountains">Mountains</option>
+                    <option value="jungle">Jungle</option>
+                    <option value="desert">Desert</option>
+                    <option value="swamp">Swamp</option>
+                    <option value="arctic">Arctic</option>
+                    <option value="ocean">Ocean</option>
+                    <option value="river">River</option>
+                    <option value="cave">Cave</option>
+                    <option value="road">Road</option>
+                    <option value="indoor">Indoor</option>
+                </select>
+            </div>
+            <div class="col">
+                <label>Path</label>
+                <select id="r-path" onchange="syncRoom()">
+                    <option value="0">None</option>
+                    <option value="1">Major Road (large, horse-friendly)</option>
+                    <option value="2">Path (single horse)</option>
+                    <option value="3">Faint Path (foot only)</option>
+                </select>
+            </div>
+        </div>
 
-        <div style="display:flex; gap:10px;">
-            <div style="flex:1"><label>Light Level</label><input type="number" id="r-light" oninput="syncRoom()"></div>
-            <div style="flex:1"><label>Night Light (optional)</label><input type="text" id="r-nightlight" placeholder="unset" oninput="syncRoom()"></div>
+        <div class="row">
+            <div class="col"><label>Light Level</label><input type="number" id="r-light" oninput="syncRoom()"></div>
+            <div class="col"><label>Night Light (optional)</label><input type="number" id="r-nightlight" placeholder="unset" oninput="syncRoom()"></div>
         </div>
-        <div style="display:flex; gap:10px;">
-            <div style="flex:1"><label>Combat Modifier %</label><input type="number" id="r-combatmod" oninput="syncRoom()"></div>
-            <div style="flex:1"><label>Ceiling Height (in)</label><input type="number" id="r-height" placeholder="0 = unset" oninput="syncRoom()"></div>
+        <label class="check" title="Exports set_light(DAYCHANGE(night, dawn, day, dusk)). Unlike night light, this is still affected by moons when outdoors."><input type="checkbox" id="r-lightday" onchange="syncRoom()"> ☀ Light changes with time of day</label>
+        <div id="r-lightday-row" class="row" style="display:none">
+            <div class="col"><label>Night</label><input type="number" id="r-ld0" oninput="syncRoom()"></div>
+            <div class="col"><label>Dawn</label><input type="number" id="r-ld1" oninput="syncRoom()"></div>
+            <div class="col"><label>Day</label><input type="number" id="r-ld2" oninput="syncRoom()"></div>
+            <div class="col"><label>Dusk</label><input type="number" id="r-ld3" oninput="syncRoom()"></div>
         </div>
-        <label style="display:flex; align-items:center; gap:6px; margin-top:10px;"><input type="checkbox" id="r-nopick" style="width:auto; margin:0;" onchange="syncRoom()"> Doors Unpickable (applies to all doors in room)</label>
+        <div class="row">
+            <div class="col"><label>Combat Modifier %</label><input type="number" id="r-combatmod" oninput="syncRoom()"></div>
+            <div class="col"><label>Ceiling Height (in)</label><input type="number" id="r-height" placeholder="0 = unset" oninput="syncRoom()"></div>
+        </div>
+        <label>File Name (optional — fixes the .c name)</label>
+        <input type="text" id="r-file" oninput="syncRoom()">
+        <label class="check"><input type="checkbox" id="r-nopick" onchange="syncRoom()"> Doors Unpickable (applies to all doors in room)</label>
         <div id="nopick-msg-row" style="display:none; margin-top:5px;"><input type="text" id="r-nopickmsg" placeholder="Custom fail message (optional)" oninput="syncRoom()"></div>
 
         <hr>
-        <h3>Exits & Doors</h3>
+        <div class="row-between">
+            <h3>Exits &amp; Doors</h3>
+            <button class="action-btn btn-blue btn-sm" onclick="openExitModal(null)">+ Add Exit</button>
+        </div>
         <div id="exit-list"></div>
 
         <hr>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>Senses & Details</h3>
-            <button class="action-btn btn-blue" style="width:auto; padding:5px 10px;" onclick="openDetailModal(-1)">+ Add</button>
+        <div class="row-between">
+            <h3>Senses &amp; Details</h3>
+            <button class="action-btn btn-blue btn-sm" onclick="openDetailModal(-1)">+ Add</button>
         </div>
         <div id="detail-list" style="margin-top:10px;"></div>
 
@@ -172,1432 +122,118 @@
         <div id="special-features"></div>
 
         <hr>
-        <div style="display:flex; gap:10px; margin-top:20px;">
-            <button class="action-btn btn-grey" onclick="openCommentModal()">Add Room Comment</button>
-            <button class="action-btn btn-red" onclick="deleteRoom()">Delete Room</button>
+        <div class="row">
+            <button class="action-btn btn-grey" onclick="openCommentModal()">Comments</button>
+            <button class="action-btn btn-grey" onclick="copyRoom()" title="Ctrl+C">Copy Room</button>
+            <button class="action-btn btn-grey" onclick="pasteRoom()" title="Ctrl+V">Paste Room</button>
         </div>
+        <button class="action-btn btn-red" onclick="deleteRoom()" title="Delete key">Delete Room</button>
     </div>
 
     <div id="tab-objects" class="tab-content">
         <h3>Room Contents</h3>
-        <div style="display:flex; gap:5px; margin-bottom:10px;">
+        <div class="row tight">
             <select id="room-obj-select"></select>
             <button class="dir-btn" onclick="addObjToRoom()">+</button>
         </div>
         <div id="room-obj-list"></div>
         <hr>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="row-between">
             <h3>Object Library</h3>
-            <button class="action-btn btn-blue" style="width:auto; padding:5px 10px;" onclick="openObjectModal(-1)">+ New</button>
+            <button class="action-btn btn-blue btn-sm" onclick="openObjectModal(-1)">+ New</button>
         </div>
-        <div id="global-obj-list" style="margin-top:10px;"></div>
+        <input type="search" id="obj-filter" placeholder="Filter objects…" oninput="renderLibraries()">
+        <div id="global-obj-list"></div>
     </div>
 
     <div id="tab-monsters" class="tab-content">
         <h3>Monsters in Room</h3>
-        <div style="display:flex; gap:5px; margin-bottom:10px;">
+        <div class="row tight">
             <select id="room-mon-select"></select>
             <button class="dir-btn" onclick="addMonToRoom()">+</button>
         </div>
         <div id="room-mon-list"></div>
         <hr>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="row-between">
             <h3>Monster Library</h3>
-            <button class="action-btn btn-blue" style="width:auto; padding:5px 10px;" onclick="openMonsterModal(-1)">+ New</button>
+            <button class="action-btn btn-blue btn-sm" onclick="openMonsterModal(-1)">+ New</button>
         </div>
-        <div id="global-mon-list" style="margin-top:10px;"></div>
+        <input type="search" id="mon-filter" placeholder="Filter monsters…" oninput="renderLibraries()">
+        <div id="global-mon-list"></div>
+    </div>
+
+    <div id="tab-lpc" class="tab-content">
+        <h3>LPC Preview</h3>
+        <select id="lpc-target" onchange="renderPreview()"></select>
+        <pre id="lpc-code" class="code"></pre>
+        <button class="action-btn btn-grey" onclick="copyPreview()">Copy to Clipboard</button>
     </div>
 
     <div id="tab-file" class="tab-content">
         <h3>Project Files</h3>
-        <button class="action-btn btn-grey" onclick="downloadJSON()">Save Project (JSON)</button>
+        <button class="action-btn btn-grey" onclick="downloadJSON()" title="Ctrl+S">Save Project (JSON)</button>
         <button class="action-btn btn-grey" onclick="importData()">Load Project (JSON)</button>
+        <button class="action-btn btn-grey" onclick="newProject()">New Project</button>
+        <p class="hint">Your work is also autosaved in this browser after every change, but browser storage can be cleared — save JSON files for anything you want to keep.</p>
         <hr>
         <h3>LPC Export Settings</h3>
-        <label>Area Name</label> <input type="text" id="area-name" value="new_area" oninput="exportSettings.areaName=this.value">
-        <label>Base Path</label> <input type="text" id="base-path" value="/d/domain/new_area/" oninput="exportSettings.basePath=this.value">
-        <label>Base Level</label> <input type="number" id="base-level" value="5" oninput="exportSettings.baseLevel=this.value">
-        <button class="action-btn btn-red" style="margin-top:15px;" onclick="exportLPC()">Export .zip (LPC)</button>
+        <label>Area Name</label> <input type="text" id="area-name" oninput="exportSettings.areaName=this.value">
+        <label>Base Path</label> <input type="text" id="base-path" oninput="exportSettings.basePath=this.value">
+        <label>Base Level</label> <input type="number" id="base-level" oninput="exportSettings.baseLevel=int(this.value, 5)">
+        <button class="action-btn btn-blue" style="margin-top:15px;" onclick="openCheckModal()">Check Area</button>
+        <button class="action-btn btn-red" onclick="exportLPC()">Export .zip (LPC)</button>
+        <hr>
+        <button class="action-btn btn-grey" onclick="openHelpModal()">Keyboard Shortcuts</button>
     </div>
 </div>
 
 <div id="canvas-container">
     <canvas id="mapCanvas"></canvas>
+
+    <div id="compass-overlay">
+        <div class="compass-grid">
+            <button class="dir-btn" onclick="dig('nw', {copy: event.shiftKey})" title="Numpad 7">NW</button>
+            <button class="dir-btn" onclick="dig('n', {copy: event.shiftKey})" title="↑ / Numpad 8">N</button>
+            <button class="dir-btn" onclick="dig('ne', {copy: event.shiftKey})" title="Numpad 9">NE</button>
+            <button class="dir-btn" onclick="dig('w', {copy: event.shiftKey})" title="← / Numpad 4">W</button>
+            <button class="dir-btn center" onclick="centerOn(activeRoom)" title="Centre on current room (Home)">◎</button>
+            <button class="dir-btn" onclick="dig('e', {copy: event.shiftKey})" title="→ / Numpad 6">E</button>
+            <button class="dir-btn" onclick="dig('sw', {copy: event.shiftKey})" title="Numpad 1">SW</button>
+            <button class="dir-btn" onclick="dig('s', {copy: event.shiftKey})" title="↓ / Numpad 2">S</button>
+            <button class="dir-btn" onclick="dig('se', {copy: event.shiftKey})" title="Numpad 3">SE</button>
+        </div>
+        <div class="z-btns">
+            <button class="z-btn" onclick="dig('up', {copy: event.shiftKey})" title="PgUp">UP ▲</button>
+            <button class="z-btn" onclick="dig('down', {copy: event.shiftKey})" title="PgDn">DWN ▼</button>
+        </div>
+        <div class="z-btns">
+            <button class="z-btn" onclick="setLevel(currentZ - 1)" title="View level below ([)">◀</button>
+            <span class="z-label" id="level-label">Level 0</span>
+            <button class="z-btn" onclick="setLevel(currentZ + 1)" title="View level above (])">▶</button>
+        </div>
+        <div class="z-btns">
+            <button class="z-btn" onclick="zoomOut()">−</button>
+            <button class="z-btn" onclick="zoomReset()" id="zoom-label">100%</button>
+            <button class="z-btn" onclick="zoomIn()">+</button>
+        </div>
+        <div class="z-btns">
+            <button class="z-btn" onclick="undo()" title="Ctrl+Z">↶ Undo</button>
+            <button class="z-btn" onclick="redo()" title="Ctrl+Y">Redo ↷</button>
+        </div>
+        <label class="check tiny"><input type="checkbox" id="name-on-dig"> Name rooms as I dig</label>
+        <div class="tiny muted" style="margin-top:4px">Shift+dig copies room · <a href="#" onclick="openHelpModal(); return false;">? keys</a></div>
+    </div>
+
+    <div id="statusbar"></div>
 </div>
 
-<script>
-    /* --- CONFIG & HELPERS --- */
-    const VALID_WEAPON_TYPES = ["blade", "knife", "projectile", "blunt", "two handed", "polearm", "staff", "whip", "thrown"];
-    const VALID_ARMOUR_TYPES = ["helmet", "armour", "cloak", "shield", "gloves", "ring", "boots", "amulet", "barding", "necklace", "circlet", "bracelet", "anklet"];
-    const VALID_MATERIALS = ["cloth", "leather", "mail", "plate"];
-    const VALID_CLOTHING_TYPES = ["belt", "wed_ring", "tabard", "accessory", "shirt", "dress", "trousers"];
-    const ALIGN_MAP = { 1250: "SAINTLY", 1000: "RIGHTEOUS", 750: "GOOD", 500: "BENEVOLENT", 250: "NICE", 0: "NEUTRAL", "-250": "MEAN", "-500": "MALEVOLENT", "-750": "EVIL", "-1000": "NEFARIOUS", "-1250": "DEMONIC" };
-    const ALIGN_KEYS = Object.keys(ALIGN_MAP).map(Number).sort((a,b) => a - b); 
-
-    // SPELL LISTS BY CLASS
-    const CLASS_SPELLS = {
-        'None': [],
-		'Fighter': [
-			// --- Combat ---
-			'fwrath', 'storm', 'whirl', 'charge', 'harass', 'fan', 'chop', 
-			'plunge', 'pommel', 'wind', 'press', 'cleave', 'aim', 'headstrike', 
-			'hone', 'rap', 'bump', 'thrust',
-
-			// --- Defence ---
-			'sweep', 'position', 'takedown', 'pivot', 'impede', 'regroup', 
-			'disarm', 'misderect',
-
-			// --- Ferocity ---
-			'frenzy', 'headbutt', 'fury', 'disembowel', 'burst', 'thunder', 
-			'channel', 'invigorate', 'scythe', 'gore', 'quickstrike', 'trophy', 
-			'butcher',
-
-			// --- Shields ---
-			'divert', 'shieldstrike', 'fend', 'clear', 'smash', 'batter', 
-			'bash',
-
-			// --- Tank ---
-			'rampage', 'tower', 'mutilate', 'infuriate', 'decimate', 'surge', 
-			'carve', 'challenge', 'shieldwall', 'whiplash', 'steadfast', 
-			'sunder', 'reave', 'taunt',
-
-			// --- Warcry ---
-			'terrify', 'warcry', 'fighterpose', 'snarl', 'goad'
-		],
-		'Warmage': [
-			// Magic Defence
-			'innervate', 'shockwall', 'fortify', 'iceblock', 'manashield', 
-			'counterspell', 'shroud', 'amagic',
-
-			// Magic Attack
-			'plance', 'shockwave', 'inferno', 'glacier', 'static', 
-			'meteor', 'antipode', 'pspray', 'blast', 'dbfireball', 
-			'abolt', 'midwinter', 'scorch', 'annihilate', 'icelance', 
-			'fireball', 'icebolt', 'confuse', 'cage', 'bolt', 
-			'burn', 'cone', 'disintegrate', 'fear', 'weaken', 'missile',
-
-			// Conjuring
-			'dfocus', 'summon', 'grary', 'drage', 'reflect', 
-			'reverse', 'haste', 'slow', 'dismiss', 'mpose', 
-			'rary', 'absorb', 'conjure', 'light', 'enchant', 
-			'portal', 'teleport', 'fudd', 'lore', 'mirror', 
-			'mist', 'chains', 'comprehend', 'scry'
-		],
-		'Cleric': [
-			// --- Auria (Life, Youth, Nurturing) ---
-			'harmony', 'heal', 'resurrect', 'soothe', 'cdisease', 
-			'revive', 'refresh', 'remedy', 'cure', 'replace', 
-			'purify', 'discern', 'preserve', 'mend',
-
-			// --- Brangwen (Battle, Courage, War) ---
-			'imbue', 'fstrike', 'quake', 'enunciate', 'chant', 
-			'entreat', 'guidance', 'bless', 'sprinkle',
-
-			// --- Caitlin (Protection, Endurance) ---
-			'sentinel', 'aid', 'succor', 'buffer', 'barrier', 
-			'silence', 'sanctuary', 'rcurse', 'ward', 'peace', 
-			'rparalysis', 'shield',
-
-			// --- Jeroth (Faith, Purity, Justice) ---
-			'holy', 'scourge', 'exorcise', 'wrath', 'smite', 
-			'sanctify', 'dispel', 'tongues', 'rebuke', 'cgaze', 
-			'turn', 'soulsee', 'release'
-		],
-		'Rogue': [
-			// --- Whip ---
-			'flog', 'wscourge', 'wcrack', 'thrash', 'flay', 
-			'wsnap', 'lash', 'flick',
-
-			// --- Stealth ---
-			'rhide', 'cutpurse', 'eavesdrop', 'slip', 'steal', 
-			'place', 'filch', 'ppocket', 'stealth', 'sneak', 'peek',
-
-			// --- Skullduggery ---
-			'envenom', 'lace', 'ingest', 'smokebomb', 'acidbomb', 
-			'gasbomb', 'stinkbomb', 'disguise', 'snatch', 'slit', 
-			'firecracker', 'grab', 'shard', 'serrate', 'defuse', 
-			'assess', 'kickme', 'lockpick', 'toolkit',
-
-			// --- Murder ---
-			'assassinate', 'hamstring', 'gut', 'bag', 'perforate', 
-			'backstab', 'stab', 'gouge', 'trip', 'garotte', 
-			'knock', 'lunge', 'shank', 'rgpose', 'twist', 
-			'sap', 'shiv',
-
-			// --- Defence ---
-			'deflect', 'blindfight', 'dodge', 'vanish', 'flank',
-
-			// --- Bargaining ---
-			'acoward', 'braggart', 'cut', 'distract', 'haggle', 
-			'appraise', 'strip'
-		],
-		'Druid': [
-			// --- Woodcraft ---
-			'pfury', 'umbra', 'change', 'doom', 'manaspring', 
-			'passoak', 'liveoak', 'briars', 'entangle', 'hold', 
-			'barkskin', 'tree', 'ffire', 'spirit', 'befriend', 
-			'fire', 'detect', 'balance', 'empathy', 'plant', 
-			'predict',
-
-			// --- Healing ---
-			'wgrowth', 'nurture', 'recovery', 'symbiosis', 'oakshield', 
-			'wellspring', 'restore', 'showers', 'regenerate', 'seed', 
-			'regrowth', 'rejuvenate', 'serenity', 'rebirth', 'bloom', 
-			'reincarnate', 'revitalise', 'swiftness', 'veil', 'breeze', 
-			'neutralize', 'nourish', 'goodberry',
-
-			// --- Ferocity ---
-			'crush', 'rend', 'eviscerate', 'mangle', 'enrage', 
-			'furor', 'claw', 'droar', 'ravage', 'fervor', 
-			'lacerate', 'maim', 'roar', 'evade', 'swipe', 
-			'uswipe', 'ironhide', 'rip', 'rush', 'vigour', 
-			'pounce', 'ram', 'ravening', 'thorns', 'rake', 
-			'bite', 'devour', 'growl', 'maul', 'prowl', 
-			'fly', 'pilfer',
-
-			// --- Conjuring ---
-			'deluge', 'tremor', 'wildfire', 'rockfall', 'death', 
-			'windstrike', 'cyclone', 'elemental', 'tornado', 'primal', 
-			'starbeam', 'chain', 'heat', 'weather', 'frostbite', 
-			'heatwave', 'animate', 'protect', 'lightning', 'sear', 
-			'stone', 'wall', 'shillelagh', 'cloud', 'pebble', 
-			'torch'
-		],
-		'Monk': [
-			// --- Chi / Offensive ---
-			'qpalm', 'chistorm', 'fow', 'cacophony', 'epalm', 
-			'chihaste', 'palm', 
-
-			// --- Chi / Defensive ---
-			'premonition', 'reiki', 'hhands', 'presence', 'focus', 
-			'subdue', 'chishield', 
-
-			// --- Physical / Offensive ---
-			'dkick', 'assault', 'kick', 'punch', 'blind', 
-			'stun', 'pummel', 'spin', 
-
-			// --- Physical / Defensive ---
-			'counter', 'yado', 'awareness', 'freeaction', 'step', 
-			'backflip', 'block', 
-
-			// --- Utility / None ---
-			'starch', 'sew', 'stance', 'monkpose'
-		],
-		'Ranger': [
-			// --- Woodcraft ---
-			'rtattoo', 'feed', 'snare', 'disable', 'canimal', 
-			'instruct', 'skin', 'track', 'fcall', 'root', 
-			'rrod', 'sentry', 'fwhistle', 'make', 'tcheck', 
-			'erase', 'lay',
-
-			// --- Projectile ---
-			'skewer', 'rstring', 'rapid', 'fix', 'rshot', 
-			'bowyer', 'hunt', 'volley', 'sshot', 'forage', 
-			'fletch', 'ashot',
-
-			// --- Healing ---
-			'salve', 'rpose', 'bandage',
-
-			// --- Blade ---
-			'slice', 'ambush', 'feint',
-
-			// --- Stealth ---
-			'pursue', 'conceal',
-
-			// --- Constitution ---
-			'swind'
-		]
-    };
-
-    function getAlignLabel(val) {
-        val = parseInt(val);
-        let closest = ALIGN_KEYS.reduce((prev, curr) => Math.abs(curr - val) < Math.abs(prev - val) ? curr : prev);
-        return ALIGN_MAP[closest];
-    }
-
-    /* --- STRING WRAPPING LOGIC --- */
-    function formatLPC(fnName, text, indentLevel = 1) {
-        if (!text) return "";
-        const indent = "    ".repeat(indentLevel);
-        const words = text.replace(/[\r\n]+/g, ' ').trim().split(/\s+/);
-        let lines = [];
-        let currentLine = "";
-
-        words.forEach(word => {
-            if (currentLine.length + word.length + 1 > 70) {
-                lines.push(currentLine);
-                currentLine = word + " ";
-            } else {
-                currentLine += word + " ";
-            }
-        });
-        if (currentLine.trim().length > 0) lines.push(currentLine);
-
-        if (lines.length === 0) return `${indent}${fnName}("");`;
-        if (lines.length === 1) return `${indent}${fnName}("${lines[0].trim()}");`;
-
-        const formattedLines = lines.map((line, i) => {
-            const isFirst = i === 0;
-            const isLast = i === lines.length - 1;
-            const content = isLast ? line.trim() : line;
-            const prefix = isFirst ? `"` : `${indent}  "`;
-            const suffix = isLast ? `");` : `"`;
-            return prefix + content + suffix;
-        }).join('\n');
-
-        return `${indent}${fnName}(${formattedLines}`;
-    }
-
-    /* --- STATE --- */
-    const canvas = document.getElementById('mapCanvas');
-    const ctx = canvas.getContext('2d');
-    let rooms = [];
-    let links = [];
-    let objectLibrary = [];
-    let monsterLibrary = []; 
-    let activeRoom = null;
-    let currentZ = 0;
-    let camera = { x: 0, y: 0 };
-    let isPanning = false, lastMouse = { x: 0, y: 0 };
-    let zoom = 1;
-    let draggingRoom = null, dragStartMouse = null, dragOrigin = null, dragMoved = false;
-    let exportSettings = { areaName: "new_area", basePath: "/d/domain/new_area/", baseLevel: 5 };
-    
-    // Modal Context
-    let currentEditType = null, currentEditId = null, currentEditLink = null; 
-
-    /* --- DIGGING --- */
-    window.dig = function(dir) {
-        if(!activeRoom) return;
-        let tx = activeRoom.x, ty = activeRoom.y, tz = activeRoom.z;
-        const G = 60;
-        switch(dir) {
-            case 'n': ty -= G; break; case 's': ty += G; break;
-            case 'e': tx += G; break; case 'w': tx -= G; break;
-            case 'ne': tx+=G; ty-=G; break; case 'nw': tx-=G; ty-=G; break;
-            case 'se': tx+=G; ty+=G; break; case 'sw': tx-=G; ty+=G; break;
-            case 'up': tz++; break; case 'down': tz--; break;
-        }
-        let target = rooms.find(r => r.x==tx && r.y==ty && r.z==tz);
-        if(!target) target = createRoom(tx, ty, tz, "New Room");
-        if(!links.find(l => (l.from==activeRoom.id && l.to==target.id) || (l.from==target.id && l.to==activeRoom.id))) {
-            links.push({from:activeRoom.id, to:target.id, door: {active:false}});
-        }
-        activeRoom = target; currentZ = tz;
-        syncUI();
-    };
-
-    function deleteRoom() {
-        if(!activeRoom || rooms.length<=1 || !confirm("Delete Room?")) return;
-        links = links.filter(l => l.from!==activeRoom.id && l.to!==activeRoom.id);
-        rooms = rooms.filter(r => r.id!==activeRoom.id);
-        activeRoom = rooms[0]; currentZ=activeRoom.z;
-        syncUI();
-    }
-
-    function createRoom(x, y, z, name) {
-        const r = { id: Date.now()+Math.random(), x, y, z, name, longDesc: "A generic room.", terrain: "indoor", comments: "", details: [], monsters: [], objects: [] };
-        migrateRoom(r);
-        rooms.push(r);
-        return r;
-    }
-
-    /* --- BACKWARD-COMPAT MIGRATION HELPERS --- */
-    function migrateObject(obj) {
-        if(obj.levelAdj === undefined) obj.levelAdj = 0;
-        if(obj.keyId === undefined) obj.keyId = "";
-        if(obj.weightAdj === undefined) obj.weightAdj = 0;
-        if(obj.valueAdj === undefined) obj.valueAdj = 0;
-        if(obj.questItem === undefined) obj.questItem = false;
-        // Weapon-specific
-        if(obj.ac === undefined) obj.ac = 0;
-        if(obj.skillLevel === undefined) obj.skillLevel = 0;
-        if(obj.decayRate === undefined) obj.decayRate = 0;
-        if(obj.poisoned === undefined) obj.poisoned = false;
-        if(obj.poisonAmount === undefined) obj.poisonAmount = 10;
-        if(obj.wieldMsg === undefined) obj.wieldMsg = "";
-        if(obj.unwieldMsg === undefined) obj.unwieldMsg = "";
-        // Armour-specific
-        if(obj.acAdj === undefined) obj.acAdj = 0;
-        if(obj.raceOverride === undefined) obj.raceOverride = "";
-        if(obj.wearMsg === undefined) obj.wearMsg = "";
-        if(obj.removeMsg === undefined) obj.removeMsg = "";
-        // Container/Bag-specific
-        if(obj.maxCapacity === undefined) obj.maxCapacity = 200;
-        if(obj.closeable === undefined) obj.closeable = true;
-        if(obj.startsClosed === undefined) obj.startsClosed = true;
-        if(obj.lockable === undefined) obj.lockable = false;
-        if(obj.contKeyObjId === undefined) obj.contKeyObjId = "";
-        if(obj.startsLocked === undefined) obj.startsLocked = false;
-        if(obj.closedLong === undefined) obj.closedLong = "";
-        if(obj.openString === undefined) obj.openString = "";
-        if(obj.contMsg === undefined) obj.contMsg = "";
-    }
-
-    function migrateRoom(r) {
-        if(r.light === undefined) r.light = 1;
-        if(r.nightLight === undefined) r.nightLight = "";
-        if(r.path === undefined) r.path = 0;
-        if(r.combatModifier === undefined) r.combatModifier = 0;
-        if(r.height === undefined) r.height = 0;
-        if(r.noPick === undefined) r.noPick = false;
-        if(r.noPickMsg === undefined) r.noPickMsg = "";
-        if(r.atmos === undefined) r.atmos = { active:false, chance:20, sequential:false, messages:[] };
-        if(r.fishing === undefined) r.fishing = { active:false, maxFishing:5, chance:4, maxCatch:5, fish:[] };
-        if(r.stable === undefined) r.stable = { active:false, horses:[], currency:"", allowed:"", disallowed:"" };
-        if(!Array.isArray(r.objects)) r.objects = [];
-        if(!Array.isArray(r.monsters)) r.monsters = [];
-        r.objects = r.objects.map(o => (o && typeof o === 'object') ? o : { id:o, msg:"" });
-        r.monsters = r.monsters.map(m => (m && typeof m === 'object') ? m : { id:m, msg:"" });
-    }
-
-    function migrateLink(l) {
-        if(!l.door) return;
-        const d = l.door;
-        if(d.id === undefined) d.id = "door";
-        if(d.state === undefined) d.state = "closed";
-        if(d.keyObjId === undefined) {
-            if(d.key) {
-                let existing = objectLibrary.find(o => o.type === 'key' && o.keyId === d.key);
-                if(!existing) {
-                    createObjectDef(d.key, "a " + d.key, "key", "");
-                    existing = objectLibrary[objectLibrary.length - 1];
-                    existing.keyId = d.key;
-                }
-                d.keyObjId = existing.id;
-            } else {
-                d.keyObjId = "";
-            }
-        }
-        if(d.concealed === undefined) d.concealed = false;
-        if(d.msgOpen === undefined) d.msgOpen = "";
-        if(d.msgClose === undefined) d.msgClose = "";
-        if(d.msgLock === undefined) d.msgLock = "";
-        if(d.msgUnlock === undefined) d.msgUnlock = "";
-    }
-
-    /* --- INITIALIZATION --- */
-    function init() {
-        window.addEventListener('resize', resize);
-        canvas.addEventListener('mousedown', onDown);
-        window.addEventListener('mousemove', onMove);
-        window.addEventListener('mouseup', onUp);
-        canvas.addEventListener('wheel', onWheel, { passive: false });
-        activeRoom = createRoom(0, 0, 0, "The Start");
-        createObjectDef("sword", "a rusty sword", "weapon", "blade");
-        createMonsterDef("guard", "a guard", "Human", "Fighter"); 
-        setTimeout(() => { resize(); syncUI(); draw(); }, 100);
-    }
-    
-    function syncUI() {
-        if(!activeRoom) return;
-        migrateRoom(activeRoom);
-        document.getElementById('r-name').value = activeRoom.name;
-        document.getElementById('r-long').value = activeRoom.longDesc;
-        document.getElementById('r-terrain').value = activeRoom.terrain;
-        document.getElementById('r-path').value = activeRoom.path;
-        document.getElementById('r-light').value = activeRoom.light;
-        document.getElementById('r-nightlight').value = activeRoom.nightLight;
-        document.getElementById('r-combatmod').value = activeRoom.combatModifier;
-        document.getElementById('r-height').value = activeRoom.height;
-        document.getElementById('r-nopick').checked = activeRoom.noPick;
-        document.getElementById('r-nopickmsg').value = activeRoom.noPickMsg;
-        document.getElementById('nopick-msg-row').style.display = activeRoom.noPick ? 'block' : 'none';
-        refreshLists(); draw();
-    }
-
-    /* --- UI UPDATES & MODALS --- */
-    function showTab(tabId) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-        event.target.classList.add('active');
-        document.getElementById('tab-' + tabId).classList.add('active');
-        refreshLists();
-    }
-
-    function refreshLists() {
-        if(!activeRoom) return;
-        const exitList = document.getElementById('exit-list');
-        let myLinks = links.filter(l => l.from === activeRoom.id || l.to === activeRoom.id);
-        let html = "";
-        
-        const getDir = (r1, r2) => {
-            if(r2.z > r1.z) return "Up"; if(r2.z < r1.z) return "Down";
-            if(r2.y < r1.y) { if(r2.x < r1.x) return "NW"; if(r2.x > r1.x) return "NE"; return "North"; }
-            if(r2.y > r1.y) { if(r2.x < r1.x) return "SW"; if(r2.x > r1.x) return "SE"; return "South"; }
-            return r2.x > r1.x ? "East" : "West";
-        };
-
-        myLinks.forEach(l => {
-            let otherId = l.from === activeRoom.id ? l.to : l.from;
-            let other = rooms.find(r => r.id === otherId);
-            if(!other) return;
-            let dir = getDir(activeRoom, other);
-            let hasDoor = l.door && l.door.active;
-            html += `<div class="exit-row"><span class="exit-dir">${dir}</span><span class="exit-dest">${other.name}</span><button class="btn-sm ${hasDoor?"btn-blue":"btn-grey"}" onclick="openDoorModal('${l.from}','${l.to}')">${hasDoor?"Door (Edit)":"Door (None)"}</button></div>`;
-        });
-        if(html === "") html = "<div style='padding:10px; color:#666; font-size:0.8rem; text-align:center'>No exits. Use the compass to dig.</div>";
-        exitList.innerHTML = html;
-
-        document.getElementById('detail-list').innerHTML = activeRoom.details.map((d,i) => 
-            `<div class="list-item" onclick="openDetailModal(${i})"><div style="overflow:hidden; max-width:220px;"><span style="color:var(--accent); font-weight:bold; margin-right:5px; font-size:0.7rem;">[${d.type.toUpperCase()}]</span><h4 style="display:inline">${d.keywords}</h4></div><button class="btn-red btn-sm" onclick="event.stopPropagation(); activeRoom.details.splice(${i},1);refreshLists()">X</button></div>`
-        ).join('');
-
-        document.getElementById('room-obj-list').innerHTML = activeRoom.objects.map((entry,i) => {
-            const o = objectLibrary.find(x=>x.id==entry.id);
-            return o ? `<div class="list-item" style="cursor:default; flex-direction:column; align-items:stretch;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="pointer-events:none;">${o.short}</span>
-                    <button class="btn-red btn-sm" onclick="activeRoom.objects.splice(${i},1);refreshLists()">X</button>
-                </div>
-                <input type="text" placeholder="Reset message (optional)" value="${entry.msg||''}" style="margin-top:4px; margin-bottom:0; font-size:0.75rem;" oninput="activeRoom.objects[${i}].msg=this.value">
-            </div>` : '';
-        }).join('');
-        document.getElementById('room-obj-select').innerHTML = objectLibrary.map(o => `<option value="${o.id}">${o.short}</option>`).join('');
-        document.getElementById('global-obj-list').innerHTML = objectLibrary.map((o,i) => `<div class="list-item" onclick="openObjectModal(${i})"><div><h4>${o.idName}</h4><span>${o.type}</span></div><button class="btn-red btn-sm" onclick="event.stopPropagation(); objectLibrary.splice(${i},1); refreshLists();">X</button></div>`).join('');
-        
-        document.getElementById('room-mon-list').innerHTML = activeRoom.monsters.map((entry,i) => {
-            const m = monsterLibrary.find(x=>x.id==entry.id);
-            return m ? `<div class="list-item" style="cursor:default; flex-direction:column; align-items:stretch;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="pointer-events:none;">${m.short}</span>
-                    <button class="btn-red btn-sm" onclick="activeRoom.monsters.splice(${i},1);refreshLists()">X</button>
-                </div>
-                <input type="text" placeholder="Reset message (optional)" value="${entry.msg||''}" style="margin-top:4px; margin-bottom:0; font-size:0.75rem;" oninput="activeRoom.monsters[${i}].msg=this.value">
-            </div>` : '';
-        }).join('');
-        document.getElementById('room-mon-select').innerHTML = monsterLibrary.map(m => `<option value="${m.id}">${m.short}</option>`).join('');
-        document.getElementById('global-mon-list').innerHTML = monsterLibrary.map((m,i) => `<div class="list-item" onclick="openMonsterModal(${i})"><div><h4>${m.short}</h4><span>Lvl Adj: ${m.levelAdj||0} ${m.race}${m.isMount?' [Mount]':''}</span></div><button class="btn-red btn-sm" onclick="event.stopPropagation(); monsterLibrary.splice(${i},1); refreshLists();">X</button></div>`).join('');
-
-        renderSpecialFeatures();
-    }
-
-    /* --- SPECIAL ROOM FEATURES (Atmos / Fishing / Stable) --- */
-    function toggleFeature(key, checked) { activeRoom[key].active = checked; renderSpecialFeatures(); }
-
-    function addAtmosMsg() {
-        const el = document.getElementById('atmos-new-msg');
-        const v = el.value.trim();
-        if(v) { activeRoom.atmos.messages.push(v); renderSpecialFeatures(); }
-    }
-    function removeAtmosMsg(i) { activeRoom.atmos.messages.splice(i,1); renderSpecialFeatures(); }
-
-    function addFish() {
-        const n = document.getElementById('fish-name').value.trim();
-        const s = parseInt(document.getElementById('fish-strength').value) || 1;
-        if(n) { activeRoom.fishing.fish.push({name:n, strength:s}); renderSpecialFeatures(); }
-    }
-    function removeFish(i) { activeRoom.fishing.fish.splice(i,1); renderSpecialFeatures(); }
-
-    function addStableHorse() {
-        const v = document.getElementById('stable-horse-sel').value;
-        if(v) { activeRoom.stable.horses.push(v); renderSpecialFeatures(); }
-    }
-    function removeStableHorse(i) { activeRoom.stable.horses.splice(i,1); renderSpecialFeatures(); }
-
-    function renderSpecialFeatures() {
-        if(!activeRoom) return;
-        const container = document.getElementById('special-features');
-        if(!container) return;
-        const a = activeRoom.atmos, f = activeRoom.fishing, s = activeRoom.stable;
-
-        let atmosMsgs = a.messages.map((m,i) => `<span class="tag-pill">${m} <span class="remove" onclick="removeAtmosMsg(${i})">x</span></span>`).join('');
-        let atmosHTML = `
-            <div style="background:#111; padding:8px; border:1px solid #333; margin-top:10px;">
-                <label style="margin-top:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" style="width:auto; margin:0;" ${a.active?'checked':''} onchange="toggleFeature('atmos', this.checked)"> Atmospheric Messages</label>
-                <div id="atmos-opts" style="display:${a.active?'block':'none'}; margin-top:8px;">
-                    <div style="display:flex; gap:10px;">
-                        <div style="flex:1"><label>Chance (per 20s)</label><input type="number" value="${a.chance}" oninput="activeRoom.atmos.chance=parseInt(this.value)||0"></div>
-                        <div style="flex:1"><label style="display:flex; align-items:center; gap:6px; margin-top:22px;"><input type="checkbox" style="width:auto; margin:0;" ${a.sequential?'checked':''} onchange="activeRoom.atmos.sequential=this.checked"> Sequential (not random)</label></div>
-                    </div>
-                    <label>Add Message</label>
-                    <div style="display:flex; gap:5px;"><input type="text" id="atmos-new-msg" placeholder="A gust of wind swirls around you."><button class="dir-btn" onclick="addAtmosMsg()">+</button></div>
-                    <div style="margin-top:5px;">${atmosMsgs || '<span style="color:#666; font-size:0.8rem;">No messages yet.</span>'}</div>
-                </div>
-            </div>`;
-
-        let fishRows = f.fish.map((fi,i) => `<div class="exit-row"><span style="flex:1">${fi.name}</span><span style="width:50px; text-align:right;">${fi.strength}</span><button class="btn-red btn-sm" onclick="removeFish(${i})">X</button></div>`).join('');
-        let fishHTML = `
-            <div style="background:#111; padding:8px; border:1px solid #333; margin-top:10px;">
-                <label style="margin-top:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" style="width:auto; margin:0;" ${f.active?'checked':''} onchange="toggleFeature('fishing', this.checked)"> Fishing Spot</label>
-                <div id="fishing-opts" style="display:${f.active?'block':'none'}; margin-top:8px;">
-                    <div style="display:flex; gap:10px;">
-                        <div style="flex:1"><label>Max Fishers</label><input type="number" value="${f.maxFishing}" oninput="activeRoom.fishing.maxFishing=parseInt(this.value)||1"></div>
-                        <div style="flex:1"><label>Bite Chance (1-20)</label><input type="number" value="${f.chance}" oninput="activeRoom.fishing.chance=parseInt(this.value)||1"></div>
-                        <div style="flex:1"><label>Max Catch/Reset</label><input type="number" value="${f.maxCatch}" oninput="activeRoom.fishing.maxCatch=parseInt(this.value)||1"></div>
-                    </div>
-                    <label>Custom Fish (optional — default fish used if none added)</label>
-                    <div style="display:flex; gap:5px;"><input type="text" id="fish-name" placeholder="Fish name" style="flex:2"><input type="number" id="fish-strength" placeholder="Strength" style="flex:1"><button class="dir-btn" onclick="addFish()">+</button></div>
-                    <div style="margin-top:5px;">${fishRows}</div>
-                </div>
-            </div>`;
-
-        const mounts = monsterLibrary.filter(m => m.isMount);
-        let stableOpts = mounts.map(m => `<option value="${m.id}">${m.short}</option>`).join('');
-        let stableList = s.horses.map((mid,i) => { const m = monsterLibrary.find(x=>x.id==mid); return m ? `<span class="tag-pill">${m.short} <span class="remove" onclick="removeStableHorse(${i})">x</span></span>` : ''; }).join('');
-        let stableHTML = `
-            <div style="background:#111; padding:8px; border:1px solid #333; margin-top:10px;">
-                <label style="margin-top:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" style="width:auto; margin:0;" ${s.active?'checked':''} onchange="toggleFeature('stable', this.checked)"> Stable</label>
-                <div id="stable-opts" style="display:${s.active?'block':'none'}; margin-top:8px;">
-                    <label>Horses (mark a monster "Is Mount" in the Monster Library first)</label>
-                    ${mounts.length ? `<div style="display:flex; gap:5px;"><select id="stable-horse-sel">${stableOpts}</select><button class="dir-btn" onclick="addStableHorse()">+</button></div>` : `<input disabled style="background:#222; border:none;" placeholder="No mounts defined yet">`}
-                    <div style="margin-top:5px;">${stableList}</div>
-                    <div style="display:flex; gap:10px; margin-top:8px;">
-                        <div style="flex:1"><label>Currency</label><input type="text" value="${s.currency}" placeholder="gold" oninput="activeRoom.stable.currency=this.value"></div>
-                        <div style="flex:1"><label>Allowed (comma list)</label><input type="text" value="${s.allowed}" oninput="activeRoom.stable.allowed=this.value"></div>
-                        <div style="flex:1"><label>Disallowed (comma list)</label><input type="text" value="${s.disallowed}" oninput="activeRoom.stable.disallowed=this.value"></div>
-                    </div>
-                </div>
-            </div>`;
-
-        container.innerHTML = atmosHTML + fishHTML + stableHTML;
-    }
-
-    function syncRoom() {
-        activeRoom.name = document.getElementById('r-name').value;
-        activeRoom.longDesc = document.getElementById('r-long').value;
-        activeRoom.terrain = document.getElementById('r-terrain').value;
-        activeRoom.path = parseInt(document.getElementById('r-path').value) || 0;
-        activeRoom.light = parseInt(document.getElementById('r-light').value) || 0;
-        activeRoom.nightLight = document.getElementById('r-nightlight').value;
-        activeRoom.combatModifier = parseInt(document.getElementById('r-combatmod').value) || 0;
-        activeRoom.height = parseInt(document.getElementById('r-height').value) || 0;
-        activeRoom.noPick = document.getElementById('r-nopick').checked;
-        activeRoom.noPickMsg = document.getElementById('r-nopickmsg').value;
-        document.getElementById('nopick-msg-row').style.display = activeRoom.noPick ? 'block' : 'none';
-        draw();
-    }
-    
-    function openModal(title) { document.getElementById('modal-overlay').style.display = 'flex'; document.getElementById('modal-title').innerText = title; }
-    function closeModal() { document.getElementById('modal-overlay').style.display = 'none'; refreshLists(); draw(); }
-    function saveModal() { closeModal(); }
-
-    function openCommentModal() {
-        currentEditType = 'comment'; openModal("Room Comments");
-        document.getElementById('modal-body').innerHTML = `<p style="color:#888; font-size:0.8rem;">Comments for top of file.</p><textarea rows="10" oninput="activeRoom.comments = this.value">${activeRoom.comments}</textarea>`;
-    }
-
-    function openDoorModal(fromId, toId) {
-        currentEditLink = links.find(l => (l.from == fromId && l.to == toId));
-        if(!currentEditLink.door) currentEditLink.door = { active: false };
-        migrateLink(currentEditLink);
-        const d = currentEditLink.door; openModal("Edit Door");
-
-        const keyOptions = objectLibrary.filter(o => o.type === 'key').map(o => `<option value="${o.id}" ${d.keyObjId==o.id?'selected':''}>${o.short}</option>`).join('');
-
-        document.getElementById('modal-body').innerHTML = `
-            <label>Has Door?</label><select id="door-active" onchange="updateDoor('active', this.value === 'true')"><option value="false" ${!d.active?'selected':''}>No</option><option value="true" ${d.active?'selected':''}>Yes</option></select>
-            <div id="door-opts" style="display:${d.active?'block':'none'}">
-                <label>Door ID</label><input type="text" value="${d.id}" oninput="updateDoor('id', this.value)">
-                <label>State</label><select onchange="updateDoor('state', this.value)"><option value="open" ${d.state==='open'?'selected':''}>Open</option><option value="closed" ${d.state==='closed'?'selected':''}>Closed</option><option value="locked" ${d.state==='locked'?'selected':''}>Locked</option></select>
-                <label>Key</label>
-                <select onchange="selectDoorKey(this.value)">
-                    <option value="" ${!d.keyObjId?'selected':''}>No Key</option>
-                    ${keyOptions}
-                    <option value="__new__">+ Create New Key...</option>
-                </select>
-                <label style="display:flex; align-items:center; gap:6px; margin-top:10px;"><input type="checkbox" style="width:auto; margin:0;" ${d.concealed?'checked':''} onchange="updateDoor('concealed', this.checked)"> Concealed (exit hidden while closed)</label>
-                <details style="background:#111; padding:8px; border:1px solid #333; margin-top:10px;">
-                    <summary style="font-size:0.7rem; color:#888; text-transform:uppercase; font-weight:700; cursor:pointer; user-select:none;">Custom Messages (optional)</summary>
-                    <div style="margin-top:8px;">
-                        <label>On Open</label><input type="text" value="${d.msgOpen}" oninput="updateDoor('msgOpen', this.value)">
-                        <label>On Close</label><input type="text" value="${d.msgClose}" oninput="updateDoor('msgClose', this.value)">
-                        <label>On Lock</label><input type="text" value="${d.msgLock}" oninput="updateDoor('msgLock', this.value)">
-                        <label>On Unlock</label><input type="text" value="${d.msgUnlock}" oninput="updateDoor('msgUnlock', this.value)">
-                    </div>
-                </details>
-            </div>`;
-    }
-    function updateDoor(key, val) { currentEditLink.door[key] = val; if(key === 'active') document.getElementById('door-opts').style.display = val ? 'block' : 'none'; }
-
-    function selectDoorKey(val) {
-        if(val === '__new__') {
-            const base = currentEditLink.door.id || 'door';
-            createObjectDef(base + " key", "a " + base + " key", "key", "");
-            const obj = objectLibrary[objectLibrary.length - 1];
-            obj.keyId = makeSafe(base + "_key");
-            currentEditLink.door.keyObjId = obj.id;
-        } else {
-            currentEditLink.door.keyObjId = val;
-        }
-        openDoorModal(currentEditLink.from, currentEditLink.to);
-        refreshLists();
-    }
-
-    function openDetailModal(idx) {
-        currentEditType = 'detail'; currentEditId = idx;
-        if(idx === -1) { activeRoom.details.push({ type: "look", keywords: "default", desc: "It reads: Beware." }); currentEditId = activeRoom.details.length - 1; }
-        const d = activeRoom.details[currentEditId]; openModal("Edit Detail / Sense");
-        document.getElementById('modal-body').innerHTML = `
-            <label>Type</label><select onchange="activeRoom.details[currentEditId].type = this.value"><option value="look" ${d.type==='look'?'selected':''}>Look (Item)</option><option value="listen" ${d.type==='listen'?'selected':''}>Listen (Sound)</option><option value="smell" ${d.type==='smell'?'selected':''}>Smell (Scent)</option><option value="search" ${d.type==='search'?'selected':''}>Search</option></select>
-            <label>Keywords</label><input type="text" value="${d.keywords}" oninput="activeRoom.details[currentEditId].keywords = this.value"><label>Description</label><textarea rows="6" oninput="activeRoom.details[currentEditId].desc = this.value">${d.desc}</textarea>`;
-    }
-
-    /* --- COMBAT MECHANICS --- */
-    function addMechanicToMonster() {
-        const m = monsterLibrary[currentEditId];
-        if (!m.mechanics) m.mechanics = [];
-        
-        const name = document.getElementById('mech-name').value;
-        const cmd = document.getElementById('mech-cmd').value;
-        if (!name || !cmd) {
-            alert("Name and Command are required!");
-            return;
-        }
-
-        m.mechanics.push({
-            name: name,
-            cmd: cmd,
-            priority: parseInt(document.getElementById('mech-pri').value) || 1,
-            cooldown: parseInt(document.getElementById('mech-cd').value) || 2,
-            initial_cooldown: parseInt(document.getElementById('mech-icd').value) || 0,
-            global_cooldown: parseInt(document.getElementById('mech-gcd').value) || 0,
-            condition: document.getElementById('mech-cond').value || "",
-            cast_time: parseFloat(document.getElementById('mech-cast').value) || 0,
-            interrupt: document.getElementById('mech-int').checked ? 1 : 0,
-            message: document.getElementById('mech-msg').value || "",
-            lockout: document.getElementById('mech-lock').checked ? 1 : 0
-        });
-
-        openMonsterModal(currentEditId);
-    }
-
-    function removeMechanicFromMonster(index) {
-        monsterLibrary[currentEditId].mechanics.splice(index, 1);
-        openMonsterModal(currentEditId);
-    }
-
-    /* --- MONSTER MODAL --- */
-    function openMonsterModal(idx) {
-        currentEditType = 'monster'; currentEditId = idx;
-        if(idx === -1) { createMonsterDef("guard", "a guard", "Human", "Fighter"); currentEditId = monsterLibrary.length - 1; }
-        
-        const m = monsterLibrary[currentEditId]; 
-        // Migrate old saves safely
-        if(m.levelAdj === undefined) m.levelAdj = 0;
-        if(m.spells === undefined) m.spells = [];
-        if(m.mechanics === undefined) m.mechanics = [];
-        if(m.speechOut === undefined) m.speechOut = "";
-        if(m.speechIn === undefined) m.speechIn = "";
-        if(m.speechChance === undefined) m.speechChance = 5;
-        if(m.speechLang === undefined) m.speechLang = "common";
-        if(m.isMount === undefined) m.isMount = false;
-
-        openModal("Edit Monster");
-        const alignLabel = getAlignLabel(m.alignment);
-
-        // Inventory UI
-        const invOpts = objectLibrary.map(o => `<option value="${o.id}">${o.short}</option>`).join('');
-        let invList = m.inventory.map((oid, i) => { 
-            const o = objectLibrary.find(x=>x.id==oid); 
-            return o ? `<span class="tag-pill">${o.short} <span class="remove" onclick="removeMonInv(${i})">x</span></span>` : ''; 
-        }).join('');
-
-        // Spells UI (Dropdown instead of Checkboxes)
-        let availSpells = CLASS_SPELLS[m.class] || [];
-        // Filter out spells already added so they don't show in the dropdown
-        let filteredAvailSpells = availSpells.filter(s => !m.spells.includes(s));
-        
-        let spellOpts = filteredAvailSpells.map(s => `<option value="${s}">${s}</option>`).join('');
-        let spellDropdown = filteredAvailSpells.length > 0 
-            ? `<div style="display:flex; gap:5px;"><select id="mon-spell-sel">${spellOpts}</select><button class="dir-btn" onclick="addMonSpell()">+</button></div>`
-            : `<input disabled style="background:#222; border:none;" placeholder="No more spells available">`;
-
-        let spellList = m.spells.map((s, i) => {
-            return `<span class="tag-pill">${s} <span class="remove" onclick="removeMonSpell(${i})">x</span></span>`;
-        }).join('');
-
-let mechanicsUI = `
-            <details style="background:#111; padding:8px; border:1px solid #333; margin-top:10px;" ${m.mechanics.length > 0 ? 'open' : ''}>
-                <summary style="font-size:0.7rem; color:#888; text-transform:uppercase; font-weight:700; cursor:pointer; user-select:none; outline:none;">
-                    Combat Mechanics <span style="font-size:0.6rem; font-weight:normal; text-transform:none; color:#555;">(Click to expand)</span>
-                </summary>
-                
-                <div style="margin-top:10px;">
-                    <div id="mechanics-list" style="margin-bottom: 10px;">
-                        ${m.mechanics.map((mech, i) => `
-                            <div class="list-item" style="flex-direction:column; align-items:flex-start; cursor:default;">
-                                <div style="display:flex; justify-content:space-between; width:100%;">
-                                    <span style="pointer-events:none;"><strong>${mech.name}</strong> (Cmd: <span style="color:var(--accent)">${mech.cmd}</span>)</span>
-                                    <button class="btn-red btn-sm" onclick="removeMechanicFromMonster(${i})" style="pointer-events:auto;">X</button>
-                                </div>
-                                <div style="font-size:0.75rem; color:#aaa; margin-top:4px; pointer-events:none;">
-                                    Pri: ${mech.priority} | CD: ${mech.cooldown}s | InitCD: ${mech.initial_cooldown}s | GCD: ${mech.global_cooldown}s | Cast: ${mech.cast_time}s
-                                </div>
-                                ${mech.condition ? `<div style="font-size:0.75rem; color:#8aa; pointer-events:none;">Cond: ${mech.condition}</div>` : ''}
-                                ${mech.message ? `<div style="font-size:0.75rem; color:#aa8; pointer-events:none;">Msg: ${mech.message}</div>` : ''}
-                            </div>
-                        `).join('')}
-                        ${m.mechanics.length === 0 ? '<div style="color:#666; font-size:0.8rem;">No mechanics added yet.</div>' : ''}
-                    </div>
-                    
-<div style="background:#1a1a1a; padding:10px; border:1px solid #333; border-radius:4px;">
-                        <h4 style="margin-top:0; margin-bottom:10px; color:#888;">Add New Mechanic</h4>
-                        
-                        <div style="display:flex; gap:5px; margin-bottom:2px;">
-                            <input type="text" id="mech-name" placeholder="Name (e.g. Bone Storm)" style="flex:1">
-                            <input type="text" id="mech-cmd" placeholder="Command (e.g. fear $T)" style="flex:2">
-                            <input type="number" id="mech-pri" placeholder="Pri (1)" title="Priority" style="width:60px">
-                        </div>
-                        
-                        <details style="margin-bottom:8px; font-size:0.75rem; color:#aaa;">
-                            <summary style="cursor:pointer; color:var(--accent); font-weight:bold; display:inline-block; user-select:none;">
-                                ⓘ View Command Target Substitutions
-                            </summary>
-                            <div style="background:#222; padding:8px; border:1px solid #444; border-radius:4px; margin-top:4px;">
-                                <div style="display:grid; grid-template-columns: min-content 1fr; gap: 6px 15px; color:#ccc;">
-                                    <strong style="color:#e67e22">$T</strong> <span>The current target</span>
-                                    <strong style="color:#e67e22">$A</strong> <span>The current top of aggro <span style="color:#888">(can vary from target due to taunts)</span></span>
-                                    <strong style="color:#e67e22">$a</strong> <span>The second top of aggro <span style="color:#888">(i.e. second after tank)</span></span>
-                                    <strong style="color:#e67e22">$R</strong> <span>Random person from current attackers</span>
-                                    <strong style="color:#e67e22">$r</strong> <span>Random person from attackers, <span style="color:#c0392b">EXCLUDING</span> the current target</span>
-                                    <strong style="color:#e67e22">$H</strong> <span>The current top of Healing Done</span>
-                                    <strong style="color:#e67e22">$h</strong> <span>Random attacker, <span style="color:#c0392b">EXCLUDING</span> the top of Healing Done</span>
-                                    <strong style="color:#e67e22">$C</strong> <span>Custom target. <span style="color:#888">You must override query_mechanic_target() in code</span></span>
-                                </div>
-                            </div>
-                        </details>
-
-                        <div style="display:flex; gap:5px; margin-bottom:5px;">
-                            <input type="number" id="mech-cd" placeholder="CD (s)" title="Cooldown" style="width:25%">
-                            <input type="number" id="mech-icd" placeholder="InitCD (s)" title="Initial Cooldown" style="width:25%">
-                            <input type="number" id="mech-gcd" placeholder="GCD (s)" title="Global Cooldown" style="width:25%">
-                            <input type="number" id="mech-cast" placeholder="Cast (s)" title="Cast Time" style="width:25%">
-                        </div>
-                        
-                        <input type="text" id="mech-cond" placeholder="Condition (e.g. query_hp() < 500)" style="margin-bottom:2px;">
-                        
-                        <details style="margin-bottom:8px; font-size:0.75rem; color:#aaa;">
-                            <summary style="cursor:pointer; color:var(--accent); font-weight:bold; display:inline-block; user-select:none;">
-                                ⓘ View Condition Examples
-                            </summary>
-                            <div style="background:#222; padding:8px; border:1px solid #444; border-radius:4px; margin-top:4px;">
-                                <ul style="margin:0; padding-left:15px; color:#ccc; display:flex; flex-direction:column; gap:6px;">
-                                    <li><code style="color:#e67e22">query_hp() < query_max_hp() / 2</code> <br><span style="color:#888">Triggers when the monster drops below 50% health.</span></li>
-                                    <li><code style="color:#e67e22">query_hp() < 500</code> <br><span style="color:#888">Triggers when the monster has less than 500 HP remaining.</span></li>
-                                    <li><code style="color:#e67e22">sizeof(query_attackers()) > 1</code> <br><span style="color:#888">Triggers only if fighting more than one enemy (Great for AoE abilities).</span></li>
-                                    <li><code style="color:#e67e22">$1->query_hp() < 200</code> <br><span style="color:#888">The current target is passed as $1. Triggers if the target is below 200 HP (Great for 'Execute' or finishing moves).</span></li>
-                                    <li><code style="color:#e67e22">random(100) < 30</code> <br><span style="color:#888">Adds a 30% chance to execute even if the cooldown is ready, adding unpredictability.</span></li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <input type="text" id="mech-msg" placeholder="Message on Cast (e.g. $T screams!)" style="margin-bottom:5px;">
-                        
-                        <div style="display:flex; gap:15px; margin-top:5px; margin-bottom: 10px;">
-                            <label style="display:inline-flex; align-items:center; flex-direction:row; gap:5px; margin:0; color:#ccc;">
-                                <input type="checkbox" id="mech-int" style="width:auto; margin:0;"> Interruptible
-                            </label>
-                            <label style="display:inline-flex; align-items:center; flex-direction:row; gap:5px; margin:0; color:#ccc;">
-                                <input type="checkbox" id="mech-lock" style="width:auto; margin:0;"> No Room Lockout
-                            </label>
-                        </div>
-                        <button class="action-btn btn-blue" onclick="addMechanicToMonster()">+ Add Mechanic</button>
-                    </div>
-					</div>
-            </details>
-        `;
-        document.getElementById('modal-body').innerHTML = `
-            <div style="display:flex; gap:10px;"><div style="flex:1"><label>ID Name</label><input type="text" value="${m.idName}" oninput="updateMon('idName', this.value)"></div><div style="flex:1"><label>Short Desc</label><input type="text" value="${m.short}" oninput="updateMon('short', this.value)"></div></div>
-            <div style="display:flex; gap:10px;"><div style="flex:1"><label>Lvl Adj</label><input type="number" value="${m.levelAdj}" oninput="updateMon('levelAdj', this.value)"></div><div style="flex:1"><label>Race</label><select onchange="updateMon('race',this.value)">${['Arachnid','Artrell','Aurin','Basilisk','Bat','Bee','Beetle','Beholder','Bird','Carrion-crawler','Centaur','Centipede','Chimera','Cockatrice','Crocodile','Crustacean','Dagon','Drider','Drow','Dwarf','Elf','Equine','Equine-winged','Faerie','Fish','Frog','Giant','Gnome','Half-Elf','Halfling','Half-Orc','Human','Humanoid-tail','Insectoid','nsectoid-winged','Lizardman','Merperson','Null','Nymph','Octopus','Otyugh','Quadruped','Quadruped-winged','Ray','Reptile','Reptile-winged','Satyr','Slime','Snakeman','Snae-winged','Turtle','Worm'].map(r=>`<option ${m.race===r?'selected':''}>${r}</option>`)}</select></div><div style="flex:1"><label>Class</label><select onchange="updateMon('class',this.value)">${Object.keys(CLASS_SPELLS).map(c=>`<option ${m.class===c?'selected':''}>${c}</option>`)}</select></div></div>
-            <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" style="width:auto; margin:0;" ${m.isMount?'checked':''} onchange="updateMon('isMount', this.checked)"> Is Mount (usable in Stables)</label>
-            
-            <div style="display:flex; gap:10px;">
-                <div style="flex:1">
-                    <div class="align-container" style="margin-top:10px;"><label>Alignment</label><span id="align-lbl" class="align-val">${alignLabel} (${m.alignment})</span><input type="range" min="-1250" max="1250" step="50" value="${m.alignment}" oninput="updateAlignUI(this.value)"></div>
-                </div>
-                <div style="flex:1">
-                    <label>Inventory</label><div style="display:flex; gap:5px;"><select id="mon-inv-sel">${invOpts}</select><button class="dir-btn" onclick="addMonInv()">+</button></div><div style="margin-bottom:10px; margin-top:5px;">${invList}</div>
-                </div>
-            </div>
-            
-            <label>Long Description</label><textarea rows="2" oninput="updateMon('long', this.value)">${m.long}</textarea>
-
-            <div style="background:#111; padding:8px; border:1px solid #333; margin-top:10px;">
-                <label style="margin-top:0;">Class Spells / Skills</label>
-                ${spellDropdown}
-                <div style="margin-top:5px;">${spellList}</div>
-            </div>
-
-            ${mechanicsUI}
-
-            <div style="background:#111; padding:8px; border:1px solid #333; margin-top:10px;">
-                <div style="display:flex; gap:10px;">
-                    <div style="flex:1"><label style="margin-top:0;">Speech Chance (%)</label><input type="number" value="${m.speechChance}" oninput="updateMon('speechChance', this.value)"></div>
-                    <div style="flex:1"><label style="margin-top:0;">Language</label><input type="text" value="${m.speechLang}" oninput="updateMon('speechLang', this.value)"></div>
-                </div>
-                <div style="display:flex; gap:10px;">
-                    <div style="flex:1"><label>Out-of-Combat Chat (1 per line)</label><textarea rows="3" style="font-size:0.8rem; white-space: pre;" oninput="updateMon('speechOut', this.value)" placeholder="The trees whisper secrets...">${m.speechOut}</textarea></div>
-                    <div style="flex:1"><label>In-Combat Chat (1 per line)</label><textarea rows="3" style="font-size:0.8rem; white-space: pre;" oninput="updateMon('speechIn', this.value)" placeholder="Die, intruder!">${m.speechIn}</textarea></div>
-                </div>
-            </div>
-            `;
-    }
-    
-    function createMonsterDef(idName, short, race, cls) { 
-        monsterLibrary.push({ id: Date.now()+Math.random(), idName, short, long: `A ${race.toLowerCase()}.`, race, class: cls, levelAdj: 0, gender: "neuter", alignment: 0, inventory: [], spells: [], mechanics: [], speechOut: "", speechIn: "", speechChance: 5, speechLang: "common" }); 
-    }
-    function updateAlignUI(val) { val = parseInt(val); monsterLibrary[currentEditId].alignment = val; document.getElementById('align-lbl').innerText = `${getAlignLabel(val)} (${val})`; }
-    function updateMon(k,v) { 
-        monsterLibrary[currentEditId][k]=v; 
-        if(k === 'class') { monsterLibrary[currentEditId].spells = []; openMonsterModal(currentEditId); } 
-    }
-
-    // New Add/Remove Spell functions
-    function addMonSpell() { 
-        const v = document.getElementById('mon-spell-sel').value; 
-        if(v) { 
-            if(!monsterLibrary[currentEditId].spells.includes(v)) {
-                monsterLibrary[currentEditId].spells.push(v); 
-            }
-            openMonsterModal(currentEditId); 
-        } 
-    }
-    function removeMonSpell(i) { 
-        monsterLibrary[currentEditId].spells.splice(i,1); 
-        openMonsterModal(currentEditId); 
-    }
-
-    function addMonInv() { const v=document.getElementById('mon-inv-sel').value; if(v){ monsterLibrary[currentEditId].inventory.push(v); openMonsterModal(currentEditId); } }
-    function removeMonInv(i) { monsterLibrary[currentEditId].inventory.splice(i,1); openMonsterModal(currentEditId); }
-    function addMonToRoom() { const v=document.getElementById('room-mon-select').value; if(v){activeRoom.monsters.push({id:v, msg:""}); refreshLists(); draw();} }
-
-    function openObjectModal(idx) {
-        currentEditType = 'object'; currentEditId = idx;
-        if(idx === -1) { createObjectDef("item", "a new item", "simple", ""); currentEditId = objectLibrary.length - 1; }
-        const obj = objectLibrary[currentEditId];
-        migrateObject(obj);
-        openModal("Edit Object");
-        let typeSelect = `<input disabled style="background:#222; border:none;" placeholder="N/A">`;
-        if(obj.type === 'weapon') typeSelect = `<select onchange="updateObj('subtype', this.value)">${VALID_WEAPON_TYPES.map(t=>`<option ${obj.subtype===t?'selected':''}>${t}</option>`)}</select>`;
-        else if(obj.type === 'armour') typeSelect = `<select onchange="updateObj('subtype', this.value)">${VALID_ARMOUR_TYPES.map(t=>`<option ${obj.subtype===t?'selected':''}>${t}</option>`)}</select>`;
-        else if(obj.type === 'clothing') typeSelect = `<select onchange="updateObj('subtype', this.value)">${VALID_CLOTHING_TYPES.map(t=>`<option ${obj.subtype===t?'selected':''}>${t}</option>`)}</select>`;
-        let matSelect = (obj.type === 'armour') ? `<div style="flex:1"><label>Material</label><select onchange="updateObj('material', this.value)">${VALID_MATERIALS.map(t=>`<option ${obj.material===t?'selected':''}>${t}</option>`)}</select></div>` : "";
-        let keyUI = (obj.type === 'key') ? `<div style="background:#222; padding:10px; border:1px solid #444; margin-bottom:10px;"><label>Lock Match ID</label><input type="text" value="${obj.keyId}" oninput="updateObj('keyId', this.value)"></div>` : "";
-
-        // Weapon extras
-        let weaponUI = "";
-        if(obj.type === 'weapon') {
-            weaponUI = `
-            <div style="background:#111; padding:8px; border:1px solid #333; margin-top:10px;">
-                <div style="display:flex; gap:10px;">
-                    <div style="flex:1"><label style="margin-top:0;">Hilt AC</label><input type="number" value="${obj.ac}" oninput="updateObj('ac', parseInt(this.value)||0)"></div>
-                    <div style="flex:1"><label style="margin-top:0;">Min Skill Level (0=default)</label><input type="number" value="${obj.skillLevel}" oninput="updateObj('skillLevel', parseInt(this.value)||0)"></div>
-                    <div style="flex:1"><label style="margin-top:0;">Decay Rate (0=default)</label><input type="number" value="${obj.decayRate}" oninput="updateObj('decayRate', parseInt(this.value)||0)"></div>
-                </div>
-                <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" style="width:auto; margin:0;" ${obj.poisoned?'checked':''} onchange="updateObj('poisoned', this.checked)"> Starts Poisoned</label>
-                ${obj.poisoned ? `<label>Poison Amount</label><input type="number" value="${obj.poisonAmount}" oninput="updateObj('poisonAmount', parseInt(this.value)||1)">` : ''}
-                <label>Message on Wield (optional)</label><input type="text" value="${obj.wieldMsg}" oninput="updateObj('wieldMsg', this.value)">
-                <label>Message on Unwield (optional)</label><input type="text" value="${obj.unwieldMsg}" oninput="updateObj('unwieldMsg', this.value)">
-            </div>`;
-        }
-
-        // Armour extras
-        let armourUI = "";
-        if(obj.type === 'armour') {
-            const raceOpts = ['Arachnid','Artrell','Aurin','Basilisk','Bat','Bee','Beetle','Beholder','Bird','Carrion-crawler','Centaur','Centipede','Chimera','Cockatrice','Crocodile','Crustacean','Dagon','Drider','Drow','Dwarf','Elf','Equine','Equine-winged','Faerie','Fish','Frog','Giant','Gnome','Half-Elf','Halfling','Half-Orc','Human','Humanoid-tail','Insectoid','nsectoid-winged','Lizardman','Merperson','Null','Nymph','Octopus','Otyugh','Quadruped','Quadruped-winged','Ray','Reptile','Reptile-winged','Satyr','Slime','Snakeman','Snae-winged','Turtle','Worm'];
-            armourUI = `
-            <div style="background:#111; padding:8px; border:1px solid #333; margin-top:10px;">
-                <div style="display:flex; gap:10px;">
-                    <div style="flex:1"><label style="margin-top:0;">AC Adjustment</label><input type="number" value="${obj.acAdj}" oninput="updateObj('acAdj', parseInt(this.value)||0)"></div>
-                    <div style="flex:1"><label style="margin-top:0;">Race Override (optional)</label><select onchange="updateObj('raceOverride', this.value)"><option value="" ${!obj.raceOverride?'selected':''}>-- default --</option>${raceOpts.map(r=>`<option ${obj.raceOverride===r?'selected':''}>${r}</option>`)}</select></div>
-                </div>
-                <label>Message on Wear (optional)</label><input type="text" value="${obj.wearMsg}" oninput="updateObj('wearMsg', this.value)">
-                <label>Message on Remove (optional)</label><input type="text" value="${obj.removeMsg}" oninput="updateObj('removeMsg', this.value)">
-            </div>`;
-        }
-
-        // Container / Bag extras
-        let containerUI = "";
-        if(obj.type === 'container') {
-            const keyOptions = objectLibrary.filter(o => o.type === 'key' && o.id != obj.id).map(o => `<option value="${o.id}" ${obj.contKeyObjId==o.id?'selected':''}>${o.short}</option>`).join('');
-            containerUI = `
-            <div style="background:#111; padding:8px; border:1px solid #333; margin-top:10px;">
-                <div style="display:flex; gap:10px;">
-                    <div style="flex:1"><label style="margin-top:0;">Max Capacity</label><input type="number" value="${obj.maxCapacity}" oninput="updateObj('maxCapacity', parseInt(this.value)||0)"></div>
-                    <div style="flex:1"><label style="display:flex; align-items:center; gap:6px; margin-top:22px;"><input type="checkbox" style="width:auto; margin:0;" ${obj.closeable?'checked':''} onchange="updateObj('closeable', this.checked)"> Closeable</label></div>
-                    <div style="flex:1"><label style="display:flex; align-items:center; gap:6px; margin-top:22px;"><input type="checkbox" style="width:auto; margin:0;" ${obj.startsClosed?'checked':''} onchange="updateObj('startsClosed', this.checked)"> Starts Closed</label></div>
-                </div>
-                <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" style="width:auto; margin:0;" ${obj.lockable?'checked':''} onchange="updateObj('lockable', this.checked); openObjectModal(currentEditId)"> Lockable (Bag)</label>
-                ${obj.lockable ? `
-                <div style="display:flex; gap:10px;">
-                    <div style="flex:1"><label>Opens With</label>${keyOptions ? `<select onchange="updateObj('contKeyObjId', this.value)"><option value="" ${!obj.contKeyObjId?'selected':''}>No Key</option>${keyOptions}</select>` : `<input disabled style="background:#222; border:none;" placeholder="No key objects defined yet">`}</div>
-                    <div style="flex:1"><label style="display:flex; align-items:center; gap:6px; margin-top:22px;"><input type="checkbox" style="width:auto; margin:0;" ${obj.startsLocked?'checked':''} onchange="updateObj('startsLocked', this.checked)"> Starts Locked</label></div>
-                </div>` : ''}
-                <label>Closed Description Suffix (optional)</label><input type="text" value="${obj.closedLong}" oninput="updateObj('closedLong', this.value)">
-                <label>Open Description Suffix (optional)</label><input type="text" value="${obj.openString}" oninput="updateObj('openString', this.value)">
-                <label>"Contains:" Message Override (optional)</label><input type="text" value="${obj.contMsg}" oninput="updateObj('contMsg', this.value)">
-            </div>`;
-        }
-
-        document.getElementById('modal-body').innerHTML = `
-            <div style="display:flex; gap:10px;"><div style="flex:1"><label>ID</label><input type="text" value="${obj.idName}" oninput="updateObj('idName', this.value)"></div><div style="flex:1"><label>Short</label><input type="text" value="${obj.short}" oninput="updateObj('short', this.value)"></div></div>
-            ${keyUI}<div style="display:flex; gap:10px;"><div style="flex:1"><label>Category</label><select onchange="updateObj('type', this.value); openObjectModal(currentEditId)"><option value="simple" ${obj.type==='simple'?'selected':''}>Simple</option><option value="key" ${obj.type==='key'?'selected':''}>Key</option><option value="weapon" ${obj.type==='weapon'?'selected':''}>Weapon</option><option value="armour" ${obj.type==='armour'?'selected':''}>Armour</option><option value="clothing" ${obj.type==='clothing'?'selected':''}>Clothing</option><option value="container" ${obj.type==='container'?'selected':''}>Container / Bag</option></select></div><div style="flex:1"><label>Type</label>${typeSelect}</div>${matSelect}</div>
-            <div style="display:flex; gap:10px;">
-                <div style="flex:1"><label>Lvl Adj</label><input type="number" value="${obj.levelAdj}" oninput="updateObj('levelAdj', this.value)"></div>
-                <div style="flex:1"><label>Weight Adj</label><input type="number" value="${obj.weightAdj}" oninput="updateObj('weightAdj', parseInt(this.value)||0)"></div>
-                <div style="flex:1"><label>Value Adj</label><input type="number" value="${obj.valueAdj}" oninput="updateObj('valueAdj', parseInt(this.value)||0)"></div>
-            </div>
-            <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" style="width:auto; margin:0;" ${obj.questItem?'checked':''} onchange="updateObj('questItem', this.checked)"> Quest Item (cannot be sold to shops)</label>
-            <label>Long Desc</label><textarea rows="4" oninput="updateObj('long', this.value)">${obj.long}</textarea>
-            ${weaponUI}${armourUI}${containerUI}`;
-    }
-    
-    function createObjectDef(idName, short, type, subtype) {
-        const obj = { id: Date.now()+Math.random(), idName, short, long: `It is ${short}.`, type, subtype, material: "plate", keyId: "" };
-        migrateObject(obj);
-        objectLibrary.push(obj);
-    }
-    function updateObj(k,v) {
-        objectLibrary[currentEditId][k] = v;
-        if(k==='type') {
-            if(v==='weapon') objectLibrary[currentEditId].subtype="blade";
-            else if(v==='armour') { objectLibrary[currentEditId].subtype="helmet"; objectLibrary[currentEditId].material="plate"; }
-            else if(v==='clothing') objectLibrary[currentEditId].subtype="belt";
-            else objectLibrary[currentEditId].subtype="";
-        }
-    }
-    function addObjToRoom() { const v=document.getElementById('room-obj-select').value; if(v){activeRoom.objects.push({id:v, msg:""}); refreshLists(); draw();} }
-
-    /* --- MAP DRAWING --- */
-    function draw() {
-        if (!activeRoom || !canvas.width) return;
-        ctx.save(); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.translate(canvas.width/2 + camera.x, canvas.height/2 + camera.y); ctx.scale(zoom, zoom);
-        links.forEach(l => {
-            const r1 = rooms.find(r => r.id === l.from), r2 = rooms.find(r => r.id === l.to);
-            if(!r1 || !r2 || r1.z !== currentZ || r2.z !== currentZ) return;
-            ctx.beginPath(); ctx.strokeStyle = '#444'; ctx.lineWidth = 2; ctx.moveTo(r1.x + 17, r1.y + 17); ctx.lineTo(r2.x + 17, r2.y + 17); ctx.stroke();
-            if(l.door && l.door.active) { const mx = (r1.x + r2.x)/2 + 17, my = (r1.y + r2.y)/2 + 17; ctx.fillStyle = '#c0392b'; ctx.fillRect(mx-4, my-4, 8, 8); }
-        });
-        rooms.forEach(r => {
-            if(r.z !== currentZ) return;
-            ctx.fillStyle = (r === activeRoom) ? '#e67e22' : '#2c3e50'; ctx.fillRect(r.x, r.y, 35, 35);
-            ctx.strokeStyle = (r === activeRoom) ? '#fff' : '#555'; ctx.lineWidth = 1; ctx.strokeRect(r.x, r.y, 35, 35);
-            if(r === draggingRoom && dragMoved) { ctx.save(); ctx.strokeStyle = '#e67e22'; ctx.setLineDash([4,3]); ctx.lineWidth = 2; ctx.strokeRect(r.x-2, r.y-2, 39, 39); ctx.restore(); }
-            let hasUp=false, hasDown=false; links.forEach(l => { let otherId = (l.from===r.id)?l.to:(l.to===r.id?l.from:null); if(otherId) { let o = rooms.find(x=>x.id===otherId); if(o && o.z>r.z) hasUp=true; if(o && o.z<r.z) hasDown=true; } });
-            if(hasUp) { ctx.fillStyle="#fff"; ctx.beginPath(); ctx.moveTo(r.x+25,r.y+5); ctx.lineTo(r.x+30,r.y+12); ctx.lineTo(r.x+20,r.y+12); ctx.fill(); }
-            if(hasDown){ ctx.fillStyle="#fff"; ctx.beginPath(); ctx.moveTo(r.x+25,r.y+30); ctx.lineTo(r.x+30,r.y+23); ctx.lineTo(r.x+20,r.y+23); ctx.fill(); }
-            if(r.monsters.length) { ctx.fillStyle="#8e44ad"; ctx.beginPath(); ctx.arc(r.x+35,r.y,5,0,6.28); ctx.fill(); }
-            if(r.objects.length) { ctx.fillStyle="#27ae60"; ctx.beginPath(); ctx.arc(r.x+35,r.y+35,5,0,6.28); ctx.fill(); }
-            if(r.details.length) { ctx.fillStyle="#3498db"; ctx.beginPath(); ctx.arc(r.x,r.y+35,5,0,6.28); ctx.fill(); }
-        });
-        ctx.restore();
-    }
-
-    /* --- ZOOM --- */
-    function setZoom(z) {
-        zoom = Math.min(3, Math.max(0.3, z));
-        const lbl = document.getElementById('zoom-label');
-        if(lbl) lbl.innerText = Math.round(zoom * 100) + "%";
-        draw();
-    }
-    function zoomIn() { setZoom(zoom * 1.25); }
-    function zoomOut() { setZoom(zoom / 1.25); }
-    function zoomReset() { setZoom(1); }
-    function onWheel(e) {
-        e.preventDefault();
-        setZoom(zoom * (e.deltaY < 0 ? 1.1 : 0.9));
-    }
-
-    /* --- HOVER TOOLTIP --- */
-    function showTooltip(room, x, y) {
-        const el = document.getElementById('room-tooltip');
-        if(!el) return;
-        el.style.left = (x + 16) + 'px';
-        el.style.top = (y + 16) + 'px';
-        el.innerHTML = `<strong>${room.name}</strong>`;
-        el.style.display = 'block';
-    }
-    function hideTooltip() {
-        const el = document.getElementById('room-tooltip');
-        if(el) el.style.display = 'none';
-    }
-
-    /* --- MOUSE / DRAG HANDLING --- */
-    function worldPos(e) {
-        const r = canvas.getBoundingClientRect();
-        return {
-            x: (e.clientX - r.left - (canvas.width/2 + camera.x)) / zoom,
-            y: (e.clientY - r.top - (canvas.height/2 + camera.y)) / zoom
-        };
-    }
-
-    function onDown(e) {
-        const p = worldPos(e);
-        const clicked = rooms.find(rm => p.x>rm.x && p.x<rm.x+35 && p.y>rm.y && p.y<rm.y+35 && rm.z==currentZ);
-        if(clicked) {
-            draggingRoom = clicked;
-            dragStartMouse = {x:e.clientX, y:e.clientY};
-            dragOrigin = {x:clicked.x, y:clicked.y};
-            dragMoved = false;
-        } else {
-            isPanning = true; lastMouse = {x:e.clientX, y:e.clientY};
-        }
-    }
-
-    function onMove(e) {
-        if(isPanning) { camera.x += e.clientX - lastMouse.x; camera.y += e.clientY - lastMouse.y; lastMouse = {x:e.clientX, y:e.clientY}; hideTooltip(); draw(); return; }
-        if(draggingRoom) {
-            const dx = (e.clientX - dragStartMouse.x) / zoom;
-            const dy = (e.clientY - dragStartMouse.y) / zoom;
-            if(Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
-            if(dragMoved) { draggingRoom.x = dragOrigin.x + dx; draggingRoom.y = dragOrigin.y + dy; hideTooltip(); draw(); }
-            return;
-        }
-        const p = worldPos(e);
-        const hovered = rooms.find(rm => p.x>rm.x && p.x<rm.x+35 && p.y>rm.y && p.y<rm.y+35 && rm.z==currentZ);
-        if(hovered) showTooltip(hovered, e.clientX, e.clientY); else hideTooltip();
-    }
-
-    function onUp(e) {
-        isPanning = false;
-        if(!draggingRoom) return;
-        if(dragMoved) {
-            const G = 60;
-            const snappedX = Math.round(draggingRoom.x / G) * G;
-            const snappedY = Math.round(draggingRoom.y / G) * G;
-            const collision = rooms.find(rm => rm !== draggingRoom && rm.z === draggingRoom.z && rm.x === snappedX && rm.y === snappedY);
-            if(collision) { draggingRoom.x = dragOrigin.x; draggingRoom.y = dragOrigin.y; }
-            else { draggingRoom.x = snappedX; draggingRoom.y = snappedY; }
-            draw();
-        } else {
-            activeRoom = draggingRoom;
-            syncUI();
-        }
-        draggingRoom = null;
-    }
-
-    function resize() { canvas.width = canvas.parentElement.clientWidth; canvas.height = canvas.parentElement.clientHeight; draw(); }
-
-    /* --- EXPORT GENERATION --- */
-    function makeSafe(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || "unk"; }
-    function getLevelStr(adj) { adj = parseInt(adj) || 0; if(adj === 0) return "BASE_LEVEL"; return adj > 0 ? `BASE_LEVEL+${adj}` : `BASE_LEVEL${adj}`; }
-
-    // --- ASCII MAP GENERATOR ---
-    function generateASCIIMap(roomMap) {
-        const zLevels = [...new Set(rooms.map(r => r.z))].sort((a,b) => b - a);
-        let output = "";
-        const symbols = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789abcdefghijklmnopqrstuvwxyz";
-
-        zLevels.forEach(z => {
-            output += `\n=== LEVEL ${z} ===\n\n`;
-            const floorRooms = rooms.filter(r => r.z === z);
-            if(floorRooms.length === 0) return;
-
-            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-            floorRooms.forEach(r => {
-                if(r.x < minX) minX = r.x; if(r.y < minY) minY = r.y;
-                if(r.x > maxX) maxX = r.x; if(r.y > maxY) maxY = r.y;
-            });
-
-            const xOffset = Math.abs(minX);
-            const yOffset = Math.abs(minY);
-            const gridW = Math.ceil((maxX - minX) / 60) + 1;
-            const gridH = Math.ceil((maxY - minY) / 60) + 1;
-            const charW = gridW * 6 + 1;
-            const charH = gridH * 3 + 1;
-
-            let buffer = Array(charH).fill(null).map(() => Array(charW).fill(' '));
-
-            floorRooms.forEach(r => {
-                const gx = (r.x - minX) / 60;
-                const gy = (r.y - minY) / 60;
-                const tx = gx * 6;
-                const ty = gy * 3;
-
-                const roomName = makeSafe(r.name);
-                let symbol = "*";
-                const idx = floorRooms.indexOf(r);
-                if(idx < symbols.length) symbol = symbols[idx];
-
-                if(r.x === 0 && r.y === 0 && r.z === 0) {
-                    buffer[ty][tx] = '['; buffer[ty][tx+1] = '+'; buffer[ty][tx+2] = ']';
-                } else {
-                    buffer[ty][tx] = '['; buffer[ty][tx+1] = symbol; buffer[ty][tx+2] = ']';
-                }
-
-                links.forEach(l => {
-                    let other = null;
-                    if(l.from === r.id) other = rooms.find(x => x.id === l.to);
-                    else if(l.to === r.id) other = rooms.find(x => x.id === l.from);
-                    
-                    if(other && other.z === z) {
-                        const dx = (other.x - r.x) / 60;
-                        const dy = (other.y - r.y) / 60;
-
-                        if(dx === 1 && dy === 0) { buffer[ty][tx+3] = '-'; buffer[ty][tx+4] = '-'; buffer[ty][tx+5] = '-'; }
-                        else if(dx === 0 && dy === 1) { buffer[ty+1][tx+1] = '|'; buffer[ty+2][tx+1] = '|'; }
-                        else if(dx === 1 && dy === 1) { buffer[ty+1][tx+4] = '\\'; }
-                        else if(dx === -1 && dy === 1) { buffer[ty+1][tx-2] = '/'; }
-                    }
-                });
-            });
-
-            output += buffer.map(row => row.join('')).join('\n') + "\n\n";
-            output += "Legend:\n";
-            if(floorRooms.some(r => r.x==0 && r.y==0 && r.z==0)) output += "  [+] Start Room (0,0,0)\n";
-            floorRooms.forEach((r, i) => {
-                let sym = (i < symbols.length) ? symbols[i] : "*";
-                if(!(r.x===0 && r.y===0 && r.z===0)) {
-                    const fname = roomMap[r.id];
-                    output += `  [${sym}] ${r.name} (${fname})\n`;
-                }
-            });
-            output += "--------------------------------------\n";
-        });
-
-        return output;
-    }
-
-    async function exportLPC() {
-        rooms.forEach(migrateRoom);
-        links.forEach(migrateLink);
-        objectLibrary.forEach(migrateObject);
-        const zip = new JSZip();
-        const area = exportSettings.areaName || "area";
-        const path = exportSettings.basePath.replace(/\/$/, '') + '/';
-        const blvl = parseInt(exportSettings.baseLevel) || 5;
-        
-        const f = zip.folder(area);
-        f.folder("include").file("include.h", `#include <std.h>\n#define MY_PATH "${path}"\n#define ROOMDIR MY_PATH+"rooms/"\n#define MONDIR MY_PATH+"mon/"\n#define OBJDIR MY_PATH+"obj/"\n#define BASE_LEVEL ${blvl}`);
-        
-        const objMap = {};
-        objectLibrary.forEach(o => {
-            const parts = o.idName.split(',').map(s => s.trim());
-            const primeId = parts[0].toLowerCase();
-            const allIds = parts.map(s => `"${s.toLowerCase()}"`);
-            const fname = makeSafe(parts[0]) + ".c";
-            objMap[o.id] = fname;
-            allIds.push(`"${o.type}"`);
-
-            let universal = [];
-            if(o.weightAdj) universal.push(`    set_weight(query_weight() + ${o.weightAdj});`);
-            if(o.valueAdj) universal.push(`    set_value(query_value() + ${o.valueAdj});`);
-            if(o.questItem) universal.push(`    set_destroy();`);
-
-            let xtra = "";
-            let inheritType = "OBJECT";
-            if(o.type==='key') {
-                inheritType = "KEY";
-                xtra = `    set_key_id("${o.keyId || primeId}");`;
-            } else if(o.type==='weapon') {
-                inheritType = "WEAPON";
-                let wLines = [`    set_type("${o.subtype}");`];
-                if(o.ac) wLines.push(`    set_ac(${o.ac});`);
-                if(o.skillLevel) wLines.push(`    set_skill_level(${o.skillLevel});`);
-                if(o.decayRate) wLines.push(`    set_decay_rate(${o.decayRate});`);
-                if(o.poisoned) wLines.push(`    add_poisoning(${o.poisonAmount||10});`);
-                if(o.wieldMsg) wLines.push(`    set_wield("${o.wieldMsg}");`);
-                if(o.unwieldMsg) wLines.push(`    set_unwield("${o.unwieldMsg}");`);
-                xtra = wLines.join('\n');
-            } else if(o.type==='armour') {
-                inheritType = "ARMOUR";
-                let aLines = [`    set_type("${o.subtype}");`];
-                if(o.subtype !== 'cloak') aLines.push(`    set_subtype("${o.material}");`);
-                if(o.raceOverride) aLines.push(`    set_race("${o.raceOverride.toLowerCase()}");`);
-                if(o.acAdj) aLines.push(`    set_ac(query_ac() + ${o.acAdj});`);
-                if(o.wearMsg) aLines.push(`    set_wear("${o.wearMsg}");`);
-                if(o.removeMsg) aLines.push(`    set_remove("${o.removeMsg}");`);
-                xtra = aLines.join('\n');
-            } else if(o.type==='clothing') {
-                inheritType = "CLOTHING";
-                xtra = `    set_type("${o.subtype}");`;
-            } else if(o.type==='container') {
-                inheritType = o.lockable ? "BAG" : "CONTAINER";
-                let cLines = [];
-                cLines.push(`    set_max_capacity(${o.maxCapacity||200});`);
-                cLines.push(`    set_closeable(${o.closeable?1:0});`);
-                cLines.push(`    toggle_closed(${o.startsClosed?0:1});`);
-                if(o.lockable) {
-                    let keyObj = o.contKeyObjId ? objectLibrary.find(k=>k.id==o.contKeyObjId) : null;
-                    if(keyObj) {
-                        let keyPrime = keyObj.idName.split(',')[0].trim().toLowerCase();
-                        cLines.push(`    set_key("${keyPrime}");`);
-                    }
-                    cLines.push(`    toggle_lock(${o.startsLocked?1:0});`);
-                }
-                if(o.closedLong) cLines.push(`    set_closed_long("${o.closedLong}");`);
-                if(o.openString) cLines.push(`    set_open_string("${o.openString}");`);
-                if(o.contMsg) cLines.push(`    set_cont_msg("${o.contMsg}");`);
-                xtra = cLines.join('\n');
-            }
-            xtra = [xtra, ...universal].filter(Boolean).join('\n');
-
-            f.folder("obj").file(fname, `#include "../include/include.h"\ninherit ${inheritType};\nvoid create() {\n    ::create();\n    set_name("${primeId}");\n    set_id(({${allIds.join(',')}}));\n${formatLPC("set_short", o.short)}\n${formatLPC("set_long", o.long)}\n    set_level(${getLevelStr(o.levelAdj)});\n${xtra}\n}`);
-        });
-
-        const monMap = {};
-        monsterLibrary.forEach(m => {
-            const parts = m.idName.split(',').map(s => s.trim());
-            const primeId = parts[0].toLowerCase();
-            const allIds = parts.map(s => `"${s.toLowerCase()}"`);
-            allIds.push(`"${m.race.toLowerCase()}"`);
-            const fname = makeSafe(parts[0]) + ".c";
-            monMap[m.id] = fname;
-            
-            let gear = ""; m.inventory.forEach(id => { if(objMap[id]) gear += `    add_object(OBJDIR+"${objMap[id]}");\n`; });
-            if(gear) gear += `    command("wear all");\n    command("wield all");\n`;
-            let clsCode = (m.class && m.class.toLowerCase() !== "none") ? `    set_class("${m.class.toLowerCase()}");\n` : "";
-            
-            let spellCode = (m.spells && m.spells.length > 0) ? `    set_spells(({"${m.spells.join('","')}"}));\n` : "";
-            
-            let speechCode = "";
-            let chance = parseInt(m.speechChance) || 5;
-            let lang = m.speechLang || "common";
-            
-            let outChat = m.speechOut ? m.speechOut.split('\n').map(s=>s.trim()).filter(s=>s!=="") : [];
-            if(outChat.length > 0) {
-                speechCode += `    set_speech(${chance}, "${lang}", ({\n        "${outChat.join('",\n        "')}"\n    }), 0);\n`;
-            }
-            
-            let inChat = m.speechIn ? m.speechIn.split('\n').map(s=>s.trim()).filter(s=>s!=="") : [];
-            if(inChat.length > 0) {
-                speechCode += `    set_speech(${chance}, "${lang}", ({\n        "${inChat.join('",\n        "')}"\n    }), 1);\n`;
-            }
-
-            let mechanicsCode = "";
-            if (m.mechanics && m.mechanics.length > 0) {
-                m.mechanics.forEach(mech => {
-                    let mechStr = `    add_mechanic("${mech.name}", "${mech.cmd}", ${mech.priority}, ${mech.cooldown}`;
-                    if(mech.initial_cooldown || mech.global_cooldown || mech.condition || mech.cast_time || mech.interrupt || mech.message || mech.lockout) {
-                        mechStr += `, ${mech.initial_cooldown}, ${mech.global_cooldown}, ${mech.condition ? `(: ${mech.condition} :)` : '0'}, ${mech.cast_time}, ${mech.interrupt}, ${mech.message ? `"${mech.message}"` : '0'}, ${mech.lockout}`;
-                    }
-                    mechStr += `);\n`;
-                    mechanicsCode += mechStr;
-                });
-            }
-
-            f.folder("mon").file(fname, `#include "../include/include.h"\ninherit MONSTER;\nvoid create() {\n    ::create();\n    set_name("${primeId}");\n    set_id(({${allIds.join(',')}}));\n${formatLPC("set_short", m.short)}\n${formatLPC("set_long", m.long)}\n    set_level(${getLevelStr(m.levelAdj)});\n    set_race("${m.race.toLowerCase()}");\n${clsCode}    set_gender("${m.gender}");\n    set_alignment(${m.alignment});\n${spellCode}${speechCode}${mechanicsCode}${gear}}`);
-        });
-
-        const rMap = {}; const names = {};
-        rooms.forEach(r => { let n = makeSafe(r.name); names[n] = (names[n]||0) + 1; rMap[r.id] = (names[n]>1 ? `${n}_${names[n]}` : n) + ".c"; });
-
-        rooms.forEach(r => {
-            let ex = [], doors = [], mons = [], objs = [], looks = [], listens = [], smells = [], searches = [];
-            links.forEach(l => {
-                let tr = null;
-                if(l.from==r.id) tr=rooms.find(x=>x.id==l.to); else if(l.to==r.id) tr=rooms.find(x=>x.id==l.from);
-                if(tr) {
-                    let d="unknown";
-                    if(tr.z>r.z)d="up"; else if(tr.z<r.z)d="down";
-                    else if(tr.y<r.y) { if(tr.x<r.x)d="northwest"; else if(tr.x>r.x)d="northeast"; else d="north"; }
-                    else if(tr.y>r.y) { if(tr.x<r.x)d="southwest"; else if(tr.x>r.x)d="southeast"; else d="south"; }
-                    else { if(tr.x>r.x)d="east"; else if(tr.x<r.x)d="west"; }
-                    ex.push(`        "${d}" : ROOMDIR+"${rMap[tr.id].replace('.c','')}"`);
-                    if(l.door && l.door.active) {
-                        let keyObj = l.door.keyObjId ? objectLibrary.find(o => o.id == l.door.keyObjId) : null;
-                        let k = keyObj ? `"${keyObj.keyId || makeSafe(keyObj.idName.split(',')[0].trim())}"` : "0";
-                        let istate = (l.door.state === 'open') ? "ISTATE_OPEN" : (l.door.state === 'locked' ? "ISTATE_LOCKED" : "0");
-                        let extra = "";
-                        if(l.door.concealed || istate !== '0') {
-                            extra = `, 0, ${l.door.concealed ? '1' : '0'}${istate!=='0' ? ', '+istate : ''}`;
-                        }
-                        doors.push(`    set_door("${l.door.id}", "${d}", ${k}${extra});`);
-                        if(l.door.msgOpen) doors.push(`    set_open("${l.door.id}", "${l.door.msgOpen}");`);
-                        if(l.door.msgClose) doors.push(`    set_close("${l.door.id}", "${l.door.msgClose}");`);
-                        if(l.door.msgLock) doors.push(`    set_lock("${l.door.id}", "${l.door.msgLock}");`);
-                        if(l.door.msgUnlock) doors.push(`    set_unlock("${l.door.id}", "${l.door.msgUnlock}");`);
-                    }
-                }
-            });
-            r.details.forEach(det => {
-                let keys = det.keywords.split(',').map(k=>`"${k.trim()}"`).join(',');
-                if(det.type === 'look') looks.push(`        ({${keys}}) : "${det.desc}"`);
-                else if(det.type === 'listen') listens.push(`    set_listen(({${keys}}), "${det.desc}");`);
-                else if(det.type === 'smell') smells.push(`    set_smell(({${keys}}), "${det.desc}");`);
-                else if(det.type === 'search') searches.push(`    set_search(({${keys}}), "${det.desc}");`);
-            });
-            
-            r.monsters.forEach(entry => { if(monMap[entry.id]) mons.push(`    add_object(MONDIR+"${monMap[entry.id]}", "${entry.msg||''}", RT_TRACK);`); });
-            r.objects.forEach(entry => { if(objMap[entry.id]) objs.push(`    add_object(OBJDIR+"${objMap[entry.id]}", "${entry.msg||''}", RT_TRACK);`); });
-
-            let exCode = ex.length ? `    set_exits(([\n${ex.join(',\n')}\n    ]));` : "";
-            let lookCode = looks.length ? `    set_items(([\n${looks.join(',\n')}\n    ]));` : "";
-            let terrainCode = (r.terrain && r.terrain !== "indoor") ? `    set_terrain("${r.terrain}");\n` : "";
-            let pathCode = (r.path && r.path > 0) ? `    set_path(${r.path});\n` : "";
-            let lightCode = "";
-            if(r.light !== undefined && r.light !== 0) lightCode += `    set_light(${r.light});\n`;
-            if(r.nightLight !== undefined && r.nightLight !== "" && r.nightLight !== null) lightCode += `    set("night light",${r.nightLight});\n`;
-            let combatCode = r.combatModifier ? `    set("combat modifier",${r.combatModifier});\n` : "";
-            let heightCode = r.height ? `    set_height(${r.height});\n` : "";
-            let noPickCode = r.noPick ? (r.noPickMsg ? `    set("no pick","${r.noPickMsg}");\n` : `    set("no pick",1);\n`) : "";
-            let commentBlock = r.comments ? r.comments.split('\n').map(l=>`// ${l}`).join('\n') + "\n" : "";
-
-            // --- Atmospherics ---
-            let atmosInherit = "", atmosCode = "", atmosInit = "";
-            if(r.atmos && r.atmos.active && r.atmos.messages.length > 0) {
-                atmosInherit = "\ninherit ATMOS;";
-                let msgsFmt = r.atmos.messages.map(m=>`"${m}"`).join(',\n        ');
-                atmosCode = `    set_atmos(${r.atmos.chance||20}, ({\n        ${msgsFmt}\n    }), ${r.atmos.sequential?1:0});\n`;
-                atmosInit = `\n\nvoid init() {\n    room::init();\n    atmos::init();\n}`;
-            }
-
-            // --- Fishing ---
-            let fishInherit = "", fishCode = "", fishReset = "";
-            if(r.fishing && r.fishing.active) {
-                fishInherit = "\ninherit PIER;";
-                fishCode += `    set_max_fishing(${r.fishing.maxFishing||5});\n`;
-                fishCode += `    set_chance(${r.fishing.chance||4});\n`;
-                fishCode += `    set_max_catch(${r.fishing.maxCatch||5});\n`;
-                if(r.fishing.fish && r.fishing.fish.length > 0) {
-                    let fishMap = r.fishing.fish.map(fi => `"${fi.name}":${fi.strength}`).join(',');
-                    fishCode += `    set_fish(([${fishMap}]));\n`;
-                }
-                fishReset = `\n\nvoid reset() {\n    room::reset();\n    pier::reset();\n}`;
-            }
-
-            // --- Stable ---
-            let stableInherit = "", stableCode = "";
-            if(r.stable && r.stable.active) {
-                stableInherit = "\ninherit STABLE;";
-                let horseFiles = r.stable.horses.map(mid => monMap[mid] ? `MONDIR+"${monMap[mid]}"` : null).filter(Boolean).join(', ');
-                stableCode += `    set_horses(({${horseFiles}}));\n`;
-                if(r.stable.currency) stableCode += `    set_currency("${r.stable.currency}");\n`;
-                if(r.stable.allowed) {
-                    let allowedArr = r.stable.allowed.split(',').map(s=>`"${s.trim()}"`).join(',');
-                    stableCode += `    set_allowed_currencies(({${allowedArr}}));\n`;
-                }
-                if(r.stable.disallowed) {
-                    let disallowedArr = r.stable.disallowed.split(',').map(s=>`"${s.trim()}"`).join(',');
-                    stableCode += `    set_disallowed_currencies(({${disallowedArr}}));\n`;
-                }
-            }
-
-            let inheritLine = `inherit ROOM;${atmosInherit}${fishInherit}${stableInherit}`;
-            let extraFuncs = `${atmosInit}${fishReset}`;
-
-            f.folder("rooms").file(rMap[r.id], `${commentBlock}#include "../include/include.h"\n${inheritLine}\nvoid create() {\n    ::create();\n${formatLPC("set_short", r.name)}\n${formatLPC("set_long", r.longDesc)}\n${terrainCode}${pathCode}${lightCode}${combatCode}${heightCode}${noPickCode}${lookCode}\n${listens.join('\n')}\n${smells.join('\n')}\n${searches.join('\n')}\n${exCode}\n${doors.join('\n')}\n${mons.join('\n')}\n${objs.join('\n')}\n${atmosCode}${fishCode}${stableCode}}${extraFuncs}`);
-        });
-
-        f.folder("docs").file("map.txt", generateASCIIMap(rMap));
-
-        const totalMonsters = rooms.reduce((acc, r) => acc + r.monsters.length, 0);
-        const totalObjects = rooms.reduce((acc, r) => acc + r.objects.length, 0);
-        
-        const statsContent = `Project Statistics
-==================
-Area Name:  ${exportSettings.areaName}
-Base Path:  ${exportSettings.basePath}
-Base Level: ${exportSettings.baseLevel}
-
-Counts
-------
-Total Rooms:        ${rooms.length}
-Placed Monsters:    ${totalMonsters}
-Placed Objects:     ${totalObjects}
-Unique Monster Defs:${monsterLibrary.length}
-Unique Object Defs: ${objectLibrary.length}
-`;
-        f.folder("docs").file("stats.txt", statsContent);
-
-        saveAs(await zip.generateAsync({type:"blob"}), `${area}.zip`);
-    }
-
-    function downloadJSON() { saveAs(new Blob([JSON.stringify({ rooms, links, objectLibrary, monsterLibrary, exportSettings })],{type:'application/json'}), 'mud.json'); }
-    function importData() { let i = document.createElement('input'); i.type='file'; i.onchange=e=>{ let r=new FileReader(); r.onload=ev=>{ let d=JSON.parse(ev.target.result); rooms=d.rooms; links=d.links; objectLibrary=d.objectLibrary||[]; monsterLibrary=d.monsterLibrary||[]; exportSettings=d.exportSettings||exportSettings; objectLibrary.forEach(migrateObject); rooms.forEach(migrateRoom); links.forEach(migrateLink); activeRoom=rooms[0]; currentZ=activeRoom.z; document.getElementById('area-name').value = exportSettings.areaName; document.getElementById('base-path').value = exportSettings.basePath; document.getElementById('base-level').value = exportSettings.baseLevel; syncUI(); }; r.readAsText(e.target.files[0]); }; i.click(); }
-
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-</script>
+<script src="js/constants.js"></script>
+<script src="js/util.js"></script>
+<script src="js/state.js"></script>
+<script src="js/macros.js"></script>
+<script src="js/lpc.js"></script>
+<script src="js/map.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

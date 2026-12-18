@@ -1,0 +1,19 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   owner_euid()%^RESET%^
+
+string owner_euid(mixed val);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the effective user id (EUID) of the owner of the given object.
+For objects made by wizards, this will be the name of the wizard, and
+for other objects it will be equal to the object EUID.
+
+%^CYAN%^EXAMPLES%^RESET%^
+owner_euid(environment(this_player())
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/security/owner_euid.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+export_uid(), geteuid(), seteuid(), getuid()
+
+Contact the Docs department with any errors in this document. 

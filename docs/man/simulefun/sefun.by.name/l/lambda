@@ -1,0 +1,17 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   lambda%^RESET%^
+
+mixed lambda(string);
+
+%^CYAN%^DESCRIPTION:%^RESET%^
+This functions accepts a string and compiles it into an anonymous
+function which it returns.
+
+%^CYAN%^EXAMPLES%^RESET%^
+lambda("return 2+2;") would return a function pointer that
+evaluates to 5.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/corelib/lambda.c
+
+Contact the Docs department with any errors in this document. 
+(and if you didn't spot the error above, you ought to be ridded)

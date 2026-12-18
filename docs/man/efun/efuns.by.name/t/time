@@ -1,0 +1,7 @@
+time - get the current time
+
+int time ();
+
+Returns the current system time in seconds since the epoch.
+
+See also: ctime

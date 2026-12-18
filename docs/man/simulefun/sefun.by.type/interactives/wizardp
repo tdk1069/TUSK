@@ -1,0 +1,17 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   wizardp()%^RESET%^
+
+int wizardp(object);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns 1 if the object is of position Wizard or above, and 0 otherwise.
+The positions are defined in /adm/db/groups.db
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/interactives/positions.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+godp(), archp(), sagep(), adminp(), mentorp(), eldarp(), seniorp(),
+apprenticep(), ambassadorp(), councilp(), leaderp(), noblep(), 
+deputyp(), topdog(), check_positions()
+
+Contact the Docs department with any errors in this document. 

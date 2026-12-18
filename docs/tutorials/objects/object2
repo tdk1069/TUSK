@@ -1,0 +1,23 @@
+
+2) SPECIAL FUNCTIONS IN OBJECTS
+
+A player discovers a bottle of wine and wants to pull the cork out and then 
+drink it. Is this possible? Yes! Add_actions can be used in objects just like in rooms, 
+armour and weapons, and they are used in exactly the same way. Have a look at -
+
+'/doc/coding/tutorials/rooms/rooms3'
+
+This explains the general basics. For item examples, take a look at -
+
+'/doc/coding/tutorials/advanced/actions'
+
+You decide to code a parchment, that can only be read at midday. This can
+be done by using 'COMBINE'. This can also be used, for example, that Druids
+can see mistletoe when looking at a bunch of herbs. Well, have a look at -
+
+'/doc/coding/tutorials/rooms/rooms5'
+
+For an example look at -
+
+'/doc/coding/tutorials/advanced/combine'
+

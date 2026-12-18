@@ -1,0 +1,18 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   mud_name()%^RESET%^
+
+string mud_name();
+
+%^CYAN%^DESCRIPTION%^RESET%^
+This simply returns the full official name of the mud.  This should
+be used in preference to hard-coding the name of the mud in code,
+to ensure that the code is easily portable (for example, if a test
+copy of the mud is taken, such as Heffalump).
+
+%^CYAN%^LOCATION
+/adm/obj/sefun/corelib/mud_info.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+version(), architecture(), mudlib(), mudlib_version(), server(),
+query_host_port()
+
+Contact the Docs department with any errors in this document. 

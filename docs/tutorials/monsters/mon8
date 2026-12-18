@@ -1,0 +1,71 @@
+
+8) DEATH FUNCTIONS
+
+When monsters get taken down to zero hit points, they die. 
+Normally. So what if you wanted, say, a vampire that turns 
+to gas when it 'dies', only to retreat to another room and 
+reform? Or alternatively, something like my friendly 'flambe 
+zombie' that explodes when it dies. What you need is a way 
+to call a function when the monster 'dies'. It can be done,
+and it is set using the function 'set_die'.
+
+Set_die takes one of two arguments; a string, or a function 
+pointer. If it's a string, then that string is printed instead 
+of one of the standard ones when the monster dies. An example 
+could be:
+
+set_die("The orc crumbles to the ground, bleeding profusely.");
+
+The second form is that of a function pointer, and in this case 
+it is the return value of the function that is important. The 
+argument to the function 'pointed to' is an array (of objects), 
+containing all the creatures that were attacking the monster 
+when it died.
+
+If the function returns 1 the monster dies as normally.
+If it returns 0, the monster does NOT die - no exp is given,
+no kill etc. If it returns 1 and you call 'set_destroy(1);' 
+in the monster, it dies normally, but no corpse is left behind!
+
+The following is an example. The monster will die as normal, 
+but will do 10 damage to all its foes attacking it when it 
+does so, and will leave no corpse.
+
+First, before the create, we define:
+
+int death_func(object *attackers);
+
+Then in the create() we put:
+
+set_die((:death_func:));
+
+and then:
+
+int death_func(object *attackers)
+{
+    object *who;
+    message("my_combat","The Zombie's corpse explodes in a huge "
+            "gout of fire! Unfortunately, you're in the blast "  
+            "radius!!",attackers,this_object());
+       /* Sends message to everything in the same room as the    */
+       /* monster EXCEPT for the monster itself.                 */
+
+     who = all_inventory(environment(this_object())) - 
+                                   ({this_object()});
+       /* Makes a list of all objects in the current room apart  */
+       /* from the monster.                                      */
+
+     who = who->is_living() - ({ 0 });
+       /* Filters out non-living objects.                        */
+
+    who->hit_player("torso",10,({"fire"}));
+       /* And toast the rest with fire damage!                   */
+
+    set_destroy(1);
+       /* Prevents a corpse from being left behind after death.  */
+    return 1;
+}
+
+Those nasty disguised demons in the outlands tomb make an excellent
+use of death_functions. Remember how Blackheart seems to explode?
+%^GREEN%^/d/outlands/tomb/npc/rogue.c%^RESET%^.

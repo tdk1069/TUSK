@@ -1,0 +1,53 @@
+6) Books
+
+If you wish to create a book, there is an inheritable defined which allows
+you to do this. First of all, inherit BOOK; instead of inherit OBJECT;
+
+Next, set up all normal object properties as per normal, ie set_weight(),
+set_name() etc etc. The book-specific functions are:
+
+%^CYAN%^* set_dir(string) 
+  accepts a string that describes the path to the directory that contains
+  the 'pages'. It may or may not end in "/", though this is recommended.
+  The names that you give your files will become the headings in the book's
+  index. The first free characters of the filename will, however, be cut
+  off, and used as a means to sort the pages into order. Ie a page that 
+  starts with 'a1-' will be displayed before one that starts 'a2-' etc.
+  Spaces can be specified by using an underscore, ie a file called
+  '03-The_Big_Book' will give an index entry of 'The Big Book', and it will
+  be the third entry in the book, assuming the pages are number 01-, 02-,
+  03- etc.
+
+%^CYAN%^* set_default_lang(string)
+  This is optional and sets the language the whole book is written in. If
+  you don't set this, the book can be read and understood by everybody.
+
+%^CYAN%^* set_langs(int, string)
+  Sets the language of individual pages, where 'int' is the page number and
+  'string' the language the page shall be in. The language is not bound to
+  the standard ones. You must call this AFTER set_dir(), or you will 
+  experience problems.
+
+An example book might be:
+
+#include <std.h>
+inherit BOOK;
+
+void create()
+{
+    ::create();
+    set_name("book");
+    set_short("Example Book");
+    set_id(({"book","example book"}));
+    set_long("An old leather book. You may 'read index' to see what the "
+	     "index, or 'read <page number>' to read a particular page.");
+    set_weight(50);
+    set_value(10);
+    set_dir("/d/town/docs/wibble");
+    set_default_lang("farsi"); 
+}
+
+This will give you a full book, that can be read and which will respond
+faithfully to magics like 'Comprehend'. 
+
+Written by Phelyan in April 1999

@@ -1,0 +1,278 @@
+{
+ "version": 9,
+ "exportSettings": {
+  "areaName": "old_mill",
+  "basePath": "/d/domain/old_mill/",
+  "baseLevel": 8
+ },
+ "rooms": [
+  {
+   "id": "r_gate",
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "name": "Before the Old Mill",
+   "longDesc": "A rutted track ends at a sagging wooden gate. Beyond it the old mill leans over the river, its wheel still. Brambles crowd the fence on either side.",
+   "terrain": "road",
+   "path": 2,
+   "light": 2,
+   "details": [
+    {
+     "type": "look",
+     "keywords": "gate, wooden gate",
+     "desc": "The gate hangs from one hinge and creaks in the wind."
+    },
+    {
+     "type": "look",
+     "keywords": "mill, old mill",
+     "desc": "A tall timber building, grey with age, its windows dark."
+    },
+    {
+     "type": "look",
+     "keywords": "brambles, fence",
+     "desc": "[[Season 1]]"
+    },
+    {
+     "type": "listen",
+     "keywords": "river",
+     "desc": "The river chuckles over stones somewhere beyond the mill."
+    }
+   ],
+   "macros": {
+    "1": {
+     "type": "season",
+     "values": [
+      "Bare, thorny canes tangle along the fence.",
+      "Pale blossom dots the brambles along the fence.",
+      "The brambles are heavy with ripening blackberries.",
+      "Fat black berries hang among reddening leaves."
+     ]
+    }
+   }
+  },
+  {
+   "id": "r_yard",
+   "x": 0,
+   "y": -60,
+   "z": 0,
+   "name": "The Mill Yard",
+   "longDesc": "The mill yard is cobbled and uneven. [[Time 1]] A great wooden wheel stands motionless in the millrace to the east, and the mill door lies open to the west.",
+   "terrain": "plains",
+   "light": 2,
+   "details": [
+    {
+     "type": "look",
+     "keywords": "wheel, water wheel",
+     "desc": "Several paddles are missing and green weed hangs from the rest."
+    },
+    {
+     "type": "look",
+     "keywords": "cobbles, yard",
+     "desc": "Rounded river stones, many of them loose."
+    }
+   ],
+   "macros": {
+    "1": {
+     "type": "day",
+     "values": [
+      "Moonlight glints on puddles between the stones.",
+      "Mist curls off the millrace in the grey dawn light.",
+      "Sparrows squabble over spilled grain.",
+      "Long shadows stretch from the mill as the sun sets."
+     ]
+    }
+   },
+   "atmos": {
+    "active": true,
+    "chance": 20,
+    "sequential": false,
+    "messages": [
+     "The mill timbers groan in the wind.",
+     "A water rat plops into the millrace."
+    ]
+   }
+  },
+  {
+   "id": "r_mill",
+   "x": -60,
+   "y": -60,
+   "z": 0,
+   "name": "Inside the Mill",
+   "longDesc": "Flour dust lies thick on every surface. A pair of millstones dominates the room, and a heavy trapdoor is set into the floor beside them.",
+   "terrain": "indoor",
+   "light": 1,
+   "details": [
+    {
+     "type": "look",
+     "keywords": "millstones, stones",
+     "desc": "Two huge round stones, the upper one cracked clean through."
+    },
+    {
+     "type": "look",
+     "keywords": "dust, flour",
+     "desc": "Small clawed footprints run through the dust toward the trapdoor."
+    },
+    {
+     "type": "smell",
+     "keywords": "air",
+     "desc": "Stale flour, damp wood and something rotten from below."
+    }
+   ],
+   "monsters": [
+    {
+     "id": "m_miller",
+     "msg": ""
+    }
+   ]
+  },
+  {
+   "id": "r_cellar",
+   "x": -60,
+   "y": -60,
+   "z": -1,
+   "name": "The Mill Cellar",
+   "longDesc": "Water seeps down the stone walls of this low cellar. Broken sacks are heaped in the corners, gnawed open from beneath.",
+   "terrain": "cave",
+   "light": -1,
+   "details": [
+    {
+     "type": "look",
+     "keywords": "sacks, broken sacks",
+     "desc": "Something has been nesting in them."
+    },
+    {
+     "type": "search",
+     "keywords": "sacks",
+     "desc": "You find nothing but mouldy grain."
+    }
+   ],
+   "monsters": [
+    {
+     "id": "m_rat",
+     "msg": ""
+    },
+    {
+     "id": "m_rat",
+     "msg": ""
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "id": "l_gate_yard",
+   "from": "r_gate",
+   "to": "r_yard",
+   "dirFrom": "north",
+   "dirTo": "south"
+  },
+  {
+   "id": "l_yard_mill",
+   "from": "r_yard",
+   "to": "r_mill",
+   "dirFrom": "west",
+   "dirTo": "east"
+  },
+  {
+   "id": "l_mill_cellar",
+   "from": "r_mill",
+   "to": "r_cellar",
+   "dirFrom": "down",
+   "dirTo": "up",
+   "door": {
+    "active": true,
+    "id": "trapdoor",
+    "state": "locked",
+    "keyObjId": "o_iron_key"
+   }
+  }
+ ],
+ "objectLibrary": [
+  {
+   "id": "o_iron_key",
+   "idName": "key, iron key",
+   "short": "a small iron key",
+   "long": "A small iron key, its bow shaped like a millwheel.",
+   "type": "key",
+   "subtype": ""
+  },
+  {
+   "id": "o_apron",
+   "idName": "apron, floury apron",
+   "short": "a floury apron",
+   "long": "A canvas apron dusted white with flour.",
+   "type": "clothing",
+   "subtype": "accessory"
+  }
+ ],
+ "monsterLibrary": [
+  {
+   "id": "m_miller",
+   "idName": "miller, old miller, man",
+   "short": "the old miller",
+   "long": "A stooped old man with flour in his beard. [[Align 1]]",
+   "race": "Human",
+   "class": "None",
+   "gender": "male",
+   "levelAdj": -2,
+   "alignment": 300,
+   "inventory": [
+    "o_iron_key",
+    "o_apron"
+   ],
+   "speechOut": "Rats. Rats everywhere.\nThe wheel hasn't turned since spring.",
+   "macros": {
+    "1": {
+     "type": "align",
+     "values": [
+      "He gives you a hopeful look.",
+      "He eyes you warily.",
+      "He shrinks back from you, clutching his apron."
+     ]
+    }
+   },
+   "talk": [
+    {
+     "options": [
+      {
+       "player": "What's wrong with the mill?",
+       "npc": [
+        "shudder",
+        "say Rats in the cellar, big as dogs. I daren't go down."
+       ],
+       "target": 1
+      },
+      {
+       "player": "Goodbye.",
+       "npc": "say Mind how you go.",
+       "target": -1
+      }
+     ]
+    },
+    {
+     "options": [
+      {
+       "player": "I'll deal with them.",
+       "npc": [
+        "smile",
+        "say Bless you. Mind the trapdoor, it sticks."
+       ],
+       "target": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m_rat",
+   "idName": "rat, giant rat",
+   "short": "a giant rat",
+   "long": "A rat the size of a small dog, its fur matted with flour and filth.",
+   "race": "Quadruped",
+   "class": "None",
+   "gender": "neuter",
+   "levelAdj": 0,
+   "alignment": -100
+  }
+ ]
+}

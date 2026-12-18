@@ -1,0 +1,88 @@
+
+5) DYNAMIC ROOM DESCRIPTIONS
+
+Mudtime passes at 4 times real time. Thus 1 hour on mud, is equal 
+to 15 minutes in real life. As another example, we have elections 
+every 4 months real time. This equals 15 mud months. Why is this 
+important? Well, we want players to notice the passing of time. 
+For example:
+
+"You are in a long arched hall, with clear stained glass windows "
+"on each wall. The pictures tell a story of the history of this "
+"building. The stone floor is dented, and scarred with sword marks, "
+"and red stains. Warm sunlight pours in through the huge windows."
+
+A nice description (courtesy of Cordelia). Yet what happens if a 
+player enters the room during the night. Time passes on EleMUD and
+MUDdays and seasons pass by irrespective of players' actions. There 
+won't be warm sunlight streaming through the huge windows then. Not
+only can you have different descriptions on what time of 
+day it is, but also depending on the alignment and guild of the 
+player! Here's how to do this!
+
+First off, you need to add a new #include, to go with <std.h>:
+
+#include <comdesc.h>
+
+This tells the mud to import all the code from the file
+/include/comdesc.h, which carries definitions as well as the code
+mechanics that cause the room description to change depending on
+the time of day and player.
+
+void create()
+{
+     ::create();
+
+
+After using void create(), you can now have varying descriptions using:
+
+set_long(COMBINE(({
+               "general_room_description. ",
+            DAYCHANGE(
+               "night_description",
+               "morning_description",
+               "midday_description",
+               "dusk_description"),  
+            ALIGNCHANGE(
+               "good_description",
+               "neutral_description",
+               "evil_description"),
+            CLASSCHANGE( ([
+               "rogue":   "rogue_description",
+               "druid":   "druid_description",
+               "default": "default_description" ])),
+            }) ));
+
+There are 4 periods during the day, where, if the time falls into one
+of them, then that relevant description will be added to the general
+room desc. Remember to put a space after the general room description
+because COMBINE won't, and you will end up with merged words!
+
+To have alignment descriptions, instead of DAYCHANGE, you use ALIGNCHANGE 
+as shown above, describing good, then neutral and then evil. Neutral 
+is defined as those characters with alignment points within -200 to 
+200. Greater then 200 being good, and less then -200 being evil. 
+
+Use CLASSCHANGE for varying guilds, but you need to define which guild 
+you are describing first. In the above case, if you were a rogue, you 
+would see "rogue_description". If you weren't a rogue or a druid, then 
+you would get the default setting.
+
+Some clever wizards have been using permutations of these. Placing 
+CLASSCHANGE within DAYCHANGE and so on. Some common sense has to be 
+used here. By all means use DAYCHANGE in all your rooms, but try and 
+leave ALIGNCHANGE and CLASSCHANGE for 'special' rooms when you want 
+the players to notice something specific, or to give certain 
+characters an advantage. For example, rangers and druids being able to 
+identify the spoor of a vicious and evil beast.
+
+COMBINE is a nice way of adding atmosphere to a room and area - It 
+also improves your chances of getting your area approved first time 
+by the approval team! Little things like this, make an average area 
+into a great area - one that players will remember fondly, visit often 
+and enjoy!
+
+Kelda is the Queen of COMBINE. See the room in the Wuzzie Foragers area:
+    %^GREEN%^/d/drakenwood/mini/foragers/rooms/wuz1.c
+
+

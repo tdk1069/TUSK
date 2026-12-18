@@ -1,0 +1,212 @@
+5) STANDARD ITEM DAEMON DOCUMENTATION
+
+When creating an area, sometimes you wish 
+to use the same description in more than one 
+room. Say, for example, you are coding a 20 
+room forest, and wish to have various tress 
+in most of those rooms. You will ultimately, 
+be copying and pasting description from one 
+file to another, up to twenty times. 
+
+With the STDITEM_D that is a thing of the past. 
+
+Its very existence means you can use it 
+to distribute and lock similar descriptions 
+to a room. It drops description into 
+each room from one source file, meaning you
+don't have to type it all out again and again. 
+
+So!
+
+How do we use this wonderous Daemon?
+
+Like this:
+
+* In your area dir, make a dir called std, to go
+with rooms, mon, obj etc.
+
+* In /std you need to put the file stditem_d.c 
+(This can be copied from the stditem_d.c file 
+currently living in /std of the main directory system.)
+
+Then you can create the daemon itself. Think of 
+this as an empty storage space room. You put 
+in there all descriptions you'll want to duplicate 
+through your area. 
+
+It looks like this: (we'll call this flaura.c -
+many thanks to Tanith.)
+
+#include <comdesc.h>
+void set_posible_items(mapping );
+
+inherit __DIR__ "stditem_d.c";
+
+mixed Items=({0}),Name=({0});
+mapping Index=([]),Group=([]);
+
+create()
+{
+  set_posible_items(
+  ([
+  ({ "holy trees","birch","holy tree","birch tree","birch trees" }):
+             "These trees are easily spotted because of "
+             "their silver peeling bark, and make up much of this part of the "
+             "coppice.  These are holy trees, and much revered by the Druids, "
+             "for their power of purification.",
+
+  "hazel":    "This tree consists of many thin branches and small yellow "
+             "or purple leaves.",
+
+  "ash":     "Strong looking trees with oval shaped leaves.",
+  ({"tree","trees"}):
+             "The trees are a mixture of birch, hazel, ash and willow.",
+
+  "willow":  SEASONCHANGE(
+             "The tree looks desolute and bare, it's thin branches bending "
+               "sorrowfully.",
+             "The thin branches of these trees hang low, bending under the "
+               "weight of their many tiny leaves.",
+             "The thin branches of these trees hang low, bending under the "
+               "weight of their many tiny leaves.",
+             "Brown leaves hang limply from the weeping branches.") ,
+
+  "flowers": SEASONCHANGE(
+             "There are no flowers here",
+             "Flowers carpet the floor in a multitude of colours, you can "
+               "make out bluebells, oxlips and violets.",
+             "You see buttercups and foxgloves and the odd late bluebell.",
+             "There are no flowers here" ),
+
+  "bluebells": SEASONCHANGE(
+               "It is the wrong season for bluebells.",
+               "Hundreds of bluebells cover the woodland floor with a carpet 
+
+                 "of dark blue and purple.",
+               "One or two bluebells are still left, pinpricks of blue and "
+                  "purple amongst the green of the ground ivy.",
+               "It is the wrong season for bluebells." ),
+
+  "oxlips": SEASONCHANGE(
+            "It is the wrong season for oxlips.",
+            "Small primrose yellow flowers clustered around the bases of the "
+              "trees.",
+            "It is the wrong season for oxlips.",
+            "It is the wrong season for oxlips."),
+
+  "violets": SEASONCHANGE(
+             "It is the wrong season for violets.",
+             "Tiny violets pin prick the ground ivy and bluebells.  They have "
+                "five oval-shaped petals and pretty heart-shaped leaves.",
+             "It is the wrong season for violets.",
+             "It is the wrong season for violets."),
+
+  "buttercups": SEASONCHANGE(
+                "It is the wrong season for buttercups.",
+                "It is the wrong season for buttercups.",
+                "Bright yellow buttercups, like tiny little suns colour the "
+                  "woodland floor.",
+
+                "It is the wrong season for buttercups"),
+
+  "foxgloves": SEASONCHANGE(
+               "It is the wrong season for Foxgloves",
+               "It is the wrong season for Foxgloves",
+               "Growing at the base of some of the trees are a few magestic "
+                 "deep pink Foxgloves.",
+               "It is the wrong season for Foxgloves"),
+
+  "primroses": SEASONCHANGE(
+               "It is the wrong season for Primroses.",
+               "Pastel yellow four petal flowers nestle between thick "
+                  "green leaves.",
+               "It is the wrong season for Primroses.",
+               "It is the wrong season for Primroses."),
+              
+  "snowdrops": SEASONCHANGE(            
+               "It is the wrong season for Snowdrops.",
+               "Delicate pure white flowers grow in small clumps, a true "
+                  "sign of spring.",
+               "It is the wrong season for Snowdrops.",
+               "It is the wrong season for Snowdrops."),
+ 
+  ({ "wild rose","rose" }): SEASONCHANGE(
+
+               "It is the wrong season for roses.",
+               "It is the wrong season for roses.",
+               "A soft pink wild rose climbs up the wall, it's blooms "
+                  "raggedly beautiful, it's scent equally enticing.",
+               "It is the wrong season for roses."),
+
+  "honeysuckle":  SEASONCHANGE(
+               "The honeysuckle is merely bare branches.",
+               "Shoots of green are appearing all over the brown branches "
+                   "of the honeysuckle.",
+               "The honeysuckle is covered in many fucia and white flowers."
+                   "The scent they give off is amazing.",
+               "The leaves are beginning to fall from the plant."),  
+
+  ({ "leaves","leaf" }): SEASONCHANGE(
+            "There are only a few brown leaves hanging limply from the trees "
+              "and difting down to the floor occaisionally.",
+            "Fresh green buds are forming on the trees, and few are already "
+               "developing into spring leaves.",
+            "The trees are covered with lush green summer leaves in abundance.",
+            "The leaves are stunning autumnal colours, browns, reds and "
+              "russets, they drift slowly to the ground." ),
+  
+  ({ "tree","eldar","eldar tree" }):  SEASONCHANGE(
+
+            "The eldar tree is bare, it's branches twining in a strangly "
+               "skeletal manner.",
+            "Tiny buds and leaves shoot from the branches of the tree.",       
+            "The eldar is covered with fully grown leaves and bunches of "
+               "succulent looking deep purple berries hang from its branches.",
+            "Brown and orange leaves hand limply from the branches of 
+		"the tree. Others litter the floor in a russet carpet." ),
+
+  ({"grass","ground"}):  SEASONCHANGE(
+            "The grass is still green but has lost much of its lustre during "
+               "these winter months.",
+            "The grass is fresh spring green.  A few primroses bring "
+		"colour amongst the lush green.",
+            "The grass is yellowing and dry during these summer months.",
+            "A thin layer of russet autumnal leaves that have floated "
+		"down from the nearby elder tree all but blanket the grass." ),
+  
+  ]) );
+}
+
+Save this file, in the /std directory of your area.
+
+Now, in your rooms, you need to add the following, just after the
+main description is a good place.
+
+    set_controller( ITEM_D );
+    set_std_items( ({"birch","hazel","bluebells","oxlips","buttercups",
+                     "foxgloves","leaves","flowers"}) );
+
+With each mentioned item, being also mentioned in your storage file. 
+
+Et voila!
+
+You can choose which of the descriptions turn up in every room, and 
+only have to describe them the once.
+
+Taddah!
+
+A very simple live example of STDITEM_D can be found in Stom's lizardman
+area. Since there isn't a "lizardman" body type, Stom needed to define
+a special body type for nearly every monster in the area. Rather than type
+in "set_body_type("human")" and "add_limb("tail","",350,0,TO->query_ac(),0)"
+for twenty different lizardmen, Stom set it all up using STDITEM_D. In 
+%^GREEN%^/d/outlands/lizardmen/std/std_lizardman.c%^RESET%^ you will find a file that includes
+these two lines of code (as well as a couple others). Then in each lizardman,
+you will see the line inherit "STD_LIZARDMAN;". By setting things up this way,
+Stom ensures that each lizardman has a tail, and he saved himself quite a bit
+of work.
+
+More complex uses of this STDITEM_D can be requested from Docs or 
+Ornan.
+
+April 1999 Docs Department.

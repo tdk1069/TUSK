@@ -1,0 +1,102 @@
+3) MENUS
+
+A system exists in the mudlib to easily create a list of
+choices in the form of a menu.  It has the advantage of
+being somewhat more user-friendly than using esoteric command
+line options, and also less error prone.  However, it can be
+slower to use and can't be aliased by the player, so do not 
+overuse them.
+
+Examine this example piece of code.  Line numbers have been
+prepended to aid in the explanation.
+
+00  #include <std.h>
+01  #include <defs.h>
+02 
+03  inherit DAEMON;
+04  inherit MENU;
+05 
+06  int cmd_testmenu(string str)
+07  {
+08     set_menu( ({"Choice 1","Choice 2","Choice 3","Choice 4"}),
+09               "menu_callback" );
+10     return 1;
+11  }
+12
+13  void menu_callback(int choice)
+14  {
+15     message("info","You picked choice number: "+(choice+1),TP);
+16  }
+
+The first 7 lines simply set up and initialise the test command
+we are using (known as 'testmenu').  Note line 4 in particular,
+which inherits the code that enables menus into your command.
+
+Lines 8 and 9 contain the function that initiates the menu display.
+set_menu() needs the following minimum arguments to work:
+
+set_menu( <list of choices to be shown>, <callback function>);
+
+The list of choices should be an array of strings, as in line 8,
+but each of these strings can be replaced by a function pointer
+for more advanced usage.
+
+Menus work by calling what is known as a 'callback function'
+when they recieve input from the user.  The menu code will call
+this function and pass it the choice the user made as an argument.
+In this case, the callback function is defined in line 13, and
+is called 'menu_callback'.  The value of choice is the index number
+of the array choice chosen.  So for example if the user chose
+"Choice 2" in the example above, the value of choice would be
+1.
+
+More advanced functionality also exists; the full format of
+set_menu() is:
+
+set_menu(string *choices, mixed callback, mapping info, mixed arg)
+
+As mentioned before, any of the strings in choices can be a 
+function pointer, and callback can either be a string or a 
+function pointer.  The mapping info is used to control the header,
+prompt and error strings given out by the menu.  The following
+keys may be passed to it:
+
+"header","prompt","error"
+
+All of them have default values used if they are not specified.
+The mixed arg at the end can be used to pass additional information
+to your callback function, handy for passing extra variables through
+your program.
+
+A final example using all the options is:
+
+set_menu(({ "Name","Gender","Race","Level"}),"menu_callback",
+         ([ "header":"Monster creation menu",
+            "prompt":"Please enter your choice:",
+            "error":"That is not a valid attribute to change."]),
+            extra_arg );
+
+for an imaginary monster creation menu say.
+
+DATA ENTRY
+You can also have the menu system prompt the user for a single
+data value using the data_entry function:
+
+data_entry(mixed prompt, mixed callback, string type, mixed arg)
+
+'prompt' is either a string or a function pointer containing the 
+initial string displayed to the user.
+'callback' is the same as the menu system callback function.
+'type' specifies the data type.  If you want a number to be entered
+instead of a string, then enter "int" to this function.  At present
+no other types are supported, and if you omit it then type "string"
+is assumed.
+'arg' is the same as the menu callback and can be used to specify
+extra arguments.
+
+An example of this command is:
+data_entry( (: TP->query_cap_name()+", please enter a number: " :),
+            "data_entry_callback","int",extra_arg);
+
+For clarification or further examples mail admin or ask Stab.
+Stab@Elephant 27/9/97

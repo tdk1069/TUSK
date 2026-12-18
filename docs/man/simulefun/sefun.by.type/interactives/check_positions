@@ -1,0 +1,18 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   check_positions()%^RESET%^
+
+int check_positions(object, object);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns 1 if the first object is of a higher position than the
+second object, and 0 if its position is the same or lower than the
+second object.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/interactives/positions.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+godp(), archp(), sagep(), adminp(), mentorp(), eldarp(), seniorp(),
+wizardp(), apprenticep(), ambassadorp(), councilp(), leaderp(),
+deputyp(), top_dog()
+
+Contact the Docs department with any errors in this document. 

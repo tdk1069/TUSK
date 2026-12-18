@@ -1,0 +1,76 @@
+COMBINE!
+
+Combine is a nice way of making rooms, items
+and monsters more descriptive. Well, hopefully 
+you have had a look at:-
+
+'/doc/coding/tutorials/rooms/rooms5'
+
+Which has a rather nice introduction into using combine.
+
+Use combine allows us to create a whole new 
+atmosphere, depending on the time of day (amazingly),
+alignment and guild of player. It does not *have* to 
+be a room, and can be set on anything with a long 
+description, monsters, objects etc. It can also be used
+on set_smells, messages and so on. Remember though
+that 'restraint' is needed! Combine should be used to
+create special rooms, monsters or items.
+
+Anyway, combine uses a #define which is stored in /include, 
+called comdesc.h
+
+#include <comdesc.h>
+
+It is used within the long description, as follows.
+
+set_short("Silver Breastplate");
+set_long( COMBINE( ({
+             "This breastplate has been carefully hammered "
+             "with precision, every curve designed to enforce "
+             "the overall strength. A silver layer has been "
+             "heated and placed over  over the underlying "
+             "platemail, the join barely visible. ",             
+            DAYCHANGE(
+             "Moonbeams reflect gently off the shimmering "
+                  "surface of the armour. ",
+             "Weak streams of sunlight glimmer off the "
+                  "silver. ",
+             "The warm midday sun illuminates the surface "
+                  "of the breastplate. ",
+             "The setting sun sends a glimmering hue of "
+                  "colours bouncing off the silver. "),
+            ALIGNCHANGE(
+             "The armour hums as you look it, obviously "
+                  "responding to you. ",
+             "The armour feels heavy in your hands. ",
+             "A menacing hum comes from the breastplate. "),
+            CLASSCHANGE(
+          ([ "fighter" : "The breastplate would add a certain "
+                         "charm to your reputation.",
+             "default" : "You wonder if the breastplate would "
+                         "be better in someone elses' hands." ]))
+                   })));    
+      
+
+So. 
+
+It is important to remember that daychange has to begin 
+with COMBINE, and then your main long description, and then
+DAYCHANGE leading to your four alternative endings. 
+Also that Night, Dawn, Day, Dusk is the order for the daychange 
+endings. Don't forget that if you are going to use CLASSCHANGE
+then ([ ]) must be used around the messages, as shown in the 
+example. The message will default to the 'default' if you haven't 
+described a message for a certain guild.
+
+The Valkyrie in Miathorn appears different to each guild because of 
+the use of COMBINE and CLASSCHANGE:
+    %^GREEN%^/d/alder/miathorn/mon/kallara.c%^RESET%^
+
+Similarly, this room in the Wuzzie Foragers area makes nice use of 
+DAYCHANGE:
+    %^GREEN%^/d/drakenwood/mini/foragers/rooms/wuz7%^RESET%^
+
+Documentated by Thom - 29th Jan '98.
+

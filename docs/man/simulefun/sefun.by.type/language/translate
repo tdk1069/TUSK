@@ -1,0 +1,13 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   translate()%^RESET%^
+
+string translate(string what, int proficiency);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Accepts a string and a proficiency in the range of 0-10 (where 10
+indicates perfect fluency), and "translates" it to randomize words
+in the string to make it unintelligible for non-proficient speakers.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/language/translate.c
+
+Contact the Docs department with any errors in this document. 

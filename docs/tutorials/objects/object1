@@ -1,0 +1,66 @@
+
+1) BASIC OBJECTS
+
+First, add the following two lines:
+
+#include <std.h>
+inherit OBJECT;
+
+These two lines inherits the standard item object, and this is what 
+tells the Mudlib that this is an item. We now delve into the 'create' 
+of the object:
+
+::create();        
+          /* Make sure you ALWAYS use this!                     */
+
+set_name("book");   
+          /* This gives the item a name, which is how it will   */
+          /* be referred to in the game. e.g. This is the name  */
+          /* in messages like: 'Thom gets book'. Do not use     */
+          /* indefinite articles such as 'a', 'an' etc in your  */
+          /* names or short descriptions.                       */
+
+set_id(({"book","volume","musty book","jade book"}));
+          /* This is the array of names that the player can use  */
+          /* to refer to the book i.e. Instead of just           */
+          /* 'look at book', the player could type 'look at jade */
+          /* book'. Each of these is called an 'id'.             */
+
+set_short("Jade Book");
+          /* This sets the book's short description, i.e. the    */
+          /* one seen by a player who looks at her environment   */
+          /* (such as typing 'look' when in a room and the book  */
+          /* is on the floor, or typing 'inventory'. Again,      */
+          /* don't use indefinite articles!                      */ 
+
+set_long("A thick volume with a jade coloured cover that adds an "
+         "opulent look and feel to it. It smells slightly musty. "
+         "Perhaps no-one has thumbed the pages in some time.");
+          /* This is what is seen when the book is looked at.    */
+
+set_weight(20); 
+          /* This sets how much the item weighs. The balance     */
+          /* docs show the allowable limits. 1 point is about    */
+          /* 1/10th of a pound.                                  */
+
+set_value(150);
+          /* This sets how much the item is worth in EleMUD's    */
+          /* STANDARD CURRENCY (currently silver). Any           */
+          /* conversions to other currencies are done            */
+          /* automatically. See the Balance docs for allowable   */
+          /* ranges.                                             */
+
+set_destroy();
+          /* This function stops shopkeepers from keeping the    */
+          /* item in their stores. They instead remove it. This  */
+          /* is useful for quest items to prevent players from   */
+          /* cheating and buying them from shops!                */
+
+This is all that needs to be done to create a basic item! What follows
+next allows you to create special functions like readable books, 
+climbable ladders and more that create great items that keep players'
+curiosity piqued. 
+
+Examples of basic objects abound, but one that you likely are familiar
+with is the silver nugget in the arctic mines:
+    %^GREEN%^/d/arctic/mine/obj/snug.c%^RESET%^

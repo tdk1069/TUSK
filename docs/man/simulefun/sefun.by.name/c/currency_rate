@@ -1,0 +1,15 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   currency_rate()%^RESET%^
+
+float currency_rate(string);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the current currency rate of the type of money passed as an
+argument.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/misc/economy.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+exchange_value(), currency_inflation(), currency_weight(), mud_currencies()
+
+Contact the Docs department with any errors in this document. 

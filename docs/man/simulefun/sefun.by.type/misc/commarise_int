@@ -1,0 +1,17 @@
+%^CYAN%^Elephant Mudlib SimulEfun:   %^RESET%^commarise_int()
+
+string commarise_int(int);
+
+%^CYAN%^DESCRIPTION
+Accepts an integer and returns a string that is broken up by commas
+the way a large number is normally written.
+
+%^CYAN%^EXAMPLES%^RESET%^
+commarise_int(10) gives "10"
+commarise_int(1000) gives "1,000"
+commarise_int(492017) gives "492,017"
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/misc/commarise_int.c
+
+Contact the Docs department with any errors in this document.

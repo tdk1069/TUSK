@@ -1,0 +1,19 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   distinct_array()%^RESET%^
+
+mixed *distinct_array(mixed *);
+
+%^CYAN%^DESCRIPTION:%^RESET%^
+Takes any type of array and returns a similar array with all duplicate
+members removed from the array so that each member occurs only once
+in the array.
+
+%^CYAN%^EXAMPLES%^RESET%^
+distinct_array( ({ "a", "b", "c", "a" }) ) returns ({"a", "b", "c"})
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/array/distinct_array.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+compare_arrays()
+
+Contact the Docs department with any errors in this document. 

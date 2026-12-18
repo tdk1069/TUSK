@@ -1,0 +1,71 @@
+                                SHOPS
+                                =====
+
+Creating a shop is really easy. Even Stress could do it! The economy is
+a bit complex, but the good news is that this is all handled automatically
+by the shopkeeper. So all you need do is make a normal room that will be
+the shop (no extra code required, except maybe an add_action that tells the
+player that they cant sell or buy if they try in the absence of the 
+shopkeeper), the shopkeeper, and a storage room. The latter is a normal room, 
+normally behind the shop. The exit that links the two MUST be set so that 
+mortals cannot go through it (see 'Manipulating Exits' in the room tutorial.)
+
+The storage room contains all the items that are currently for sale. Thus
+by having a couple of items moved there at startup (ie in the rooms' create())
+you can have the shop have some things to sell to start with. When the player
+sells something it is moved into this room. When they buy something, it is 
+moved from the room to the player.
+
+There is a limit to how much stuff should be stored. When the number of 
+DIFFERENT items for sale exceeds about 90, the shopkeeper will automatically
+hold a sale - for the next 5 minutes, all goods bought will be half price.
+He will not buy more items from players during this time. At the end of the
+5 minutes, all existing stock is destroyed, and he will buy things again.
+
+So how do we make a shopkeeper? Well, you just make a monster as normal, but
+inherit VENDOR instead of MONSTER, and call a couple of extra functions in
+the monsters' create(). These are show below in an example:
+
+-------------------------------------------------------------------------
+//      An example Shopkeeper
+//      Coded by Larnen @Elephant Mud 13/10/94
+
+#include <std.h>
+inherit VENDOR;
+
+void create()
+{
+    ::create();
+    <NORMAL MONSTER STUFF HERE>
+
+    set_currency("silver");
+        /* This sets the currency in which the vendor will deal. All his */
+        /* prices will be in this currency, and he will only accept and  */
+        /* give out money of this type. The vendor automatically does any*/
+        /* conversions necessary to generate the value of items in the   */
+        /* currency in which he deals.                                   */
+
+    set_storage_room("/d/town/storage");
+        /* This tells the vendor where he will store any items sold to him*/
+        /* You can tell what items he has for sale by looking in this room*/
+        /* As an interesting aside, if two vendors share one storage room */
+        /* (not recommended), then they 'share' the stock!                */
+
+    set_skill("bargaining",90);
+        /* Sets the vendors bargaining skill. The higher this is, the more*/
+        /* he will charge for items, and the less he will pay for items   */
+        /* sold. This should be set high - never lower than 50+. Prices   */
+        /* also depend on the players bargaining and charisma.            */
+
+----------------------------------------------------------------------------
+
+Thats ALL it takes!
+
+We would like to limit the items that can be gained from a shop just after 
+a reboot, so please abide by the following:
+
+1) No shop may supply more than 5 items per reboot
+2) Only one weapon (wc 2-5) or one armour (ac 2-5 torso only) is allowed
+3) Other items should be small things like torches.
+
+Larnen

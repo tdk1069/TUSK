@@ -1,0 +1,24 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   short_time()%^RESET%^
+
+varargs string short_time(mixed time, int flag);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+The input parameter time can either be an integer or a string resulting
+from the output of the ctime() efun.
+
+The returned value is the time in hh:mm format.
+
+If the '1' bit is set the day is also included.
+If the '2' bit is set the day, month and year and included.
+If the '4' bit is set the time will be in the 24 hour clock.
+
+Obviously combining 1 and 2 makes no sense, but other combos are valid.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/time/time.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+query_night(), date(), day(), month(), year(), minutes(), season(), hour(),
+convert_time(), display_time(), ctime()
+
+Contact the Docs department with any errors in this document. 

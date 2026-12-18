@@ -1,0 +1,104 @@
+2) FUNCTION POINTERS
+
+I shall apologise for talking about function pointers in the tutorials
+for it is a slightly complicated subject to mention in the basics.
+
+Function pointers do exactly what they say - they help a function
+point to another function! And you thought that sounded complicated!
+There is a common usage for them, which is the same, no matter how they
+are used - in set_wield() or set_ac() or whenever you want to use them.
+
+Here goes. In this example, I'll use a new way of using set_ac() with
+set_wear() to give you a nice way of using a function pointer.
+
+Before the 'create', I declare the function pointer, so the Mudlib
+knows it's a function, when it comes across it, when I refer to it
+in the 'create'.
+
+int armour_class(string str);
+
+void create()
+{
+   ::create()
+   set_ac(5);
+          /* This is the default armour class of a piece of armour */
+          /* I want the ac to change on whether a fighter is       */
+          /* wearing it or not. The set_ac(5) is a default ac in   */
+          /* case non-fighter is wearing the armour. To check if a */
+          /* fighter is wearing the armour, we need to use a       */ 
+          /* function pointer in set_wear()                        */
+   set_wear((:armour_class:));
+
+          /* So when a player wears the armour, the Mudlib checks  */
+          /* to see if the player can. It comes across set_wear()  */
+          /* and sees that it is a function pointer - which points */
+          /* (no surprise there!) to armour_class.                 */
+}
+
+
+int armour_class(string str)
+{
+   if(this_player()->query_class()=="fighter")
+    {
+      message("my_action","You grab the shield in one hand with "
+              "considerable skill. The surface gleams with an "
+              "untarnished beauty, glinting with an eerie light.",
+              this_player());
+      this_object()->set_ac(8);
+      return 1;
+          /* This lets the player wear the shield (returning 1 to  */
+          /* set_wear()). It also defines the armour class of the  */
+          /* shield as 8 - an improvement over 5! The return bit   */
+          /* brings what ever follows after it, back to the        */
+          /* function that pointed to it. In this case, back to    */
+          /* set_wear(), from armour_class(). In this case, it is  */
+          /* an integer 1.                                         */                          
+   }
+
+   this_object()->set_ac(5);
+   message("my_action","The shield feels slightly heavy in your "
+           "hand, the surface appearing dull and tarnished.",  
+           this_player());
+   return 1;
+}
+          /* This also lets the player wear the shield which is    */
+          /* important, as any value returned besides 1 for        */  
+          /* set_wear(), makes that the armour unwearable.         */
+
+
+So there you go. An introduction to using function pointers. They can
+be used anywhere, where you would like to query something specific in 
+a player or environment. Or where you would like to add special 
+functions to a room, object or monster! Remember to declare that you 
+are using a function pointer before using 'create', and remember that
+the function you are 'pointing' from either needs a integer or a 
+string (i.e. a number or message, respectively) to work. If nothing is 
+returned, then that function will cause an error or even worse, bug!
+
+This is a fairly complicated topic, though it gets considerably
+easier with experience.  If you have any doubts about this topic, do 
+not hesitate to seek assistance from higher level wizards who may have
+grappled with this code before, and mastered it. Before asking, though,
+a few examples from monsters and kit that you know well may help.
+
+If you've ever worn the Ethereal Armour that you borrowed from the
+Ethereal Presence in the Chambers under Nottingham, you should remember that
+there is a tortured soul who lives in the armour and screams at you!
+Well - how did it get there? In the create() of the armour, there is a
+function called set_wear( (: extra_worn :) ). When you wear the armour,
+set_wear() finds a function pointer directing it to the function
+int extra_worn(). In this function, the tortured soul screams out. See:
+    %^GREEN%^/d/drakenwood/sherwood/burial/obj/earmour.c%^RESET%^
+
+Function pointers can just as easily be used in rooms. In fact, this is 
+quite common in search functions. Have a look at:
+    %^GREEN%^/d/desert/mephits/rooms/lair2.c%^RESET%^ 
+In this room (part of the lair of displacer beasts in the volcano), one
+can search the corpse of a quadruped. How does the mud know what the player
+find? A function pointer directs the mud to the function searchfun(string str).
+Here, the mud runs a series of checks - making sure the area hasn't already
+been searched, making sure the player isn't paralyzed, etc. 
+
+Although complicated, function pointers are a necessary part of making the mud, 
+well...functional. Please don't hesitate to ask your fellow wizards if you 
+are having trouble making sense of them.

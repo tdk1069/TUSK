@@ -1,0 +1,105 @@
+%^CYAN%^Elephant Mudlib Local Function:%^RESET%^   set_door
+
+varargs void set_door(string name, string dir, string key, string tag,
+                      int conceal, int istate, mixed controller, string *alias)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+This function sets a door to exist in the current room, and sets up its 
+initial state. A door must be set in the room on the other side using the
+same name (or alias - see later) so they form a single manipulatable entity.
+A door can only exist where an exit is already defined - set the room
+exits before doors, and ensure you are adding the door to an exit that
+actually exists!
+
+The arguments to set_door are:
+
+%^YELLOW%^Name%^RESET%^
+This is the name of the door, that will be used to interact with it. For 
+example typing 'open green door' will look for a door with the name of 
+'green door' and attempt to open it. 
+
+The door on the other side of the exit should have the same name in order
+to create a link.
+
+%^YELLOW%^Dir%^RESET%^
+The direction (exit name) that the door covers. So a door that blocked the 
+east exit of a room will have dir set to 'east'. Use the full name, not 
+shorthand.
+
+Everything after 'dir' is optional - a door only needs a name and a direction
+to be valid.
+
+%^YELLOW%^Key%^RESET%^
+To make a door lockable (and locked by default) set an id here. When someone
+tries to unlock the door with an object, the object will be checked to see if
+it has this id - if so it will be considered to be a valid key and the door
+will unlock.
+
+%^YELLOW%^Tag%^RESET%^
+If set this will store the doors data in a field named after the tag 
+specified. By default this will be set to the same as 'name', is optional
+and should almost never be changed.
+
+%^YELLOW%^Conceal%^RESET%^
+If 'conceal' is set to a non-zero value (typically 1), then the door is a 
+hidden one. Concealed doors hide the exit when the door is closed, but once
+open cause it to reappear. In all other ways the door behaves as normal.
+
+%^YELLOW%^Istate%^RESET%^
+By default doors start as CLOSED, and if a key is specified then also LOCKED.
+You can change this by setting a value for istate (initial state).
+
+To set the door to be open by default set istate to ISTATE_OPEN.
+To set the door to be locked by default set istate to ISTATE_LOCKED.
+To set the door to be closed by default set istate to ~ISTATE_OPEN.
+To set the door to be unlocked by default set istate to ~ISTATE_LOCKED.
+
+If you wish all handling of the door opening/closing/unlocking to be handled
+manually (i.e. nothing happens on reset) use ISTATE_MANUAL.
+
+You can combine these with the bitwise OR symbol |. Thus to set a door
+to default to unlocked and open (even with a key set) set istate to
+ISTATE_OPEN | ~ISTATE_LOCKED.
+
+%^YELLOW%^Controller%^RESET%^
+Doors on Elephant Mud store their state via a separate dynamically created
+syncronisation object. This ensures that, for example, destroying the room
+on one side cannot cause sync issues when it reloads. This object is 
+invisibly created for you, but in some highly niche circumstances a coder
+may wish to override it.  In these circumstances you can pass either a 
+filename or an object for 'controller'. If an object this will be used, but
+if a filename then this will be cloned.
+
+Note the controller must be the same on both sides.
+
+%^YELLOW%^Alias%^RESET%^
+There can be circumstances when the door name cannot be the same on both sides.
+For example a door called 'east door' in one room would correspond to one
+called 'west door' on the other. Or a 'door' on one side could lead to a 
+room with multiple doors, so you need to distinguish which.
+
+Aliases do this for you - so if you set an alias this is looked up in the
+other room to create a link rather than using the name. Thus 'east door' 
+in one room and 'west door' in the other could both share the alias 'necro
+door' in which case they will be linked as a pair.
+
+%^CYAN%^FURTHER READING%^RESET%^
+More detailed door tutorials can be found in:
+
+/doc/coding/tutorials/rooms/rooms9 (basic)
+/doc/coding/tutorials/rooms/rooms10 (advanced)
+
+%^CYAN%^EXAMPLES%^RESET%^
+set_door("door","east");
+set_door("east door","east","my_orc_key",0,1,0,0,"my_necro_door");
+set_door("wooden door","north",0,0,0,ISTATE_OPEN);
+
+%^CYAN%^SEE ALSO%^RESET%^
+set_exits
+add_exit
+add_guard
+
+%^CYAN%^LOCATION%^RESET%^
+/std/room/exits.c
+
+Contact the Docs department with any errors in this document. 

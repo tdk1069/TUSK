@@ -1,0 +1,88 @@
+4) LIGHT
+
+The level of light in a room is important. If it's too dark or too 
+light, the player will be unable to see certain details (like objects), 
+or maybe anything at all! Furthermore, the light level affects 
+combat - it's hard to fight when its pitch black (unless you're an 
+orc, of course!)
+
+You set the level of default light in a room with the 'set_light' 
+command, normally putting it in the 'create' of the room. When night 
+falls, the light level will drop by about 3 levels (if outdoors), 
+unless you set the property 'night light' as well, in which case it 
+uses this value instead. The following would give a room that is 
+fairly light during the day, but PITCH black at night:
+
+set_light(3);
+set("night light",-5);
+
+The town, for example, is fairly well lit at night, so it doesn't 
+get much darker. The middle of Drakenwood Forest is not so generous!
+
+If you wish to make light levels change dynamically across the day you can
+also use DAYCHANGE, i.e.:
+
+set_light(DAYCHANGE(0,1,2,1));
+
+This would be 0 light at night, 1 at dawn/dusk and 2 in the day. However
+whereas set("night light",x) sets the light level to a set amount, set_light()
+is impacted by astronomy conditions (ie how many moons are up) if outdoors.
+
+The following is a chart of light levels:
+
+8:  Too bright to see anything!
+7:  Too bright to see monsters or objects. Only the room desc is
+    visible.
+6:  Too bright to see objects. Imagine staring at the sun for too
+    long.
+5:  Very bright. A brilliant sunny day.
+4:  Bright. A clear sunny day.
+3:  Quite Bright. A normal sunny day.
+2:  Normal. Sun maybe obscured by clouds.
+1:  Normal. Getting a bit dim, such as an overcast, cloudy day.
+0:  A bit dark. Much like just after sundown.
+-1: Dark. Objects cannot be seen. Player needs to light a torch!
+-2: Very Dark. Only the room desc can be made out!
+-3: Pitch Black. Nothing is visible.
+
+The above examples are for outdoors; it should be quite simple to 
+work out indoor light levels by analogy. Most normal outdoor rooms 
+are normally light level 2 or 3, so that when night falls it gets 
+fairly dark. Shadowy areas might be 1 or 0, so only a player with a 
+torch dare go near after sundown.
+
+The level you set using 'set_light' is called the rooms light level. 
+To work out the TOTAL light level in the room, we need to add on 
+factors such as any lit torches in the room, magic and the likes. 
+Suppose the room has light level -1, and is thus dark. If a player 
+brings in a torch (which increases the level by 2), then the total 
+light becomes 1, and we can see again.
+
+To complicate matters further, each player has their own EFFECTIVE 
+light. This is affected by factors such as night vision, and personal 
+items that helps you see in the dark (like IR goggles!)
+
+Suppose we have 2 wizards in a room; Stab (human), and Thom (elf). 
+Thom has excellent night vision, and gets a +3 on his EFFECTIVE light 
+level if it's dark. Stab carries a lit torch. If no players were in 
+the room, the normal light level is coded at -3 'set_light(-3);', but 
+as Stab is carrying a torch, it is -1. Let's assume that it is during 
+the day. The calculation goes:
+
+Light Level             : -3   
+Total Light             : -3 (normal level) + 2 (for a torch) = -1
+Effective Light Stab    : -1 (normal TL) + 0 (no bonuses)   = -1
+Effective Light Thom    : -1 (normal TL) + 3 (night vision) =  2
+
+Thus Stab sees things rather more dimly than his elvish colleague does. 
+Despite having a torch, he still cannot see objects in the room. Thom 
+has no such worries, however.
+
+If you want a room to be utterly dark (or light), no matter what magic 
+or how many torches the players have, you can just set the light level 
+to something huge, like -10000!
+
+Remember that slumhouse we used as a live example of a basic room in
+tutorial 1? It also happens to be a good example of setting light as
+well as night light:
+    %^GREEN%^/d/town/farm/rooms/slumhouse2

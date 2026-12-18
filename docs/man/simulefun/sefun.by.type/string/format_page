@@ -1,0 +1,20 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   format_page()%^RESET%^
+
+string format_page(string *data, int cols);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Accepts an array of strings and formats them into a set of columns
+as specified in the second argument.  Very useful for outputting 
+lists of commands for example.
+
+%^CYAN%^EXAMPLES%^RESET%^
+format_page(({"1","2","3","4","5","6"}),3) will arrange the numbers
+into 2 rows with 3 columns.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/format_page.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+arrange_string(), sprintf(), replace_string(), wrap()
+
+Contact the Docs department with any errors in this document. 

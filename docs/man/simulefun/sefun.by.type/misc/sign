@@ -1,0 +1,22 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   sign()%^RESET%^
+
+int sign(int);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Accepts an integers and outputs the following depending on its sign:
+ o    -1 if it is negative 
+ o     0 if it is zero
+ o    +1 if it is positive
+
+%^CYAN%^EXAMPLES%^RESET%^
+sign(1) returns 1
+sign(-45345) returns -1
+sign(0) returns 0
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/misc/math.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+percent(), max(), min(), range(), abs()
+
+Contact the Docs department with any errors in this document. 

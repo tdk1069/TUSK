@@ -1,0 +1,130 @@
+
+15) WIELDING, UNWIELDING AND HIT FUNCTIONS
+
+One can make different things happen when a weapon is wielded or unwielded, 
+using the functions: set_wield() and set_unwield(). These functions are
+identical to the set_wear() and set_remove() functions in armour. Reading the
+armour tutorial will help show how they work.
+
+The basic idea if the same; if the set_wield() or set_unwield()
+is a string, it is printed instead of the default 'You wield sword', whereas
+if it is a function pointer, that function is called when the item is
+wielded (for set_wield()) or unwielded (for set_unwield()). If the function
+returns 1, it is wielded, and if it returns 0, it cannot be wielded. An
+example is given below:
+
+To start with, before your create, you would have:
+
+int check_wield();
+
+Remember to define int check_wield(); before create!
+In create() you would put:
+
+set_wield((:check_wield:));
+
+And then later OUTSIDE create()...
+
+int check_wield()
+{
+    if(this_player()->query_stats("strength") > 20)
+     {
+        message("my_action","You successfully wield the "
+                "sword!",this_player());
+        return 1;
+     }
+    message("my_action","As you try to wield this heavy sword, it "
+            "slips from your grasp and grazes your hand!.",
+            this_player());
+    this_player()->hit_player(5,"hand");
+    return 0;
+}
+
+Hit functions use a similar function; set_hit().
+ 
+If the argument to set_hit() is a string, then that string is printed
+whenever the weapon hits, instead one of the defaults.
+
+If the argument is an int, then this much bonus damage is done per hit
+(e.g. set_hit(10); ).
+
+If the argument is a function pointer, then that function is called whenever
+the weapon hits a target, with the argument being the object that has been
+struck. What THIS returns is now important:
+    -If it returns an int, then that much extra damage is done.
+    -If it returns anything else, then the attack MISSES.
+
+As should be obvious, this is a VERY powerful function!
+The following, as an example, is a sword that always misses warmages, but
+does an additional amount of random damage against fighters:
+
+In the create():
+set_hit((:hit_func:));
+
+Then later:
+
+mixed hit_func(object target) 
+      /* Must be mixed as it can return an int OR a string!      */
+{
+   string guild = target->query_class();
+   if(guild=="warmage") return "any_string_will_cause_a_miss";
+   if(guild=="fighter") return random(10);
+   return 0;
+}
+
+A more complicated example follows:
+
+set_hit((: weapon_hit :)); 
+
+int weapon_hit() {
+          /* Because this function only returns an integer,   */
+          /* a mixed function doesn't have to be used.        */
+    int dam;
+          /* This declares an integer dam, which can          */
+          /* have any numerical value (a whole number).       */
+    string str;
+          /* This deckares that str is a string - and it is   */
+          /* variable.                                        */
+
+    if(random(3)) return 0;
+
+    switch(random(3))
+     {
+          /* A number between 0 and 2 will be randomly picked */
+          /* and then the case which matches it will be used  */
+          /* where str and dam will be defined.               */
+
+      case 0: 
+        str = "You go for a daring riposte towards your foe and "         
+              "manage to get a vicious stab in with your sharp "
+              "sword!"; 
+        dam=6;
+        break;
+      case 1: 
+        str = "Aiming high, you slash for your foe's face! "
+               "A gout of blood marks your successful strike!";  
+        dam=8;
+        break;
+    case 2: 
+        str = "Parrying with great strength, you counter your "
+              "foe's blow and retaliate with glee!"; 
+        dam=6;
+        break;
+ 
+    }
+
+    message("my_action",str,this_player());
+          /* This sends the corresponding str message to the  */
+          /* player who is wielding this weapon.              */
+    return dam;
+          /* This returns the defined value of dam from the   */
+          /* switch to set_hit(). So the value of dam will be */
+          /* added to that already done to the player with    */
+          /* this corresponding blow.                         */
+}
+ 
+This is just an example of what can be done! Use your imagination!
+
+The Dwarfsbane from the Crypt is a good example both of a wield 
+function and a hit function:
+    %^GREEN%^/d/underdark/drow/crypt/obj/dhammer.c
+

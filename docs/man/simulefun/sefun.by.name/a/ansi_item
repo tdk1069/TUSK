@@ -1,0 +1,18 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   ansi_item()%^RESET%^
+
+string ansi_item(object);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns a colour code depending on the type of object specified.
+The main distinctions are whether it is a living object, or a piece
+of equipment, or food or drink and so on.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/ansi.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+ansi_inventory(), inverse(), bold(), underscore(), cls(),
+clear_line(), cursor_up(), red(), blue(), cyan(), yellow(), green(),
+magenta(), erase_line()
+
+Contact the Docs department with any errors in this document. 

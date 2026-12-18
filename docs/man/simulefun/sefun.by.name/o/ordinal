@@ -1,0 +1,14 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   ordinal()%^RESET%^
+
+string ordinal(int);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the ordinal suffix for the input number specified.
+
+%^CYAN%^EXAMPLES%^RESET%^
+ordinal(2) returns "nd".
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/ordinal.c
+
+Contact the Docs department with any errors in this document. 

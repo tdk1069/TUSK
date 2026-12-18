@@ -1,0 +1,32 @@
+%^CYAN%^Elephant Mudlib Local Function:%^RESET%^   remove_persistent_mod()
+
+%^CYAN%^SYNTAX%^RESET%^
+
+int remove_persistent_mod(int type, int handle);
+
+int remove_mod_hp(int handle);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Remove_persistent_mod will remove an existing persistent_mod on the target
+upon which it is called.
+
+The first argument should be the mod type to be removed (eg T_HP), the 
+second argument is the handle associated with the mod (as returned by
+add_persistent_mod()).
+
+When using the more specific form, eg remove_mod_hp(), only the handle is
+required.
+
+%^CYAN%^EXAMPLES%^RESET%^
+remove_mod_hp(2)
+remove_persistent_mod(T_HP,2)
+
+%^CYAN%^SEE ALSO%^RESET%^
+add_persistent_mod
+add_buff
+remove_buff
+
+%^CYAN%^LOCATION%^RESET%^
+/std/persistence.c
+
+Contact the Docs department with any errors in this document. 

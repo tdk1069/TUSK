@@ -1,0 +1,67 @@
+		CUSTOMER WEATHER SYSTEMS
+		========================
+
+I have changed the weather system slightly, to give people more 
+control over their areas if need be. While im strongly not encouraging
+people to have custom weather systems all over, it is now possible.
+
+Basically the following things now modify the weather in addition to
+the old random variance (and druid meddling):
+
+* Season. Summer is hot and dry. Winter is cold and a bit drier than normal.
+          Spring and Autumn are wetter than normal.
+
+* Local Mods. You can make certain areas have modifiers to the default 
+              weather in addition to the above. See below for more on this.
+
+* Terrain Mods. If no local mods apply, terrains can modify the weather a 
+                little (by a level or 2 max). Eg deserts are hotter and 
+                drier. Jungles will be wetter. Coatal areas will be colder,
+                etc etc.
+
+The interesting one here is the Local mods. All such mods have to go via
+approval (and should be mailed to 'approval' to action). In effect, you
+can define a path, and then a modifier to anything below that path. Eg:
+
+/d/desert/:+2,+2
+
+This entry in the database tells us that any room in /d/desert or below
+wll get +2 to the default dryness and +2 to the default temperature. If
+you had in addition:
+
+/d/desert/oasis:0,+1
+
+Then the oasis would be of normal dryness, but slightly hotter, and this
+would override the more generic entry above.
+
+You dont have to worry about these - approval will handle the database 
+entries for you. All you need to know if 'my area needs to be really hot!'
+
+In addition, the same system allows you to define custom weather controllers
+for an area. Were you to have:
+
+/d/desert/oasis:/d/desert/oasis/daemon/weather_d
+
+Then nobody in /d/desert/oasis would get any weather messages at all. Instead
+the file '/d/desert/oasis/daemon/weather_d' would be loaded, and the 
+
+followng function called in it:
+
+void do_weather(int dry, int hot, object ob)
+
+Where 'dry' is a number representing how wet it is (in the range 0-14,
+where 0 is very very wet and 14 is very very dry).
+
+'Hot' is a number representing how dry it is (in the range 0-7, 
+where 0 is very very cold and 7 is very very hot).
+
+'Ob' is the player in the area to whom this weather effect applies.
+
+Thus using this, you could do pratically anything. From making it snow all
+day, to making sandstorms blow across the desert, to making it rain 
+fire on a tuesday, damaging everyone without a hat. 
+
+Hopefully this will be of help to the small number of people who have
+very 'custom' weather systems! 
+
+Larnen

@@ -1,0 +1,39 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   event()%^RESET%^
+
+varargs int event(string fun, int when, mixed *args, int reg);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+This is used to setup an event to trigger at a later date.  It is
+very similar to call_out, except that it saves over reboots, and so 
+is used for events which occur every month or so, or even longer.
+
+The first parameter "fun" is the function to call when the time
+arrives.  The parameter "when" is the number of seconds from the
+current time to trigger the event.  "args" is an array of mixed type
+of parameters to pass to the function when it is called.  The last
+integer sets up the event to be recurring if it is set to 1, and a
+one-off if it is set to 0.
+
+The function returns a unique integer id for the event, which can
+be passed to event_pending() and cancel_event() if you need to
+change the event after you have started it off.
+
+Note that this SimulEfun will only work with master copies of an
+object, and not with clones, as they would not be present after
+reboots.  The minimum time you may set on an event is 60 seconds,
+and you can only be assured of its preciseness to a couple of minutes.
+It should really be used for long-term events only; use call_out()
+for shorter times.
+
+
+%^CYAN%^EXAMPLES%^RESET%^
+event("start_war",MONTH) will call function start_war() in the
+current object in MONTH seconds from the current time.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/time/events.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+event_with_ob(), event_pending(), cancel_event()
+
+Contact the Docs department with any errors in this document. 

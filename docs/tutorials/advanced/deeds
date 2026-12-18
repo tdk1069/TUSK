@@ -1,0 +1,483 @@
+10) DEEDS
+
+%^GREEN%^What is it?%^RESET%^
+The Elephant Mud Deed system is a mechanism by which Wizards may set up 
+common types of mini quests using only minimal code. This allows us to 
+concentrate on the originality and atmosphere of the deed and to swiftly
+be able to produce them in more significant numbers than traditionally.
+
+The system uses the talk code to 'offer' deeds to people, and many (but not
+all) are completed by talking to the same NPC again when the deed is complete.
+However, while being very simple, the system is also extremely flexible and
+practically any type of challenge can be created using this system.
+
+In addition, NPCs involved in the system (which can be existing talkers
+as well as normal ones) will have their short descriptions dynamically
+modified to show that a deed is either available or ongoing. This is keeping
+with many MMORPG's and has been designed to make players of said games
+feel immediately at home.
+
+%^GREEN%^Why have we done it?%^RESET%^
+The key part of the system is ease of deployment. We want to be able to use
+the deed system to massively increase the number of tasks that players can
+choose to go and do above and beyond quests, exping and set piece events.
+Moreover, we can use the system to 'lead' players through progressions,
+taking them around newbieland as they build up their confidence, into new
+areas or Realms as they advance etc. This will help broaden their experience
+and ensure they get to see the best of Ele outside of their normal killing
+fields.
+
+We also wanted to make it easy to produce. Even the most basic deeds have
+historically required quite detailed coding knowledge. While one can still
+create deeds in this way, the new system allows us to draw on the skill
+and experience of those of our Wizards for whom coding is not their primary
+contribution to the mud.
+
+Finally it makes them easier to approve and track, not only from a Wizard
+perspective, but from a player one. They now have a new commands 'deeds'
+which can show them all deeds they are currently working on, and a reminder
+of what they need to do.
+
+%^GREEN%^How do I set one up?%^RESET%^
+This is really really easy. If your NPC is not already a talker, just add:
+
+inherit TALK_DEED_MON;
+
+after the normal inherit (MONSTER, VENDOR, BARKEEP or whatever).
+
+Then, in the create, add the following at the end:
+
+    setup_deeds();
+    set_deed_greeting(({"Anything you need help with?","Why yes!"}));
+    set_deed_farewell({"I need to go now.","Ok, take care!"}));
+
+And thats the end of the code! Not only that, the last 2 lines are optional -
+if you dont set them they will default to the values above, but Wizards are
+encouraged to cutomize them to add personality to their monsters.
+
+The first part of the deed_greeting will appear when the player types
+'talk to <name>'. The second part will be the NPCs reply, which they will 
+follow with a list of all deeds they can offer.
+
+The first part of the farewell is likewise the message inserted into the 
+talk menu to allow the player to exit the conversation, and the second part
+is what the NPC will say when they do so.
+
+If your NPC is already a talker the process is identical, except you inherit
+a different file and need to add a line of code after your normal set_talk() 
+function. 
+
+You must inherit DEED_MON; in addition to your normal inherit TALKER; and 
+inherit MONSTER; This is instead of, not as well as TALK_DEED_MON mentioned
+above.
+
+Secondly, you must add the following line in your set_pre_talk_func, directly
+AFTER your set_talk():
+
+  amend_talk();
+
+This function will merge your normal talking code with that required for
+the deed system. This must also be after your setup_deeds() call as mentioned
+above.
+
+Finally you must also tell the system at which 'node' of your existing talker 
+you would like the deed conversation to begin. By default this will be 0 (ie 
+the 1st menu), but you can change it with:
+
+    set_deed_talk_node(x);
+
+Where x is the node at which to insert the extra options.
+
+For some NPCs you may wish to make the conversations to COMPLETE the deeds
+be at a different node from those to OFFER the deeds to the player. Or you
+may have a NPC who you talk to in order to complete the deed, but does not
+offer any deeds in her own right. (Eg 'talk' deeds - see below). For such
+occasions, you also have:
+
+    set_deed_complete_node(x);
+
+Which works exactly as per the above, but for the 'completion' discussion.
+
+All of these settings are per NPC, not per deed. Yes - a single NPC can 
+offer (and allow completion of) many deeds. Thats it for the coding - all
+the rest is done via a menu system.
+
+%^GREEN%^The Deed Creation Menu%^RESET%^
+The deed creation menu allows Wizards to enter the details of the deed without
+any knowledge of the underlying code. You can add conditions for the deed
+being available, detailed conversations and rewards all via the simple menu.
+
+Typing 'help deed' will give you an overview of the commands available. Note
+that the Wizard command is 'deed' (to maintain the deed system), but the
+Player command is 'deeds' (for a mortal view of what they have ongoing).
+
+To create a new deed, type 'deed create'. The system will then start prompting
+you for answers to various key questions about the deed. You must answer all
+of these to set the deed up. Note that once created, only Wizards will be able
+to do your deed until it has been approved by Admin. At this point players
+will automatically be able to see and take part in it.
+
+The menu will pick the next free deed number and talk you through the following
+questions:
+
+%^CYAN%^* Please enter the TITLE of the Deed:%^RESET%^
+  This is what it sounds like. The title that the NPC will report to the 
+  player when they ask what deeds are available, and seen by the player 
+  when they type 'deeds' to see which they are working on. It should be
+  suitably capitalized, eg 'The Lonely Owl' or the like.
+
+%^CYAN%^* Please enter the TYPE of deed:%^RESET%^
+  You have 4 choices here:
+
+  - Give <item> to <person>
+    In this deed you must acquire 1 or more items and give it to the person
+    who initiated the deed. Eg 2 swords and 3 mince pies. You use the id
+    of the object to test if what is being given matches what has been asked
+    for. Try not to use common ids unless you really mean it. Eg if you ask
+    for an id of 'sword' then ANYTHING that ids to sword will do. If you wish
+    to only accept soulbound items, put a * as the first character of the id.
+
+  - Kill <x> <monsters>
+    This is simple. Kill <x> monsters, who are specified by both id and
+    also name, (eg Orc Solider and id 'deed_orc_soldier' for eg). There can
+    be multiple different monsters required, eg 2 Orcs, 1 Hobgoblin and 
+    5 Kobolds, all of which must be defeated to complete the deed.
+
+  - Talk to <person>
+    Go and speak to the person named. This can be the same NPC, but is much
+    more likely to be another NPC somewhere else. You should specify this
+    person by entering the filename of the target NPC in question, which will
+    be covered later.
+
+  - Escort <person> to <location>
+    Person can be either the current player (ie 'go to X'), the NPC giving
+    the deed ('escort me to X'), or another monster specified by calling a
+    function in an object. 
+
+    You can read more about how to make monsters for use in escort deeds at
+    the end of this document.
+
+  - Custom
+    A custom deed will not set up any conditions and can only be completed
+    by the coder explicitly calling 'setenv("__Deed x",1)' in the player who
+    has the deed, where 'x' is the deed number  This can allow the deed 
+    system to cover any set of conditions that you may come up with. You 
+    may also wish to complete the deed without the player needing to talk to
+    anyone in which case just call 'finish_deed(deed_num, player)' in the 
+    issuing monster directly.
+
+%^CYAN%^* Please enter the filename of the NPC who will offer the deed:%^RESET%^
+  This should be the filename of the NPC to whom you have to talk to receive
+  the deed.
+
+%^CYAN%^* Please enter the name of the NPC as it will appear in their 'deeds' command:%^RESET%^
+  A short name for the NPC. Eg my test NPC is called:
+  'Uncle Julius the Test Class Shopkeeper', but I would set his name for the
+  sake of this question to 'Uncle Julius'
+
+%^CYAN%^* Please enter the filename of the NPC at whom you will complete the deed:%^RESET%^
+  This will often be the same as the NPC who provided the deed, but not
+  always. For 'talk to' deeds, it obviously makes no senese for them to just
+  have to talk to the same monster! But also for other deeds, you can require
+  the reward to come from a different NPC than that which offers it. For
+  'Give to' deeds, this will also mean this is the NPC to whom you must give
+  the items requested. Note that for 'escort' deeds you can specify a reward
+  to be given immediately upon reaching the destination, in which case no
+  entry is needed here and you can just hit enter.
+
+%^CYAN%^Please enter the name of the NPC target as it will appear in their 'deeds' command:%^RESET%^
+  Much like the NPC name above, this is the name of the person they must speak
+  to in order to complete the quest, eg 'Galgin the Tradesman'
+
+%^CYAN%^* Please enter the Realm in which the offering NPC can be found.%^RESET%^
+  Select from the menu which Realm the deed will be gained in. This should
+  be where the NPC lives or is routinely found. Eg Drakenwood, Valena etc
+
+%^CYAN%^* Please enter the name of the locale in which the NPC can be found.%^RESET%^
+  This is a more detailed version of the above and is free-form to help
+  players locate their ongoing deeds. For eg if the Realm was 'Valena',
+  this extra field could be 'Brenhaven', or even more specific if you
+  wish. The field is optional, in which case just the Realm will be displayed.
+
+%^CYAN%^* Please define the conditions that must be met for the deed to be available.%^RESET%^
+  You now receive a menu which allows you to place conditions on the deed
+  being available. You can keep entering conditions until you have built
+  up as complex or simple set as you so desire. The player must meet ALL of
+  your conditions to receive the deed. Eg if you set 'race must be elf' and
+  'guild must be druid' then ONLY elven druids will receive the deed.
+
+  You can define your own functions for this. All you need to is enter the
+  filename of the object which contains the function and then the name of the
+  function itself. This will get called to test eligibility for the deed, 
+  passing the current player (TP) and the current deed number as arguments.
+
+  If setting level conditions (and nearly all deeds should have level
+  conditions to avoid sending people to their deaths!), when the player first
+  qualifies the deed will be marked as [Very Hard] at that level [Hard], at
+  the next etc. Thus a level 12 deed is [Very Hard] for a level 12 player,
+  [Hard] for a 13, [Normal] for a 14, [Easy] for a 15 etc.
+
+%^CYAN%^* You must now define the conversation in which the NPC will offer the deed%^RESET%^
+  You may specify $NAME anywhere in any of the conversation texts, in which
+  case it will be replaced by the players query_cap_name().
+
+  - The initial 'query' text.
+    Once the player has chosen the option defined by the set_deed_greeting
+    option above, they will then see this option for each deed defined. By
+    selecting this option, they will see the full details of the deed. Eg
+    '%^YELLOW%^I hear you've been having Orc problems!%^RESET%^
+
+  - The 'query reply' text.
+    This is what the NPC replies with. It should be a detailed description of
+    what the player needs to do  to complete the deed. It should not be 
+    phrased conversationally, and should make sense when read independently
+    of the previous question. When the player uses their 'deeds' command to
+    remind them of deeds they are doing, it is this text that they will see.
+    You should NOT mention the reward in this text - that will be handled
+    automatically later.
+
+  - The 'deed acceptance' text.
+    Ie what the player will say to accept the deed. Eg 'I'll do it!'
+
+  - The 'deed refusal' text.
+    Ie what the player will say to refuse the deed. Eg 'Sorry! Im too busy
+    right now!'
+
+  - The 'npc acceptance' text.
+    This is what the NPC will reply with when the player accepts a deed. Note
+    that accepting any deed immediately ends the conversation.
+
+  - The 'npc refusal' text.
+    Likewise, this is what the NPC will say if the player refuses to accept
+    the deed.
+
+%^CYAN%^* You can now define the conversation held when the deed is completed.%^RESET%^
+  - The 'deed complete' text spoken by the player when they talk to the target
+    NPC (which may or may not be the same as the original NPC). This can be
+    reached after selecting the deed_greeting option as normal.
+
+  - The 'npc deed complete' text. This is the reply given by the NPC in 
+    answer to the above.
+
+%^CYAN%^* You must now specify the additional parameters to the Deed Type as
+    set above. This will vary between each type as follows:
+
+%^YELLOW%^  - Give Items Deeds%^RESET%^
+    For give deeds, you must specify one of more different types of object
+    that must be given to the NPC identified as the Target above. The correct
+    format for each line is:  
+        %^YELLOW%^<item name>/<item id>/<number to give>%^RESET%^
+    For eg: Orc Sword/orc quest sword/5
+    This would mean that the player must get 5 items that id to 'orc quest 
+    sword' and give them to the NPC. Once done the deed is complete. You can 
+    keep specifying new types of object until complete. Eg you could request
+    2 swords, 5 purple plumacs and a mincie pie, all of which must be received
+    prior to the deed being complete. 
+
+    By adding a * you can limit acceptance to only soulbound items. Using the 
+    example above:
+    Orc Sword/*orc quest sword/5.
+
+    Items that id correctly but are not soulbound will be rejected with a
+    default message. You can change this with:
+
+    set_soulbound_reject_msg("You must get the sword yourself!");
+
+    Remember you can manually set_soulbound("bob") in items so you can
+    mark them as bound yourself, not just rely on it being done when monsters
+    are killed. If you put $O in your reject_msg this will be replaced by
+    the object name.
+
+    You can also specify an array instead of an id. In this case it will be
+    passed to call_other and the give is allowed if the call returns non-zero.
+    The object being given gets passed as an arg.
+    For eg: Orc Sword/({"/d/mountains/orc_fort/mon/bob","check_sword"})/5
+
+%^YELLOW%^  - Kill Monster Deeds%^RESET%^
+    For kill deeds, you must specify the name, id and number of monsters to
+    kill in the form: %^YELLOW%^<monster name>/<monster id>/<number>%^RESET%^
+    For eg: Orc/orc soldier/5
+    This would mean that 5 monsters that id to 'orc solider' must be killed. On
+    the players deed list they will be displayed as 'Orc'.
+    The player will get an onscreen update whenever they kill a suitable
+    monster, telling them how many are left to go. To complete the deed they
+    must go and talk to the NPC identified as the Target above. As with give
+    deeds you can require combinations of monsters be killed, eg Orc Chief,
+    Orc Shaman and 5 Orc Guards
+
+%^YELLOW%^  - Talk Deeds%^RESET%^
+    No additional information is needed for talk deeds. All the player needs
+    to do is go and speak to the NPC identified as the Target above.
+
+%^YELLOW%^  - Escort Deeds%^RESET%^
+    For escort deeds you must specify the following information:
+    - The filename that the person/NPC must be escorted to
+    - A reference to the person/NPC to be moved. This may be TP (for the 
+      current player. Ie the player must go to X), TO (for the current NPC,
+      ie the NPC they are talking to must go to X), or an array in the form:
+      %^YELLOW%^({filename,function})%^RESET%^ in which case the given 
+      function will be called in the given filename, with TP and the current
+      deed number as arguments. This function must return either an object
+      (which will be the monster to use) or 0 to cleanly refuse to provide one.
+    - A function to call in the NPC/person in question. This function is
+      designed to allow Wizards to 'kick off' some form of roaming or
+      path_roaming at the right time. For eg this may start them from the
+      beginning of a path_roamer cycle, and the player must guard them
+      throughout it.
+    - Confirmation as to whether the deed will be complete when they get the
+      NPC to the given location, or whether they must go to, and talk to,
+      the NPC identified as the Target above.
+    - A line of text to remind the player of their objective, eg 'Travel to
+      Drakenwood'. This will be displayed in their deeds command.
+
+%^YELLOW%^    - Custom Deeds%^RESET%^
+      Custom deeds take no extra parameters.
+
+%^CYAN%^*  Please enter the reward type%^RESET%^
+  You can choose one or more rewards to give to the player upon completion of
+  the deed. The rewards available are:
+    - Experience points
+    - Money
+    - A temporary skill or stat bonus that will last for a given period of
+      time %^RED%^[NB This is currently only until logout]%^RESET%^
+    - A skill or stat bonus
+    - A new skill that they did not previously possess
+    - A new item. You must give its filename and a function (optional) to
+      call in it once cloned. It will then be moved to the player, or dropped 
+      to the floor if they cannot carry it. If a function is specified it will
+      be called with TP and the current deed number as arguments.
+    - A custom reward. This must be provided as a filename to identify the
+      object and a function to call in that object. In this case the function
+      is not optional. As with the reward above, the function will have TP
+      and the current deed number passed to it.
+
+%^GREEN%^What do I do next?%^RESET%^
+All new deeds must be approved by Admin. Until Admin have approved it, only
+Wizards will see your deed show up. You should thus always speak to Admin
+before setting up a deed to ensure that it will fit into the overall
+theme of the mud. Once agreed with Admin and then entered using the 'deed'
+command and updates to monsters, Admin can then approve it, and the deed
+will now be doable by players.
+
+%^YELLOW%^-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+%^GREEN%^Escort Quest Addendum%^RESET%^
+There are a number of other considerations when making an 'escort' deed with
+a NPC to be escorted. 
+
+%^CYAN%^*  How do I make a NPC able to be used in an escort deed?%^RESET%^
+    You nust %^CYAN%^inherit ESCORT_DEED_MON;%^RESET%^ in any monster that
+    you want to use here. This will allow certain tidying up to happen
+    automatically. Most importantly you should add the following two
+    lines:
+
+    - set_start
+      Use set_start to specify where the monster will return to after the
+      deed is complete. This should be the filename of the room. Typically
+      this will be where the monster loads. You need to set this otherwise
+      the monster will immediately 'tidy up' when it loads as it will not 
+      know it is in its starting location.
+
+    - set_home
+      Use set_home to define how the monster will react when it reaches its
+      destination, or when the player doing the escort logs off or drops
+      the deed. Valid options are:
+      - A function. In which case this will be called, passing '1' if the
+        deed has been completed, or '0' if it is due to losing the escorter.
+      - A string, in which case this will be displayed and the NPC will
+        zap back home.
+      - A 2-element array of strings. In which case the first will be called
+        if the escorter has been lost and the second upon completion of the 
+        deed, and the NPC will zap back home.
+      - Otherwise and by default, a standard message '<Name> heads home'
+        will be displayed and the NPC will zap back home.
+
+%^CYAN%^*  How do I pick a monster other than the quest giver?%^RESET%^
+    You may set the NPC to be escorted to the result of a function call
+    as well as the quest giver. Thus if you had a file with the filename
+    "/d/test/test/file" , which returned a monster to escort when you call 
+    get_npc() in it, you would specify the monster as:
+         ({"/d/test/test/file","get_npc"}).
+    This function will be called with arguments of TP and the deed number.
+
+    Obviously you would use #defines for the path! Eg MY_PATH+"file"
+
+%^CYAN%^*  How do you 'kick off' the NPC moving or following?%^RESET%^
+    You will be prompted whether you wish to specify a function to be called
+    in the NPC to be escorted once the quest is accepted. You would thus
+    add code to the NPC to react to this function being called. Eg doing
+    TP->add_follower(TO) or perhaps kicking off a path_roamer.
+
+%^CYAN%^*  How does the NPC return if the player logs off or drops the deed?%^RESET%^
+   This is what set_home is for. Make sure you specify both what will happen
+   if the deed is dropped as well as completed. The entry for set_home above
+   explains how to do both.
+
+%^CYAN%^*  How can you make an event happen upon completion?%^RESET%^
+   Also using set_home! In this case set a function in the NPC and use set_home
+   to point to this function. Eg if the function is 'go_home()' you would do:
+       set_home( (: go_home :) );
+   Be careful here though. If your function does a series of messages your
+   NPC will then immediately go home as if abandoned on its next heartbeat as
+   the player will no longer be on the quest. You can avoid this by setting
+   a variable when the quest is completed, and only reseting it when the
+   messages are over. You then check for this variable in your function and
+   if set take no action. An example of this can be found in:
+       /d/arctic/snowplains/mon/fbarb.c
+
+%^YELLOW%^-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+%^GREEN%^Using Your Own Speech%^RESET%^
+While the default options work well for 95% of cases, you may occasionally
+wish to not have the 'I have the following deeds: Name1, Name2 etc text
+display. You can totally override all of this and only include the accept 
+and reject text in your deed, with you linking to the appropriate node 
+manually.
+
+  - First you must add set_suppress_pre_talk(1); to your create. This will 
+    inhibit the majority of the additional deed talk code being inserted.
+  - You no longer need a 'Query' text, so can just set N/A when prompted. 
+    You also no longer need set_deed_greeting, so you can simply leave that
+    line out.
+  - You DO still need the deed text, even though it is not displayed in the 
+    talker. Instead it is displayed when the player uses the 'deeds' 
+    command, so write it as a summary of what to do.
+  - set_deed_talk_node must now point to the node where you wish the 
+    accept and reject text to be inserted.
+  - set_deed_farewell is no longer needed and can be left out
+  - When you reject a deed, it will exit the conversation (instead of 
+    returning you to the list of deeds + exit option)
+
+Please note that we do not recommend you do this with monsters that offer
+multiple quests or follow on quests. 
+%^YELLOW%^-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+%^GREEN%^Deed Rewards
+The following are the rules for setting rewards on deeds. Please be sure you
+adhere to these guidelines if you wish for your deed to be approved!
+
+The basic decider as to what rewards can exist is the minimum level at 
+which the deed can be gained. We allow a deed reward to be worth up to 5
+times the exp gained by killing a monster of the same level. This is a maximum,
+which should involve defeating monsters or difficult puzzles. For very simple
+deeds (eg go and speak to an easy to find monster), this should be closer to 
+1 time. 
+
+For money rewards, the same amount may be given, in silver, or scaled up
+or down for other currencies. However, for each silver coin or equivalent,
+the amount of exp must be dropped by 2 points.
+
+Temporary stat bonuses may be given at the cost of 1 point of stat in place
+of 1 levels worth of exp, or 3 points of skill.
+
+Permanent stat or skill bonuses must be the only bonuses given. 1 point of 
+stat may be given, or 2 permanent skill points. However application may
+NOT be included. Neither can take a person above their normal maximum.
+
+Brand new skills may only be added with permission from Approval who will
+define the impact this has on any other rewards.
+
+Items may be given by reducing the exp pool by 5 per point of value that item
+has. Thus a set_value(1000) item would be instead of 5000 exp
+
+Custom rewards must be reviewed by approval.
+

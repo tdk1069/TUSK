@@ -1,0 +1,32 @@
+
+3) CONTAINERS
+
+What if you want a code a jar so a player can keep things in it? This
+is simple to do. First of all, instead of inheriting OBJECT; you need
+to inherit CONTAINER;
+
+Then in the 'create' you have several new functions to use. These 
+include:
+
+set_max_capacity(200);
+
+This is the total weight of objects that can be placed in the container.
+In this case, 200.
+
+set_closeable();		
+
+If this is set to 1, then the container  can be opened and closed. If 
+it is set to 0, then the container cannot.
+
+toggle_closed();		
+
+This function informs the Mudlib that the container starts out as
+being closed (set to 0) or opened (set to 1).
+
+It is possible to already have things in the container. Although it is important to remember that you can't move something into a closed 
+container or bag, even with a move(). You can test if a container is 
+open with 'receive_objects()' which will return 1 is open or 0
+if closed. If you need to put something into a closed container, do
+'toggle_open()' move the item in, and then 'toggle_open()' again.
+
+

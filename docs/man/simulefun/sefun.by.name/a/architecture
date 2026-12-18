@@ -1,0 +1,18 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   architecture()%^RESET%^
+
+string architecture();
+
+%^CYAN%^DESCRIPTION%^RESET%^
+This returns the architecture of the machine that the mud is
+currently running on.  Always use this function instead of hard-coding
+the information into any code, to ensure portability (if the
+mud is moved to a different machine for example).
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/corelib/mud_info.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+mud_name(), version(), mudlib(), mudlib_version(), server(),
+query_host_port()
+
+Contact the Docs department with any errors in this document. 

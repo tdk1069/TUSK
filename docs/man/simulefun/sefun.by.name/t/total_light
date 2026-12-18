@@ -1,0 +1,25 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   total_light()%^RESET%^
+
+varargs int total_light(object who, object loc);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the general light level of the room the object "who" is
+currently in, or in the room specified by 'loc' if given.  It takes 
+into account factors like light sources lying in the room, and represents 
+the general ambient light that affects everyone in the room.  It does *not* 
+work out sight bonuses that "who" may possess and so on; that is taken care 
+off by the effective_light() SimulEfun. 
+
+%^CYAN%^EXAMPLES%^RESET%^
+total_light(this_player()) returns 3 (for a daylight room perhaps)
+total_light(this_player(),find_object("/d/town/keep/rooms/dungeon"))
+	might return 1, or whatever the ambient light is in the dungeon at
+	that time.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/misc/light.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+effective_light()
+
+Contact the Docs department with any errors in this document. 

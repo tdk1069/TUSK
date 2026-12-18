@@ -1,0 +1,13 @@
+//	An include file template
+//	These are VITALLY important if you need to ever move code around!
+//	From the Elephant Mudlib
+//	Coded by Larnen
+// 	Updated by Ajeroth 13-01-98
+
+#include <std.h>
+#include <defs.h>
+#define MY_PATH "/wizards/larnen/"
+
+#define OBDIR   MY_PATH+"obj/"
+#define MONDIR  MY_PATH+"mon/"
+#define ROOMDIR MY_PATH+"rooms/"

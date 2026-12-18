@@ -1,0 +1,31 @@
+%^CYAN%^Elephant Mudlib Local Function:%^RESET%^   set_move_mode()%^RESET%^
+
+void set_move_mode(int mode)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+This function allows you to set the default way that a monster (or player)
+will move when they type a direction, ie 'east'. If, for example, it is
+set to run, then typing 'east' will be translated to 'run east'. The
+default mode is 'go'.
+
+To use this function, first #include <movecosts.h>
+
+You can then do set_move_mode(MOVE_RUN); to set the movement mode to 'run'.
+The other MOVE_ possibilities can be seen in the /include/movecosts.h file.
+
+It is obviously important that for swimming monsters that you change the
+move mode from the default 'MOVE_GO' (which wont work in water) to 'MOVE_SWIM'
+
+%^CYAN%^EXAMPLES%^RESET%^
+
+set_move_mode(MOVE_RUN);
+set_move_mode(MOVE_GO);
+set_move_mode(MOVE_TIPTOE);
+
+%^CYAN%^SEE ALSO%^RESET%^
+query_move_mode()
+
+%^CYAN%^LOCATION%^RESET%^
+/std/living.c
+
+Contact the Docs department with any errors in this document. 

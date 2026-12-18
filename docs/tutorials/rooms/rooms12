@@ -1,0 +1,171 @@
+12) TERRAINS
+
+With the introduction of Stamina Points onto Ele, the values
+that people set for their terrains now take on a far higher relevence
+than at any point previously. Terrain determines many things, but with
+Stamina, it now directly and visibly impacts on a players ability to move.
+
+So, a short document is in order about Terrain Types. What they are for,
+what they are not for and what they should be set as.
+
+What They Are
+-------------
+
+What they are is a means to tell the mud what type of room we are in, and
+what type of, well, terrain we are in. Thus we would tell the mud that we
+are in a forest, or in mountains, or in wooded hills or the like. You can
+mix terrain types quite happily, (eg the wooded hills mentioned above), or
+you can have a single type. Note that paths and roads are NOT considered valid
+terrains - you should use the set_path() function to define that a path
+runs through your room, and use set_terrain() to set the underlying terrain.
+We will come to this later.
+
+What They Are Not
+-----------------
+
+What they are not is optional. You must set these or several very important
+things go a bit odd. They are also not arbitary, nor the only means to
+contain wandering monsters (see the roaming monster doc, and in particular
+'set_boundary()' for details). Its important to get them right first time
+too, as it can be very time consuming to go around areas afterwards adding
+them in.
+
+Why We Have Them
+----------------
+Terrains play several important roles. Firstly they determine how difficult
+it is to move through a particular room. Secondly, many guild abilities
+rely on particular terrain types (eg Druids can only use their 'liveoak'
+spell in a forest). Thirdly, they CAN be used to contain monsters, as long
+as you understand the contents of the 'roaming monster' document, and you
+appreciate that there are other means to do so. Fourthly, they can
+automatically determine whether a room is indoors or outdoors for you,
+which clearly is something that needs to be correct - you dont want people
+looking at the sun when they are fifty foot below ground!
+
+You can find a complete list of terrain types in /include/terrains.h
+
+So now we know what they are and why we have them, let us look at HOW we
+use them.
+
+To set a room to have a particular terrain type, you can use one of two
+forms of a function called 'set_terrain'. The different forms are:
+
+set_terrain("forest");
+
+Which would set the room to be 100% forest. Or
+set_terrain((["forest":60,"hills":40]));
+
+Which would set the room to be heavily forested hills. Note that the numbers
+are the percentage dominance of the particular terrain. So in this case we'd
+say it is 60% forest and 40% hills. Do make sure your percentages add up to
+100, or the mud will reject your room and generate an error.
+
+One key point here is that while you MUST set terrain types for outdoor
+rooms, you are under NO compulsion to do so for indoor rooms! I would
+advise that at this stage, you do NOT set any indoor terrains.
+
+So...you have an outdoor room, and you want to tell the mud what terrain it
+is. The immediate question is 'can I just set anything?', and the immediate
+answer is 'no!'. For the terrain types to be of any value, the mud must
+know how to interpret them, which it cannot do if people just make up their
+own. To get a complete list of valid outdoor terrains, please more the
+file '/include/terrains.h' and look at the defined list of OUTDOOR_TERRAINS.
+This list can change, and if you have a terrain type that you feel is missing,
+be sure to mail admin and let us know. The philosophy though is to keep
+the allowed types general, and if you want to make other types, you can
+do so by mixing these basic types. Eg a light wood might be:
+
+set_terrain((["forest":75,"plains":25]));
+
+Ie still at heart a forest, but considerably less dense than if it was 100%
+forest.
+
+How does what you set determine if your room is indoors or outdoors? Well,
+if you set a terrain type that is in that list, your room will default
+to outdoors - its as simple as that! Naturally you can override this by
+doing set_outdoors(0); if you wish, but generally speaking you can leave
+it to the default.
+
+The last thing I wish to write about is roads and paths. Clearly, with an eye
+on stamina, paths and roads exist to facilitate easier movement across the
+land, which is what we wish to do here.
+
+The key thing to realise is that a path is not part of the terrain itself,
+although it does affect how easily people can move through it. Rather,
+think of it as something that overlays the basic terrain that it is in.
+Therefore we specifiy that a room has a path through it with an new
+function: set_path().
+
+The format of set_path() is simple. It takes one argument, which is an
+indicator of how big a path it is that runs through the room. The values
+are:
+
+0:      No path exists
+1:      Large road - a major highway, large enough for a couple of horses
+2:      An often used path, large enough for a single horse
+3:      A faint path, too small for a horse to traverse easily
+
+Thus set_path(2) would represent a well trodden track through the woods, a
+rocky path through the mountains, a cleared trail through the jungle etc.
+In other words it has been made more passable, and is relatively clear, but
+isnt in any way fully flattenend, paved or the like. On the other hand
+set_path(1) would be a major throughfare - level, quite possibly paved and
+wide. Such roads form major links between towns. A faint path, such as you
+would set with set_path(3) will be narrow, uneven and often overgrown.
+While it permits reasonably rapid movement compared to its
+surroundings, it is far too small to get a horse or a cart down easily.
+
+However, while the path or road will be the major feature of the room,
+we must remember to tell the mud what the underlying terrain is too. Eg if
+a path runs through a forest, a ranger may reasonably expect to be able
+to use his wood-specific skills there. Thus when setting a path, you should
+always remember that a path overlays the rooms terrain, but is not itself
+a terrain type, so be sure to set the terrain as well!
+
+Some examples:
+
+* set_terrain("forest")
+  set_path(2);
+  A path through the forest.
+
+* set_terrain("forest")
+  set_path(3);
+  A similar path, but fainter, ie less prevelent versus the underlying forest.
+* set_terrain((["mountains":70,"hills":30]))
+  set_path(1);
+  A large road through the mountains, but note that the 30% hills says that
+  we are in the more 'lowlands' areas where it is hilly as well as mountainous.
+
+So, in summary, some more examples:
+
+
+* set_terrain("forest");
+  Deep in the woods!
+
+* set_terrain("hills");
+  In the hills.
+
+* set_terrain((["hills":80,"mountains":20]))
+  The boundary between hills and mountains - note that the hills are
+  predominant.
+
+* set_terrain((["plains":50,"forest":50]))
+  Lightly wooded plains, the mix of both is 50/50 so it is hard to say if it
+  is a lightly wooded plain or a very sparse wood.
+
+* set_terrain((["plains":50,"forest":50]))
+  set_path(2);
+  A path running through the above wooded plains. While it is a large path
+  feature, it is not large enough to be a road, or we would have done
+  set_path(1);
+
+Hopefully this should answer any queries about terrain types, but if there are
+any questions, please feel free to raise them.
+
+A room with a very basic terrain can be found in Mirrortown:
+    %^GREEN%^/d/mountains/town/lakeside.c%^RESET%^
+
+A room with mixed terrain types can be found in the Arctic:
+    %^GREEN%^/d/arctic/snowplains/rooms/forest3a%^RESET%^
+
+Larnen 17/10/99

@@ -1,0 +1,96 @@
+%^CYAN%^Elephant Mudlib Local Function:%^RESET%^   channel_spell()
+
+%^CYAN%^SYNTAX%^RESET%^
+
+int channel_spell(int tick, int num_ticks, object who, mixed func, string name,
+                  int magic)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+The channel_spell function is very similar in effect to add_eot, but has two
+important distinctions:
+
+1) It can only be used in class spells/abilities.
+2) It can 'tick' with a granulaity of 0.1 seconds, as opposed to 2.
+
+When it is called, then the function and args specified in 'func' will be 
+called after 'tick' seconds and then every 'tick' seconds thereafter until
+'num_ticks' is reached.
+
+Should the caster move, be stunned or interrupted at any point the channel 
+will end immediately.
+
+Channel_spell is best used for abilities that need to be maintained to be
+effective. A heal could have a 4 second cast and then do 120 healing, but
+with channel_spell you could get the same outcome in a different flavour by
+doing 8 ticks every 0.5s with each tick 15 healing. Even if the caster were
+interrupted part way through, some of the healing would have landed.
+
+%^YELLOW%^Tick%^RESET%^
+The number of seconds between each 'tick' of the effect. This has a minimum
+granulaity of 0.1 seconds.
+
+%^YELLOW%^Num_ticks%^RESET%^
+The number of ticks that will happen before the effect ceases. So for a 8 
+second effect, ticking every 0.5 seconds, this would be set to 16.
+
+%^YELLOW%^Who%^RESET%^
+The person (or monster) that the effect is being applied 'as'. This will get
+passed to the effect function as an extra argument at each tick. A damaging
+effect could then use hit_player_as to ensure that the damage gets correctly
+assigned to the right person (and likewise deaths!) 
+
+%^YELLOW%^Function%^RESET%^
+This is what actually causes the effect to happen. It should be an array with
+at least 2 elements; the file in which to call, and the function that should
+be called in that file. Eg
+
+({"/wizards/larnen/daemon/splat_d","splat_player"})
+
+You can optionally pass other arguments to the function too.
+
+Remember you can use __FILE__ as normal to specify the current file should
+be called, but bear in mind this is the MASTER copy of the file, so you 
+cannot rely on any locally adjusted variables.
+
+In addition the following arguments are called after any you have passed:
+
+* The creature specified in the arguments as 'who'.
+* The current tick number (e.g. '1' for the first tick)
+* The maximum number of ticks before the effect ends
+
+Thus:
+
+({"/wizards/larnen/daemon/splat_d","splat_player",10})
+
+Would do:
+
+"/wizards/larnen/daemon/splat_d"->splat_player(10,victim,tick,max_tick);
+
+You may pass any many extra arguments as you like.
+
+%^YELLOW%^Name%^RESET%^
+The name of the spell or ability being channeled. This is used for display
+purposes if the channel is interrupted.
+
+%^YELLOW%^Magic%^RESET%^
+Is the channel magic or physical? If this is non-zero it is considered a 
+magical effect and thus sped up by spell haste. If not it is spend up by
+physical haste.
+
+Thus a magical channel for 4 seconds would only take 2 seconds (but still
+deliver the same effect) if there was 50% spell haste.
+
+%^CYAN%^EXAMPLES%^RESET%^
+channel_spell(0.2,10,TP,({"/daemon/murder_d","kill_player","bob"}),"Murder",0);
+
+channel_spell(0.5,12,ob,({__FILE__,"do_effect",10,obs,20,}),"Stuff & Things",1);
+
+%^CYAN%^SEE ALSO%^RESET%^
+add_eot
+add_buff
+
+
+%^CYAN%^LOCATION%^RESET%^
+/bin/class/std/special.c
+
+Contact the Docs department with any errors in this document. 

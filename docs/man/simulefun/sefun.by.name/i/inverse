@@ -1,0 +1,17 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   %^RESET%^
+
+string inverse(string);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Return the input string altered with the correct ansi colour code 
+sequence to display it in inverse mode.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/ansi.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+ansi_item(), ansi_inventory(), bold(), underscore(), cls(),
+clear_line(), cursor_up(), red(), blue(), cyan(), yellow(), green(),
+magenta(), erase_line()
+
+Contact the Docs department with any errors in this document. 

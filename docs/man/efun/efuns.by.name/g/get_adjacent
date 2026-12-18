@@ -1,0 +1,9 @@
+get_adjacent - returns points in an array which are adjacent to an origin.
+
+mixed *get_adjacent (int *, mixed *, int);
+
+Takes an origin, an array of points in the same space, and a number giving
+the number of dimensions of that space, with which all points must correspond.
+Returns the points of the input which are immediately adjacent to the origin.
+
+See also: get_connected, group_coords.

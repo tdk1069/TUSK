@@ -1,0 +1,97 @@
+
+13) SHOPKEEPERS
+
+So, you've coded a brilliant area with lots of wonderful kit 
+(all of which is perfectly balanced of course). You know, though,
+that players won't always wish to cart all that lovely kit back
+home. The solution? A shopkeeper of course!
+
+To create a valid shopkeeper, you first need to tell the mud that
+the monster you are coding is, in fact, a shopkeeper! To do this, 
+simply
+
+	inherit VENDOR
+
+at the beginning of your file, thus importing all the nice code 
+needed to create a shopkeeper.
+
+In the create() of your shopkeeper, there are several important
+lines of code that must be included:
+
+	set_currency("currency");
+	set_sale_tax(tax);
+	set_storage_room(ROOMDIR+"roomname");
+
+Now, let's go through these one at a time. First, set_currency will 
+set the default currency in which the shopkeeper trades. Be sure that
+you set it as a valid currency. This is not the ONLY currency in which
+the shopkeeper will trade (we'll get to that soon) - just the default.
+
+The next line, set_sale_tax(tax), determines the rate at which all 
+transactions are taxed. This should be set in all shopkeepers. The
+tax is written as a float (decimal for us Americans!) that is a 
+percentage of the total transaction. Thus set_sale_tax(0.05) will
+result in a 5% tax. Taxes should not be less than 0.03.
+
+The final necessary piece of a shopkeeper is a place to store all the
+stuff that gets sold to him/her/it. With set_storage_room() you tell
+the MUD where to move anything that gets sold. The room must be a
+room in your ROOMDIR, and it probably doesn't need to be decorated 
+particularly well. Approval will let this one slide without the requisite
+three line description because players should never see it! There should
+be no entrances into the storage room, or players will simply walk off
+with all your shopkeeper's stock!
+
+There are several additional, but not requried, things you can do with
+shopkeepers:
+
+	set_allowed_currencies(({"gold","silver"}));
+
+	                OR
+
+	set_disallowed_currencies(({"platinum","electrum"}));
+
+These functions limit the currencies that the vendor will use - 
+set_allowed_currencies() tells shopkeepers what currencies they
+can accept while set_disallowed_currencies() tells them what currencies
+they will NOT accept. Several important things about this. First,
+you can only use one or the other. Your shopkeeper will not load if
+you have both. Second, if you use set_allowed_currencies(), be 
+certain that whatever you used as the default currency is included
+in the array of allowed currencies. Conversely, if you use
+set_disallowed_currencies(), be certain that your default is NOT
+included in the array. In general, there probably should be a very
+good reason why a shopkeeper will not accept certain currencies.
+
+Finally, you can have shopkeepers who refuse to trade with people
+under certain circumstances, who refuse to buy certain items, 
+or ! To do this, use
+
+	set_accept();
+
+This can take a string, an int, or a function pointer. If you use a 
+string, your shopkeeper will refuse to buy or value anything and will
+say whatever string you have included. If you use set_trade(1), your
+shopkeeper will refuse to sell or value anything and will use a 
+default message.  Finally, if you use a function pointer, you can
+write your own function that will let your shopkeeper refuse to buy
+or value specific items or to refuse to buy from certain people. Just be
+sure that the function returns 0 if you wish to allow the sale and 1 if
+you do not. Also be sure that you write messages for your shopkeeper
+if you use a function pointer!  To recap:
+
+	set_accept(1): Your shopkeeper will not buy or value at all. He will 
+	  say a default message to anyone who tries to sell something.
+
+	set_accept("I don't like you!"): Your shopkeeper will not buy
+	  or value anything, and she will say 'I don't like you!' to
+	  anyone who tries to sell something.
+
+	set_accept( (: no_elves :) ): Using this, you can have a
+	  shopkeeper who will not buy from elves. See the tutorial
+	  on function pointers if this doesn't make sense.
+
+Problems or questions? %^CYAN%^mail docs%^RESET%^
+
+Shopkeepers abound, but everyone's favorite is Del:
+%^GREEN%^/d/town/market/mon/del.c%^RESET%^

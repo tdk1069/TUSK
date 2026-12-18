@@ -1,0 +1,123 @@
+			Creating Unique Objects
+			=======================
+
+Sometimes, you will want to create objects that should only appear once
+ever on the mud, and possibly create something else if such an object
+already exists. At first, an experienced coder may think of using
+the children() efun, but problems exist. Details of why this is can be
+found in Appendix B below, but is probably a bit too technical for the
+casual reader.
+
+So, we need a system whereby we can ensure only one copy of an item exists.
+We do this by making use of the UNIQUE_D.
+
+The UNIQUE_D is a bit of code whose job it is to monitor the cloning of
+this type of object, and, when asked, tell you how many exist, and 
+clone new ones. Using it is very simply:
+
+    ob = UNIQUE_D->get_item("/d/town/market/obj/apple");
+
+After doing this ob will be a clone of the apple IF NO OTHERS CURRENTLY
+EXIST. If they do, ob will be set to 0. So, we can thus write code like
+this:
+
+    if(!ob = UNIQUE_D->get_item(OBDIR+"uniquesword"))
+	ob = new(OBDIR+"normalsword");
+
+The key thing here is the filename (in this case OBDIR+"unqiuesword").
+When a get_item() call is received, it checks for an entry with this
+filename, and if none exists, it clones a new object with that filename,
+and registers it. If an object already exists in the db with this filename
+it just returns 0.
+
+If you wanted to know what the entry IS for a specific filename, you can do:
+
+    ob = UNIQUE_D->query_item(OBDIR+"uniquesword");
+
+For example.
+
+Additionally, the UNIQUE_D can take actions if your objects get left 
+laying about. Obviously if you dont want your object to be sold, you
+can just do:
+
+    set_destroy();
+
+In its create(), but what if you dont want your item to be put into kit
+rooms? Or what if you have a special item that must not be left laying
+about? Well you can write move() functions etc if you wish, but the 
+UNIQUE_D will go arond every 10 minutes and check where all the unique
+items are, and by specifying an extra flag you can tell it to take
+actions when yours are find in places youd rather they not be. To do this,
+first you must:
+
+#include <uniques.h>
+
+And then:
+
+    ob = UNIQUE_D->get_item(OBDIR+"uniquesword",DEST_NOT_CARRIED);
+
+An item cloned like this will get dested on the 10 minute cycle if it
+is in a room, or in an item in a room. As long as it is held by a player
+or monster, or in a bag etc carried by one, it will be safe.
+
+You can also do:
+
+    ob = UNIQUE_D->get_item(OBDIR+"uniquesword",DEST_KIT_ROOM);
+
+In which case it will get dested if it is in a guild kit room when the
+10 minute sweep comes around.
+
+What do we mean by 'dested'? Well, normally it will just get remove()
+called in it, and a little message saying it vanishes. But, if you
+define a function in your object called:
+
+    int dest_unique()
+
+Then this function will get called instead. No message will be sent, so you
+can do your own, and the function then can nuke the object, or do anything
+else it likes with it. The function should return 1 if it wants to be
+removed from the unique items database (in which case you should definitely
+remove() it yourself!) or 0 if it wants to just get skipped over until
+the next 10 minute sweep.
+
+Hopefully this will provide a consistent way for people to do unique 
+items, that provides enough flexibility to cover everything you would
+like to do with them. If there are any problems or suggestions, please
+see Larnen
+
+Appendix A - Careful Cloning!
+-----------------------------
+
+The astute observer will note that this system works by maintaining
+database entries whenever an object is cloned. Thus if you clone an
+object without updating the database, the UNIQUE_D will not have any
+knowledge of it. Thus if you want to use the UNIQUE_D, you should
+NEVER clone an item directly, or via the normal mechanisms, or this
+new item will not get counted, and duplicates will be able to exist.
+
+This isnt a common problem, but do be careful that your objects only
+get cloned entirely via the UNIQUE_D if you wish to make use of it.
+
+Appendix B - Problems with children()
+-------------------------------------
+
+The efun children() works off of the master copy of an object, and if that 
+master copy gets dested, updated or cleaned_up, then all its children are
+orphaned.
+
+An example should make this clear. I want to clone OBA if none exist on the
+mud, otherwise I want to clone OBB. You may think this works:
+
+    object *obs = filter(children(OBA),(: clonep :)), newob;
+
+    if(sizeof(obs)) newob = new(OBB);
+    else newob = new(OBA);
+
+The clonep filter, incidently, takes 'children(OBA)' and filters it so
+only cloned items, ie not the master copy, get returned.
+
+Ok, now suppose we do this and there are 3 items in obs, ie 3 children of
+OBA. Now lets update OBA, and do it again. Suddenly we find that obs 
+is ({}), even though the original items still exist. By desting/updating
+the master copy, we have orphaned the children, and our code above will
+incorrectly assume that it is safe to make another OBA! Clearly this is wrong.

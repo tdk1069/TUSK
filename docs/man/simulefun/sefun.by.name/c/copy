@@ -1,0 +1,19 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   copy()%^RESET%^
+
+mixed copy(mixed var);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+This is used to create an exact copy of a mapping or array passed
+as an argument.  Since mappings are passed by reference, the copy
+will not have any insecure pointers to the original.
+
+This is a relatively slow SimulEfun, so do not use it unless you
+have to.
+
+%^CYAN%^EXAMPLES%^RESET%^
+copy((["a":1])) returns (["a":1]).
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/mixed/copy.c
+
+Contact the Docs department with any errors in this document. 

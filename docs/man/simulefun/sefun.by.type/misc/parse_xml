@@ -1,0 +1,50 @@
+%^CYAN%^Elephant Mudlib SimulEfun:   %^RESET%^parse_xml()
+
+mixed *parse_xml(string);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Accepts a string that consists of a series of properly-formed
+XML tags, and parses them into LPC data-structures for further
+processing.  The format of the returned data is:
+
+({ <tagname>, ([ <attribute> : <value> ]), <tag contents>...})
+
+<tagname> is a string describing the name of the XML tag.
+
+The next part of the array is a mapping containing all the
+attributes and values for that tag.
+
+<tag contents> is a series of tokens contained within that tag,
+which can be strings or further tag structures similar to the
+one above.
+
+Note that if a tag contains nothing but a string, the parsed
+data structure will contain a series of string word-tokens
+that have had whitespace and newlines removed from them.
+
+%^CYAN%^EXAMPLES
+<outer>
+  Hello World
+</outer>
+
+Parsing the above would result in the following return:
+({ "outer", ([]), "Hello", "World" })
+
+<outer coder=stab>
+  Hello
+    <item>
+      World
+    </item>
+</outer>
+
+Parsing this more complicated XML would result in:
+({ "outer", ([ "coder":"stab" ]), "Hello",
+  ({ "item", ([]), "World" }) })
+
+For further examples, ask Ornan or Stab.
+
+%^CYAN%^LOCATION%^RESET%^
+
+/adm/obj/sefun/misc/parse_xml.c
+
+Contact the Docs department with any errors in this document.

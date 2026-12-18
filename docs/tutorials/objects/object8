@@ -1,0 +1,31 @@
+
+8) MISCELLANEOUS
+
+This isn't the limit of things you can do with objects. You could create
+a bookshelf that allows books to be removed, read and then placed back 
+in their original place. The options are endless! 
+
+There are queries for all the objects described above:
+
+'is_object' 'is_container' 'is_bag' 'is_key'
+
+These are quite useful. An example would be a spell that could increase
+the holding capacity of a container. If query_is_container() returned
+0, then the spell would fail, but if it returned 1, then the spell would
+work! Note - is_object() returns this_object(). This is extremely handy
+for quickly filtering through a rooms contents for a certain type of
+object.
+
+For example if I wanted to find all the keys in a room, I could do:
+
+all_inventory(room)->is_key()-({0});
+
+This scans through the whole inventory of the room, and calls the
+is_key() function in each one.  Only the key objects pass this test,
+and return their own objects to the return array.  Then the last part
+removes all the '0's from the objects that failed, leaving you with
+an array of all the keys in the room!
+
+Documentated by Thom - 11th Jan '98
+
+

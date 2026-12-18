@@ -1,0 +1,13 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   colourize()%^RESET%^
+
+varargs string colourize(string str, string break_string);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Accepts an input string, and turns each section as specified by
+break_string into a random colour.  If break_string is not specified
+then each character is coloured randomly.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/colourize.c
+
+Contact the Docs department with any errors in this document. 

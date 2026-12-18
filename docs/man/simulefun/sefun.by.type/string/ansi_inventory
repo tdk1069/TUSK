@@ -1,0 +1,21 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   ansi_inventory()%^RESET%^
+
+strnig ansi_inventory(object what, string type);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the inventory of the object "what" of type "type", colour coded
+according to the ansi_item() SimulEfun.  The various types are specified
+in "/include/inventory.h".
+
+%^CYAN%^EXAMPLES%^RESET%^
+ansi_inventory(this_player(),TYPE_FOOD)
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/ansi.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+ansi_item(), inverse(), bold(), underscore(), cls(),
+clear_line(), cursor_up(), red(), blue(), cyan(), yellow(), green(),
+magenta(), erase_line()
+
+Contact the Docs department with any errors in this document. 

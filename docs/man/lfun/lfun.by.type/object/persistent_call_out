@@ -1,0 +1,59 @@
+%^CYAN%^Elephant Mudlib Local Function:%^RESET%^   persistent_call_out
+
+%^CYAN%^SYNTAX%^RESET%^
+
+int persistent_call_out(string function, int delay, mixed arg)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Persistent_call_out is a persistent version of the normal call_out function,
+ie it will last over the destruction and recreation of an object over logins.
+
+There are some restrictions on usage compared to normal call_out:
+
+1) The 'function' must be a string, and may not be a function pointer
+
+2) The arguments you wish to pass must be a single variable (which may be
+   an array/mapping etc of other values if desired). With the normal call_out
+   you can keep adding additional args. Ie:
+   persistent_call_out("function",10,Arg_1, Arg_2, Arg_3) which would be valid
+   as a normal call_out would need to be done as:
+   persistent_call_out("function",10,({Arg_1,Arg_2,Arg_3}));
+
+3) No variables passed may be of type OBJECT or FUNCTION POINTER, even if
+   nested inside an array/mapping. These data type cannot be saved and thus
+   cannot be persistent.
+
+4) You cannot rely on this_player() being defined when the function is called
+
+5) This function is part of /std/persistence.c and not an efun. Thus you
+   must inherit /std/persistence.c for this to be available. This is
+   automatically inherited into anything that uses the normal inheriables
+   (object, monster, bag, weapon, armour etc etc)
+
+Persistent_call_outs have their own version of find_call_out and remove_call_out
+which are called (originally!) find_persistent_call_out and 
+remove_persistent_call_out. The normal call_out support functions will not
+work on them.
+
+The 'delay' will stop ticking when the object is offline. Thus should you
+set a 60s persistent callout, and then 10s later the object goes offline
+for an hour, when it is recreated it will still have 50s to run.
+
+The int returned is a unique handle to the callout that can be used with
+the remove_persistent_call_out function.
+
+%^CYAN%^EXAMPLES%^RESET%^
+persistent_call_out("remove_it",100);
+
+x = persistent_call_out("remove_it",100,({TP->query_name(),time() })
+
+%^CYAN%^SEE ALSO%^RESET%^
+add_persistent_mod
+remove_persistent_mod
+add_buff
+remove_buff
+
+%^CYAN%^LOCATION%^RESET%^
+/std/persistence.c
+
+Contact the Docs department with any errors in this document. 

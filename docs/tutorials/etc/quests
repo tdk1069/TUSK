@@ -1,0 +1,101 @@
+                                QUESTS
+                                ======
+
+Quests are an important part of the mud. Nobody can get to any sort of
+reasonable level without having done a couple of quests, and to get to be
+a Wizard, you have to have done most or all of them. So quests are important.
+
+This doesnt mean that we need quests for the sake of quests though. When you
+have an idea for a quest, you should sit and think it through for a while,
+and then post the details to the progress board. There are two reasons for 
+this. Firstly, so that you dont end up doing an identical quest as someone
+else - if you worked together you could make a super-quest! Secondly, we
+(Admin) like to know what quests people have planned. We retain a right of
+veto over any ideas, so its better that we know BEFORE you start!
+
+Quests need only obey the following:
+
+- It must be well thought out, and tax the brain as much as the sword arm.
+- It must be possible. Thats not to say easy, just realisticly possible.
+  (The higher level quests should get proportionally harder)
+- It must be in genre with the theme of the mud (ie no SF or cyber quests!)
+
+Note that there is nothing wrong with a quest that is quite easy, nor with
+a quest that involves no combat. As long as its fun, and will keep the 
+player thinking for a bit.
+
+Players, being players, will communicate quest solutions to each other. If
+you see, or seriously suspect someone of doing so, see the Law Arch or God.
+The best way to stop this from ruining your quest is to make it so that its
+still a challenge even IF you know the details.
+
+A poor way of doing this is making all the monsters level 19+, and making 
+you have to kill several to complete it. How unimaginitive! A better way
+is to have things like puzzles that change according to the day, player race,
+phase of the moon or the like. Or how about objects that are somewhere
+different each reset? Holborn has played with this idea, and may be able to
+provide inspiration.
+
+My personal opinion is that a good quest involves a bit of combat and a lot
+of thinking. There is enough mindless slaughter outside of quests! Besides,
+id like players who arent psychopaths to be able to rise levels too! In
+the very best quests, a clever player has a few fights and a lot of thinking,
+whereas Ugbash the Barbarian has to face many more monsters, and then STILL
+have to think just as much. ie A bit of forethought should allow a player to
+avoid some of the fights :) If youre feeling REALLY imaginitive, how about
+having several solutions to you quest, some restricted to certian classes or 
+races? Eg we have a final door. A rogue can pick the lock. A halfling could
+squeeze under it, while others would have to knock on it and face the guards.
+Little touches like that help make a quest shine!
+
+When your quest is done, mail Approval and/or God with two pieces of mail:
+
+1) A full spec of the quest. You should include the following details -
+   Your name, the name of the quest, quest points awarded for it, rewards
+   given away (eg fancy items, large sums of cash), levels recommended for,
+   a description/background. Maybe a few hints!
+
+2) A full solution. This is in case we get stuck! Naturally we wont use this
+   unless we are stuck. This doesnt mean your quest is too hard. It more
+   likely means that I/we are just dense ;) If its because of something that
+   is downright illogical, though, we may request that that particular
+   puzzle is re-appraised.
+
+Somewhere in the area in which the quest is based, will be the line that
+actually says "This person has completed the quest - give them some QP's".
+Assuming your quest is called "Bumble Quest", all you need do is put in the
+line:
+
+player->set_quest("Bumble Quest");
+
+Check first if they have already DONE the quest 'query_quest("Bumble Quest")'
+since we dont want players doing things multiple times. Even if you forget,
+the mud will only add the quest points on once, but you may wish to change
+the messages if someone comes back a second time. Note that the ONLY way
+to manipulate quest points is via set_quest().
+
+An important point: Some items are VITAL to a quest (eg keys, the head of
+the final monster etc,) so we obviously dont want players being able to buy
+them from the shop! To stop this, put the following line on any items that
+are important to your quest (it should go in the 'create()' of the item):
+
+set_destroy();
+
+Also, if there is a FINAL item (eg "Bring me the head of the Orc Lord"), then
+that item MUST auto-destruct when the quest is done. Otherwise people will
+just pass the final item from one to the next and rake in the QP's!!
+
+Although you wont actually do this yourself, you may like to know how the 
+mud knows what quests there are and how many quest points they are worth.
+Well, in the directory /d/town/quests there is an item for every quest that
+we have, which describes it fully. Class halls ask "/d/town/quest_room" for
+details of what quests there are, and this latter room checks in the quests
+directory to find out. Take a look in there at some point and compare with
+the details you get at a class hall. Brownie points available if you prepare
+one of this 'quest objects' for your quest in advance (to save Approval 
+having to type it all out).
+
+If there is anything youre not sure in, or think should go in this document,
+feel free to hassle me about it :P
+
+Larnen

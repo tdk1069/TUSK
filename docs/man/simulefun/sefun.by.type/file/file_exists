@@ -1,0 +1,18 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   file_exists%^RESET%^
+
+int file_exists(string filename);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns 1 if the file named in filename exists in the directory, and
+returns 0 if the file does not exist or is not readable by the requestor.
+
+%^CYAN%^EXAMPLES%^RESET%^
+file_exists("/adm/obj/master.c") return 1.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/file/file_exists.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+file_size()
+
+Contact the Docs department with any errors in this document. 

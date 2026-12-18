@@ -1,0 +1,233 @@
+9) DOORS - BASICS
+
+Doors used to be complex on Elephant Mud, and a source of constant pain to
+those who wished to use them. However, they have become MUCH easier now and
+can be used by even very inexperienced Wizards! This tutorial will cover the
+very basics of creating doors. A second tutorial will deal with more 
+advanced functionality.
+
+Concept
+-------
+
+The concept of a door is simple. Each 'pair' of doors (ie the ones on each
+side) have a single 'door controller' which they share. This door controller
+is responsible for knowing their state (ie 'am i open' 'am i closed'?).
+Because it is a single controller for the pair, doors cannot get out of
+sync with each other.
+
+A door works by, in effect, guarding an exit. Thus when a player tries to
+use the exit, the door will be checked to see if it is open, and if not will
+block the player from going through it.
+
+Creation
+--------
+
+Creating a door is extremely simple. To make a basic door which is called
+'door' and which guards the east exit, you can just do this:
+
+    set_door("door","east");
+
+Thats it! Do this and you will have one half of a ready made door. It will
+default to being closed, and has no lock. It will reset itself and send
+appropriate messages when it does to the rooms on either side saying that
+it is closing (if it was open).
+
+Since the room to the east will also need a door covering the same exit,
+you would want to put:
+
+    set_door("door","west");
+
+on the other side. But this is ALL you need to do to to get a fully working
+pair of doors!
+
+Every door in a given room must have a unique name. Thus if you wanted
+to have a second door in the same room you would have to call it
+'wooden door' or 'north door' or the like. Also the name of the door must
+be the same on each side. Thus if you do set_door("door","east"); in one
+room, you cannot do set_door("gate","west"); on the other. There is a way
+around this, but we will cover how, and why you'd want to, in the section
+'Doors with Different Names on Each Side' later.
+
+Adding a lock to the door is easy too! To have a key you simply pass the
+'key id' as argument 3 to set_door. In other words:
+
+    set_door("door","east","test key");
+
+If you do this the door will default as locked as well as closed, will auto
+close and lock on reset, and can only be opened by someone with a key
+that has key-id 'test key'. Note that the key can be different on each side
+if you so wish!
+
+Changing and Querying State
+---------------------------
+
+We now have our working door! But what if we want to find out what state
+it is in, or possibly manually cause it to open or close? Fortunately
+this is also really easy! To find out if a door is open, just do:
+
+    query_open("door");
+
+Where 'door' is the door name you gave it in 'set_door()'. Likewise (and
+somewhat unsurprisingly) you can find out if it is locked with:
+
+    query_locked("door");
+
+And if you want to manually force it open/closed or locked/unlocked in the
+code? This is as simple as:
+
+    open_door("door",1);        // To open
+    open_door("door",0);        // To close
+    lock_door("door",1);        // To lock
+    lock_door("door",0);        // To unlock
+
+Note that calling these open_ or lock_ functions in EITHER side of the door
+will change the state of the entire door (as you would expect!) I mention
+this only because in the old days you used to have to be careful to call
+the functions in both sides simultaneously. This is no longer necessary!
+
+Changing Messages/Actions
+-------------------------
+
+You can change the default messages you get when you open, close, lock or
+unlock a door extremely easily. You can even set it up so that functions
+are called instead!
+
+To change the message when a door is opened, do:
+
+    set_open("door","The door creaks open.");
+
+Likewise you can do things like:
+
+    set_close("gate","The gate swings shut!");
+    set_lock("east door","There is a 'click' as the key turns!");
+    set_unlock("door","You unlock the door.");
+
+This is a very simple way to customise your doors a little, especially in
+atmospheric areas! Have those hinges creak in spooky areas!
+
+For a bit more control, you can also have function pointers! If you set
+a function pointer, no message will be printed by default, so you can
+have whatever you want (maybe different to different people!). Also if
+the function returns 0, the action fails. Thus you can have doors that
+cannot be opened except under certain circumstances. Or a door that dests
+the key as it unlocks. The possibilities are endless.
+
+Here are two examples. The first simply prints a different message and
+then calls a function in another room. The second prevents the door
+from being unlocked unless the player has a special object on them. The door
+can only be opened by people over 60" high (5 foot).
+
+Example 1
+
+int open_func();
+
+void create()
+{
+    ::create();
+    ... normal create code here ...
+    set_door("gate","east");
+    set_open("gate",(: open_func :));
+}
+
+int open_func()
+{
+    object ob;
+    message(M_ENV,"The door creaks open slowly....",TP);
+    if(ob = find_object_or_load(OTHER_ROOM)) ob->do_stuff();
+    return 1;
+}
+
+Example 2
+
+int unlock_func();
+int no_short_people();
+
+void create()
+{
+    ::create();
+    ... normal create code here ...
+    set_door("door","north","test key");
+    set_unlock("door",(: unlock_func :));
+    set_open("door",(: no_short_people :));
+}
+
+int unlock_func()
+{
+    if(!present("special object",TP))
+        {
+        message(M_INFO,"The key doesn't seem to turn.",TP);
+        return 0;
+        }
+    message(M_MYACTION,"You unlock the door.",TP);
+    return 1;
+}
+
+int no_short_people()
+{
+    if(TP->query_height() >= 60) return 1;
+    message(M_INFO,"You're too small to stick the key in the hole!",TP);
+    return 0;
+}
+
+The possibilities here are endless!
+
+It is worth noting that you can use pre_exit_funcs and post_exit_funcs
+seamlessly with doors, so you can trigger extra conditions on going
+through them, or actions to take once you have using these functions, just
+like for normal exits.
+
+Doors with Different Names on Each Side
+---------------------------------------
+
+Heres a problem for you. You have two doors in a room, one going east and
+one going west. You can't call each door 'door' as the names have to be
+unique. You could call the east one 'wooden door' and the west 'metal door'
+or the like, and that'd solve your problem, but suppose you want to call
+the east one 'east door' and the west one 'west door'? Sounds fine?
+Unfortunately there is a problem!
+
+Do you remember I said earlier that the name of the door must be the same
+on each side? Well think about what you have made here. Your 'east door'
+is all very well in the first room, but in the room it connects to your
+'east door' is covering the west exit! What you need is for it to be called
+'east door' in one room, and 'west door' (or even just 'door' if it is the
+only door in the room) on the other. How can we get around the fact that
+the names must be the same on each side?
+
+Well, we can add an extra argument to 'set_door()' this time specifying
+what we will call a 'tag'. If a tag is set it will override the name, for
+the purposes of setting up the door and keeping it in sync with the other
+side. Thus in the first room we can do:
+
+    set_door("east door","east","my_key","edoor");
+
+And in the second we do:
+
+    set_door("door","west","my_key","edoor");
+
+The key thing here is that the fourth argument 'edoor' is the same on both
+sides! As long as this is the case the rooms will know its actually the same
+room despite having different names.
+
+Setting Concealed Doors
+-----------------------
+
+Concealed doors can be easily set. When a door is concealled it will act
+exactly like normal doors when open, but when closed the exit they cover
+will become invisible. In addition trying to go that way gives a 'You cannot
+go that way.' message as per walking into a normal wall.
+
+To define a door as concealed, you need only pass '1' as argument 5 of
+set_door. Ie, using our example from above:
+
+    set_door("east door","east","my_key","edoor",1);
+
+Or for a more basic door:
+
+    set_door("door","east",0,0,1);
+
+
+
+That just about covers most of the things that you will need to do 
+with doors. There's quite a bit more that can be done, however, and
+that material is covered in the next tutorial.

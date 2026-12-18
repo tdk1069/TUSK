@@ -1,0 +1,17 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   server()%^RESET%^
+
+string server();
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the name of the server of the mud is running on.  This 
+should be used in preference to hard-coding the name of the server in
+code, to ensure portability (if the mud should move machine for example).
+
+%^CYAN%^LOCATION
+/adm/obj/sefun/corelib/mud_info.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+version(), architecture(), mud_name(), mudlib_version(), mudlib(),
+query_host_port()
+
+Contact the Docs department with any errors in this document. 

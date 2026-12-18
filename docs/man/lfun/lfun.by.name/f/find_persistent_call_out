@@ -1,0 +1,30 @@
+%^CYAN%^Elephant Mudlib Local Function:%^RESET%^   find_persistent_call_out
+
+%^CYAN%^SYNTAX%^RESET%^
+
+int find_persistent_call_out(mixed function)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+This function will look for pending persistent_call_outs in the current
+object and return the time left until they are due to execute.
+
+The 'function' may either be a string (the function pending) or an int (the
+handle return by persistent_call_out).
+
+If no pending callout is found, -1 will be returned.
+
+%^CYAN%^EXAMPLES%^RESET%^
+find_persistent_call_out("myfunc");
+
+%^CYAN%^SEE ALSO%^RESET%^
+persistent_call_out
+remove_persistent_call_out
+add_persistent_mod
+remove_persistent_mod
+add_buff
+remove_buff
+
+%^CYAN%^LOCATION%^RESET%^
+/std/persistence.c
+
+Contact the Docs department with any errors in this document. 

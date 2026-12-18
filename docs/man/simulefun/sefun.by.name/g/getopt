@@ -1,0 +1,94 @@
+%^CYAN%^SYNTAX%^RESET%^
+
+  varargs mixed *getopt
+    (string format, string args, int ignore_quotes, int ignore_unknown)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+
+  Successor to process_args.  It accepts two, three or four arguments: a format
+  string which defines the options it expects; an argument string to parse; an
+  optional boolean which indicates whether to regard quotes and back-strokes
+  as significant; and another which indicates whether to complain about unknown
+  options.  Unless the third evaluates to true, any option not defined in the
+  format string but present in the input, will cause the function to return an
+  error-code.  The fourth argument is negated and passed to parse_args (q.v.),
+  and controls whether it will interpret quotes and back-strokes as special
+  characters.  If quotes are to be parsed and parse_args fails because of
+  unmatched quotes, an error-code will be returned.
+  All error-codes are defined in getopt.h.
+
+  To make things easier, we only accept alphanumeric names for options.  Each
+  option is a single character.  If an argument is expected, we follow it
+  with a ':'.  Therefore, a format string of the form
+
+    "ab:cd"
+
+  tells us that we expect any of the following:
+
+    -a
+    -b <arg>
+    -c
+    -d
+
+  We will, of course, accept the conventional '--', which tells us to stop
+  looking for more options.
+
+  Options may be combined in one string: "-abc".  If any of these expects an
+  argument, that argument should follow as normal.  If more than one expect
+  arguments, the arguments which follow will be paired off with the options on a
+  first-come-first-served basis.
+
+  Assuming there are no errors, getopt returns a two-element array; the first
+  element comprising a mapping which holds the options supplied; the second
+  comprises the remaining arguments in the argument-string.  In the options
+  mapping, the option names are the keys; the values are the argument, if one
+  was expected, 1 otherwise.
+
+  getopt uses parse_args (q.v.) to handle escapes and quoting in the argument
+  string.
+
+%^CYAN%^EXAMPLES%^RESET%^
+
+  getopt ("a:b", "-a blah -b one two three")
+    returns ({ ([ "a": "blah", "b": 1 ]), ({ "one", "two", three" }) })
+
+  getopt ("a:b", "-ab blah one two three")
+    returns ({ ([ "a": "blah", "b": 1 ]), ({ "one", "two", three" }) })
+
+  getopt ("a:b", "-a -- -b one two three")
+    returns ({ ([ "a": "--", "b": 1 ]), ({ "one", "two", three" }) })
+
+  getopt ("ab", "-a -- -b one two three")
+    returns ({ ([ "a": 1 ]), ({ "-b", "one", "two", three" }) })
+
+  getopt ("a:b", "-a blah -c")
+    returns ERR_OPT_UNKNOWN
+
+  getopt ("a:b", "-a blah -c", 1)
+    returns ({ ([ "a": "blah", "c": 1 ]), ({ }) })
+
+  getopt ("a:b", "-a -b")
+    returns ({ ([ "a": "-b" ]), ({ }) })
+
+  getopt ("a:b", "-b -a")
+    returns ERR_OPT_UNMATCHED
+
+  getopt ("a:bc:", "-abc A C one two three")
+    returns ({ ([ "a": "A", "b": 1, "c": "C" ]), ({ "one", "two", three" }) })
+
+  getopt ("a:bc:", "-cba A C one two three")
+    returns ({ ([ "a": "C", "b": 1, "c": "A" ]), ({ "one", "two", three" }) })
+
+%^CYAN%^LOCATION%^RESET%^
+
+  /adm/obj/sefun/interactives/getopt.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+
+  parse_args,
+  getopt.h
+
+%^CYAN%^BUGS%^RESET%^
+
+  Contact the docs department about any errors in this document.
+  Contact the core department about any errors in this function.

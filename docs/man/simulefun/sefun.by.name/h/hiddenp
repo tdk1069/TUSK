@@ -1,0 +1,15 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   hiddenp()%^RESET%^
+
+int hiddenp(object);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns 1 if the object has been hidden using the set_hide() efun,
+and 0 otherwise.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/security/hiddenp.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+set_hide()
+
+Contact the Docs department with any errors in this document. 

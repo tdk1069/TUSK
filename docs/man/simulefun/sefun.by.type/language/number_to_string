@@ -1,0 +1,21 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   number_to_string()
+
+string number_to_string(int)
+
+%^CYAN%^DESCRIPTION
+This sefun is basically a converter between a number (10) and a word ("ten"),
+which will work to any number which can be represented as an int on Ele
+(ie up to billions, but not trillions).
+
+Examples:
+number_to_string(10)      = "ten"
+number_to_string(1000)    = "one thousand"
+number_to_string(-27)     = "minus twenty-seven"
+number_to_string(31724)   = "thirty-one thousand, seven hundred and
+twenty-four"
+
+%^CYAN%^LOCATION
+/adm/obj/sefun/language/consolidate.c
+
+%^CYAN%^SEE ALSO
+consolidate(), query_string_numbers(), to_int()

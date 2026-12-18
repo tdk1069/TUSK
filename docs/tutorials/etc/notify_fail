@@ -1,0 +1,193 @@
+First things first.  When a player types a command, the Mud looks through all
+the commands bound to the player, all the commands bound to any items the player
+may have and any bound to the room he is in for ones which use the verb he has
+typed, e.g. "read", and executes them in order until one of them returns a non-
+zero value.
+
+Consider a book which has a read command bound to it in the keeping of a player
+called Azazel.  The first thing the command should do is work out whether it is
+the read command the player wants.  He may also have a scroll with a read
+command bound to it and be trying to read that.  This is where notify_fail comes
+in.  The command should begin something like (obviously you leave out the
+"[BOOK]" bits in the real thing :)):
+
+void init ()
+    {
+    ::init ();
+
+    add_action ("read_book", "read");
+    }
+
+int read_book (string str)
+    {
+    if (!str)
+      return notify_fail ("[BOOK] Read what?\n");
+
+    if (str != "book")
+      return notify_fail ("[BOOK] You do not have a " + str + " to read.\n");
+
+If the player just types "read", then str is empty and read_book calls
+notify_fail and returns zero (which is the return value of NF).  What
+notify_fail does is to change the default failure message ("What?") to the
+string which you pass it ("[BOOK] Read what?").  Because you have returned
+zero, the driver will then look for other commands which use the verb "read".
+If the player is carrying that scroll, the read command on that may be executed
+next (similarly, the "[SCROLL]" prefixes are just to demonstrate a point :)):
+
+void init ()
+    {
+    ::init ();
+
+    add_action ("read_scroll", "read");
+    }
+
+int read_scroll (string str)
+    {
+    object thingy;
+
+    if (!str)
+      return notify_fail ("[SCROLL] Read what?\n");
+
+    if (str != "scroll")
+      return notify_fail ("[SCROLL] You do not have a " + str + " to read.\n");
+
+It's likely that every read command will have some sort of notify_fail for an
+empty str and, in that case, the message the player will get will be whatever
+was set by the last notify_fail that was executed.  In this case (assuming these
+were the only two read commands available), the player would see:
+
+    % read
+    [SCROLL] Read what?
+    %
+
+If the player typed "read scroll", then the first command would return zero and
+set the failure message to "[BOOK] You do not have a scroll to read.\n" but when
+the scroll command was called it would not hit its second notify_fail (because
+str *is* "scroll") but continue to, say:
+
+    if (!TP->query_is_guild ("warmage"))
+      {
+      message (M_INFO,
+          "As you try to read it the scroll crumbles to pieces.", TP);
+      message
+          (
+          M_INFO,
+          "The scroll " + TP->query_cap_name () +
+              "holds crumbles to pieces in " + TP->query_possessive () +
+              "hands.",
+          ENVTP, TP
+          );
+      TO->remove ();
+      return 1;
+      }
+
+From here on in, we don't return zero because this is the command we want to be
+executed.  Now, I am a Warmage, so this code will not be executed, but had I noteen then I would have seen:
+
+    % read scroll
+    As you try to read it the scroll crumbles to pieces.
+    %
+
+and everyone else in the same room as I would have seen:
+
+    The scroll Azazel holds crumbles to pieces in his hands.
+
+The scroll would disappear and the command return one, telling the driver that
+it needn't look for another to execute.
+
+If we assume that the scroll continues:
+
+    if (!(thingy = new (OBJDIR + "/item")))
+      error ("Wtf?!  Couldn't clone " + OBJDIR + "/item");
+
+    if (thingy->move (TP))
+      {
+      message
+          (
+          M_MYACTION,
+          "As you read from it, the scroll crumbles to dust and " +
+              indefinite (thingy->query_short ()) + " " +
+              thingy->query_short () + appears in your hands.  Unfortunately "
+              "you drop it.",
+          TP
+          );
+
+      message
+          (
+          M_OTHERACTION,
+          TP->query_cap_name () + " reads from a scroll which then crumbles "
+              "to dust and " + indefinite (thingy->query_short ()) + " " +
+              thingy->query_short () + appears in " +
+              TP->query_possessive () + " hands but " +
+              TP->query_subjective () + " drops it.",
+          ENVTP, TP
+          );
+
+      thingy->move (ENVTP);
+      }
+    else
+      {
+      message
+          (
+          M_MYACTION,
+          "As you read from it, the scroll crumbles to dust and " +
+              indefinite (thingy->query_short ()) + " " +
+              thingy->query_short () + appears in your hands.",
+          TP
+          );
+
+      message
+          (
+          M_OTHERACTION,
+          TP->query_cap_name () + " reads from a scroll which then crumbles "
+              "to dust and " + indefinite (thingy->query_short ()) + " " +
+              thingy->query_short () + appears in " +
+              TP->query_possessive () + " hands but " +
+              TP->query_subjective () + " drops it.",
+          ENVTP, TP
+          );
+      }
+
+    TO->remove ();
+
+    return 1;
+    }
+
+OK, this scroll when read clones an item and then disintegrates.  If cloning theitem fails we throw an error (cf man error).  We then try to move it to the
+player.  If that fails we just dump it in the room instead and give appropriate
+messages.  I see:
+
+    As you read from it, the scroll crumbles to dust and an Item appears in your
+    hands.  Unfortunately you drop it.
+
+Everyone else sees:
+
+    Azazel reads from a scroll which then crumbles to dust and an Item appears
+    in his hands but he drops it.
+
+If it succeeds we give different messages.  I see:
+
+    As you read from it, the scroll crumbles to dust and an Item appears in your
+    hands.
+
+Everyone else sees:
+
+    Azazel reads from a scroll which then crumbles to dust and an Item appears
+    in his hands.
+
+Then we nuke the scroll and return.  All done.
+
+One other thing worth noting is the use of message types: M_MYACTION for some-
+thing I do, M_OTHERACTION for something someone else does, M_INFO for something
+that happens incidentally.  These are all relative to the person who is
+*receiving* the message, hence the use of M_OTHERACTION for something I'm doing
+when the message is going to a third party (i.e., everyone else in the room):
+it's only my action for me.  One could have written the message for the item's
+appearance separately, in which case one might have used M_ENV and written one
+message for everyone in the room about a bluish glow appearing in the room and
+the item's appearing or something.
+
+One last thing.  All the code in here I've written as I've gone along.  It
+should be accurate ('cause I am just that good *grins*) but I haven't written
+the rest of the scroll or compiled any of it, so caveat lector. 
+

@@ -1,0 +1,19 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   visible()%^RESET%^
+
+varags int visible(object, object);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Accepts two living objects, and returns 1 if the first object can
+be seen by the second object.
+
+The method that this simulefun checks rank is somewhat obsolete, 
+and it has been retained for backward compatibility only.  The
+check_positions() SimulEfun is of more use.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/interactives/visible.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+check_positions()
+
+Contact the Docs department with any errors in this document. 

@@ -1,0 +1,229 @@
+2) MORE ADVANCED FUNCTIONS
+
+set_overall_ac(5);
+        /* This function gives an overall armour class to the     */
+        /* monster. In this example, every limb would be armour   */
+        /* class 5 (in addition to any armour.). If it is not set */
+        /* this will default to about 1 per  level. (eg a level   */
+        /* 16 monsters would have overall ac 16.                  */
+        /* Its a good idea to set this relative, eg               */
+        /* set_overall_ac(query_ac("head") + 10) rather than      */
+        /* set_overall_ac(5); as that way changes to the default  */
+        /* wont make your monster obsolete.                       */
+
+set_wielding_limbs(({"trunk","left forefoot"}));
+        /* Specifies the limbs in which a monster can wield a     */
+        /* a weapon. This is mostly covered by default when you   */
+        /* do set_body_type (or when it is set to human by        */
+        /* default because you did not specify otherwise.) This   */
+        /* can be useful in non-standard body-types (see later    */
+        /* section), or when you want to give the players a shock.*/
+
+set_ac("left foreleg",10);
+        /* Sets the armour class of a specific limb. This         */
+        /* overrides anything set with set_overall_ac(), or in    */
+        /* add_limb() as long as this is called AFTERWARDS. In    */
+        /* all three of these functions, it is the LAST TO ALTER  */
+        /* THE ARMOUR CLASS OF A LIMB THAT REMAINS IN PLACE.      */
+        /* As above, it is a good idea to set a RELATIVE value.   */
+
+set_roamer(10); OR
+set_roamer(10,({"hills","plains"})); OR
+set_roamer(10,({"!town"}));
+
+        /* Makes the monster a wanderer. The integer is the how   */
+        /* often it moves in heartbeats. Thus in this example,    */
+        /* the monster moves once every 10 heartbeats (20         */
+        /* seconds.) If the optional array is given, then the     */
+        /* monster will only roam into a room if its 'terrain     */
+        /* type' is one of those specified (see room tutorial for */
+        /* a description of terrain types.) If the second form    */
+        /* of the array is used (using things like "!hills")      */
+        /* then the monster can roam anywhere EXCEPT the types    */
+        /* given. It is obviously fairly meaningless to mix the   */
+        /* two types in one array. Thus in the first example, the */
+        /* monster moves once every 10 heartbeats, and can go     */
+        /* anywhere. In the second, it can only roam hills and    */
+        /* plains, whereas in the third, it can roam anywhere     */
+        /* that ISN'T a town.                                     */
+        /* See the Merman at %^GREEN%^/d/sea/mini/merfolk/mon/merman.c%^RESET%^     */
+        /* for an example of a roaming monster who roams only in  */
+        /* the sea or on the coast.                               */
+
+set_max_hp(1000);
+set_max_mp(1000);
+        /* Sets the monsters max hit points and magic points      */
+        /* respectively. The default changes occasionally, but is */
+        /* in the region of 30-40*level + (if level > 10)         */
+        /* 50*(level - 10). Never set this BELOW the default.     */
+        /* I'd recommend using relative values here also.         */
+
+set_hp(500);
+set_mp(200);
+        /* Sets the monsters hit points or magic points. These    */
+        /* can not be above the maximums, and if they are below,  */
+        /* then the monster will slowly heal in real time. This   */
+        /* would allow, for example, a wounded monster.           */
+        /* See %^GREEN%^/d/sea/shipwreck/mon/dyingelf.c%^RESET%^ for an example.    */
+
+
+set_exp(10000);
+        /* Gives the monster experience points. Again, this will  */
+        /* default to the correct values if not set. You may NOT  */
+        /* EVER set this ABOVE the default level. This is         */
+        /* normally used to make some monsters have negligible    */
+        /* experience, to discourage players from attacking them  */
+        /* eg shopkeepers. The player who kills the monster gets  */
+        /* something in the region of one 50th of this amount.    */
+        /* See %^GREEN%^/d/sea/shipwreck/mon/dyingelf.c%^RESET%^ for an example.    */
+
+set_skill("melee",100);
+        /* Gives a monster a skill of some kind. At present, all  */
+        /* monsters get (level * 5) in all skills by default.     */
+
+set_stats("strength",50);
+        /* Sets a stat in a monster. This will default to         */
+        /* level + 5, although, this cannot exceed racial         */
+        /* maximums.                                              */
+
+set_class("cleric");
+        /* This gives the monster a guild. This gives the monster */
+        /* access to the full repetoire of skills and spells that */
+        /* are available for that guild. (eg a warmage monster    */
+        /* could cast fireball! see set_spells() below.           */
+
+set_second_class("warmage");
+        /* Just like Nobles, monsters may have a second guild,    */
+        /* gaining the spell repetoire from both guilds.          */
+
+set_aggressive(10); OR
+set_aggressive((:aggressive_func:));
+        /* The first form of this will make the monster           */
+        /* automatically attack anyone who has a charisma lower   */
+        /* than the given value; in this case 10. The latter form */
+        /* will call the function specified (in this case it is   */
+        /* "aggressive_func" in the current object. The attacking */
+        /* player is passed as an argument to the function. To    */
+        /* make it attack, you would simply return a non-zero     */
+        /* value from the function, with zero meaning it doesn't  */
+        /* attack.                                                */
+
+set_wimpy(20);
+        /* Gives the monster a wimpy value, just like for players */
+        /* In this case the monster will wimpy out at 20% of its  */
+        /* total hit points (subject to wimpy faliure of course!) */
+
+set_wimpydir("out");
+        /* Makes 'out' the preferred direction for wimpying, just */
+        /* as for players. If there is no direction 'out' it will */
+        /* pick one at random from the available list.            */
+
+set_spell_chance(5);
+        /* This is the chance PER ROUND that the monster will use */
+        /* one of its spells if in combat. (see set_spells())     */
+
+set_spells(({"fireball","bolt","heal me","aim for head"}));
+        /* When in combat, and a random number from 1 to 100 is   */
+        /* less than the monsters 'spell_chance', it will use one */
+        /* of the spells listed in this array. Note that this     */
+        /* effectively causes the monster to type the given       */
+        /* given command exactly as if it was a player. These     */
+        /* 'spells' could in fact be anything that the monster    */
+        /* could do, including things like "say you're all gonna  */
+        /* die!", "tell larnen waaaaaaa!" or the like! Note that  */
+        /* if your monster wants to use a spell restricted to a   */
+        /* certain guild, make sure that you have used set_guild  */
+        /* to make it a member of that guild!!                    */
+        /* The Greater Demon at                                   */
+        /* %^GREEN%^/d/drakenwood/sherwood/burial/mon/gdemon.c%^RESET%^ has an      */
+        /* impressive set of spells with a ridiculous spellchance.*/
+
+ set_languages(({"farsi","elephantish","eltherian"}));
+        /* This sets the languages in which the monster is 100%   */
+        /* fluent. This can be important. Suppose a monster is    */
+        /* looking for the word 'quest' to be spoken (see later   */
+        /* on Intelligent Monsters), then if the player 'says' it */
+        /* there will be no problem. But if the player uses speak */
+        /* then it might be mistranslated to something like 'wib'!*/
+        /* Note also, that if the monsters tries to speak in a    */
+        /* language in which it is not fully fluent, the results  */
+        /* can be amusing. "Orc says in farsi: Hello, cabbage     */
+        /* flurbles pink elephants"                               */
+
+ set_lang_prof("farsi",7);
+        /* Makes the monster partially fluent in the language     */
+        /* named. A fluency of 7 means that it can translate 70%  */
+        /* of words correctly.                                    */
+
+set_emotes(10,({
+           "The Elephant trumpets at you!",
+           "Elephant stomps its' feet",
+           "Elephant grins at you"}),0);
+      
+        /* Sets a list of messages that can be displayed to the   */
+        /* player. The number at the beginning is the chance per  */
+        /* heartbeat (2 secs) that it will pick one randomly from */
+        /* the list and display it. The second argument is the    */
+        /* array from which it will choose a message, and the     */
+        /* third is either 0 or 1. 0 if it the messages are to be */
+        /* said when not in combat, or 1 if they are for combat   */
+        /* only. It is common to use this twice for a monster, one*/
+        /* with a 0 at the end, and one with a 1, so the monster  */
+        /* can emote things both in and out of combat. In the     */
+        /* example above, there is a 10% chance per heartbeat,    */
+        /* everything in the same room as the Elephant will see   */
+        /* one of the messages givem, unless the Elephant is in   */
+        /* combat, in which case there will never be any messages */
+        /* (unless a specify a second set_emotes() ending in 1    */
+        /* The Greater Demon at                                   */
+        /* %^GREEN%^/d/drakenwood/sherwood/burial/mon/gdemon.c%^RESET%^ has an      */
+        /* interesting set of emotes for both in and out of       */
+        /* combat.                                                */
+
+
+set_speech(10,"farsi",({"Go away","Dont like you"}),1);
+        /* This is identical to set_emotes, except that instead   */ 
+        /* of the message going straight to the room, in this     */
+        /* case the monster says it, using the speak command, in  */
+        /* the language specified. The 10 stands for 10% as above */   
+        /* and the 0/1 at the end means for peace/combat as       */ 
+        /* before. As an example, if the Elephant randomly picked */  
+        /* the first of its two messages and was in combat,       */ 
+        /* everyone would see: Elephant says in farsi: Go away    */
+
+set_chats_enabled(0)
+set_chats_enabled(1)
+        /* This allows you to turn a monster's speech and emotes  */
+	/* on and off. Set_chats_enabled(0) will make the monster */
+	/* stop emoting or speaking while set_chats_enabled(1)    */
+	/* restart all speaking and emotes.                       */
+
+set("damage type","fire"); OR
+set("damage type",({"fire","magic"}));
+        /* This sets the 'type' for damage that the creature does */
+        /* if not using a weapon. For example, a fire elemental   */
+        /* would do fire damage when it hits, so a creature that  */
+        /* is immune to fire would take no damage.                */
+
+set_aquatic(1);
+        /* This allows a monster to breathe underwater. This can  */
+        /* be quite helpful, allowing you to create fish that     */
+        /* will not drown.                                        */
+        /* See the 
+
+set_mood("happy");
+	/* This sets the mood of the monster which can be seen by */
+	/* players when they glance at the monster, and in there  */
+	/* speech. The mood can be any of those listed in 'help   */
+	/* mood', and can also be a function pointer, as long as  */
+	/* the function returns one of those moods.		  */
+
+set("no steal",1); OR
+set("no steal","Message"); OR
+set("no steal",(: function_pointer :));
+	/* This is the standard way to make a monster unable to   */
+	/* be stolen from. The first version will return a default*/
+	/* message. The second allows you to set your own         */
+	/* message while the third allows you to set a function   */
+	/* pointer that will be called if a player should try to  */
+	/* steal from this monster.                               */

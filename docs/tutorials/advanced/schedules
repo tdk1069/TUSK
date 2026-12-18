@@ -1,0 +1,97 @@
+7) MONSTERS WITH SCHEDULES
+
+Schedules? Absolutely! While certain of the inhabitants of the Realms work
+non-stop, 24 hours a day, 7 days a week, 364 days a year, others have 
+begun to insist that they have more flexible work schedules. Fortunately
+you can create monsters who move around at different times of day, appearing
+in one place at night, another at dawn, another during the day, and yet 
+another at dusk! This process is quite advanced and certainly not something 
+for newbie coders!
+
+RT_TIMEOFDAY
+
+The first thing you will need to do is to understand how RT_TIMEOFDAY works.
+All RT_ functions control how objects load (for a refresher course, see 
+/doc/coding/tutorials/rooms/rooms2). RT_TIMEOFDAY simply tells the mud whether
+or not a monster should load at different times of day. Unlike the other
+RT_ functions, RT_TIMEOFDAY requires four arguments--a 1 if you want the 
+monster to load and a 0 if you do not. The order of the arguments is
+night, dawn, day, dusk.
+
+Thus, the following example loads a monster ONLY at night and at dusk:
+	RT_TIMEOFDAY(1,0,0,1)
+At dawn and during the day, nothing will happen. Similarly, in the following,
+the monster will load ONLY at dawn:
+	RT_TIMEOFDAY(0,1,0,0)
+
+
+NPC_MOVE_D:
+
+Once you have mastered the idea behind RT_TIMEOFDAY, it's time to incorporate
+it with NPC_MOVE_D.
+
+This daemon is part of a 3 part set of modifications which can be added
+to any area to allow monsters to move around according to the time of day.
+Eg Bill the Warrior can be in bed at night, he'll move to his job as a guard
+at dawn and stay there until dusk, before heading to the pub for a drink.
+
+All good stuff! So how do I do it!
+
+There are three things you need to do:
+
+1) Change the add_object in the initial room.
+   You must ensure that the monster ONLY loads at the times he is meant to be
+   there! Use RT_TIMEOFDAY for this :)
+
+2) Create a daemon to track the movements
+   You should #include <std.h> and then inherit NPC_MOVE_D; into a new file.
+   Then make a create function and put the following line for every monster
+   you want it to handle:
+
+   add_npc(mon_fname,({ room_fname1,room_fname2,room_fname3,room_fname4 }));
+
+   Where 'mon_fname' is the FULL path of the monster (eg MONDIR+"orc").
+   Room_fname1 is the FULL path to the room it should be in at night.
+   Room_fname2 ditto for dawn
+   Room_fname3 ditto for day
+   Room_fname4 ditto for dusk
+
+3) Make the monsters register with the daemon
+   So if your daemon is MY_PATH+"daemons/my_daemon", you should put the
+   following in your create function at the end:
+
+   (MY_PATH+"daemons/my_daemon")->register_npc();
+
+Thats it! Your monster will now load only in the rooms it is meant to. And
+when the time of day changes it will move automatically to the new room.
+
+The monster will display a 'Orc leaves' message when it leaves a room and
+a 'Orc arrives' when it arrives in the new room (assuming it is an orc!).
+If the new room doesnt not exist (ie it is not loaded) it will silently
+delete itself.
+
+
+Optional Bit For Techies
+------------------------
+
+You can pass an extra arg to add_line. By default it is 0, but if set to 1
+it lets you handle all the movement and messages yourself. Eg:
+
+add_npc(MONDIR+"guard",({ ROOMDIR+"room1",ROOMDIR+"room2",ROOMDIR+"room3",
+                           ROOMDIR+"room4" }),1);
+
+If set then no movement messages will be displayed and the monster will NOT
+be moved. Instead the following function should be defined in the monster
+and will be called when it is time to move:
+
+void npc_move(object location, mixed new_location)
+
+'location' is the room the monster is currently in (as an object).
+'new_location' is the room the monster is going TO. If it is loaded it
+               will be an object. If not a string filename. You can thus
+               use objectp() to make decisions as to whether to move the
+               monster or dest it (as is the default) is not loaded.
+
+
+Added to tutorials by Moloch (11/04). 
+Most of the content courtesy of Larnen's posts on Wizard's board.

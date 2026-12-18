@@ -1,0 +1,23 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   interact()%^RESET%^
+
+int interact(string substr, string str);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns 1 if there are any occurences of the first parameter in the
+second one, and 0 otherwise.
+
+Very useful to test user input in add_actions, for example if it
+is used to check for "switch" in a "push" add_action, then all sorts
+of input such as "push the switch" would also work.
+
+%^CYAN%^EXAMPLES%^RESET%^
+interact("fish","eat the fish") returns 1.
+interact("horse","cow") returns 0.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/interact.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+sscanf()
+
+Contact the Docs department with any errors in this document. 

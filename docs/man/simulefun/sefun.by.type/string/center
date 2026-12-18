@@ -1,0 +1,15 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   center()%^RESET%^
+
+varargs string center(string, int);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns a string that is centered to the width specified in the second
+argument.  It defaults to 80 if not specified.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/centre.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+centre(), strip_colours()
+
+Contact the Docs department with any errors in this document. 

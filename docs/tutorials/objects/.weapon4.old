@@ -1,0 +1,39 @@
+
+4) MISCELLANEOUS
+
+Weapons can be 'poisoned' by using the function 'add_poisoning(x);'
+Some weapons may start poisoned (by putting add_poisoning() in their
+create() functions, while others can be poisoned by rogues and the like. Each 
+time a poisoned weapon hits, a random amount of poison is transferred from the 
+weapon to the target. Try not to poison blunt weapons - it's a bit illogical!
+
+It is possible to use a COMBINE with weapons, so a different description can be 
+seen depending on the alignment and guild of the player, who is looking at 
+the weapon. It 'is' possible to vary the description with time, but it
+would be pretty unusual! Refer to the rooms tutorial for more information!
+
+Here's a remember to include the following:
+
+#include <comdesc.h>
+#include <defs.h>
+
+set_long(COMBINE( 
+          ({"general_weapon_description. ",
+            DAYCHANGE(),
+            ALIGNCHANGE(),
+            CLASSCHANGE()
+          }) ));
+
+In this way, you can add special messages and hints! For example, a
+warmage looking at a staff might detect that it has magical powers!
+
+Being an object, armour can do all the things that a standard object can do.
+See the tutorial on Objects for details, but examples include:
+
+-  Making it readable
+-  Setting it so only certain people get get/drop it
+-  Give it special properties (via add_action())
+
+Larnen 26/8/94
+Updated by Thom - 10th Jan '98
+

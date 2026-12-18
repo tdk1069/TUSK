@@ -1,0 +1,17 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   process_args()%^RESET%^
+
+mixed *process_args(string str);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Accepts a command-line style argument, processes it and returns an
+array of strings containing the command itself and a further array
+of the command-line arguments.
+
+%^CYAN%^EXAMPLES%^RESET%^
+process_args("rm -rp") returns ({ "rm", ({"r","p"}) })
+process_args("-la hello -p all") returns ({ "hello all",({"l","a","p"}) })
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/interactives/process_args.c
+
+Contact the Docs department with any errors in this document. 

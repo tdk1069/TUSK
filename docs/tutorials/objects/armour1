@@ -1,0 +1,65 @@
+
+9) BASIC ARMOUR
+
+First, add the following two lines:
+
+#include <std.h>
+inherit ARMOUR;
+
+These two lines inherits the standard armour object, and this is what 
+tells the Mudlib that this is a piece of armour. We now delve into the 'create' of the armour:
+
+::create();         
+          /* Make sure you ALWAYS use this!                      */
+
+set_name("cloak");   
+          /* This gives the armour a name, which is how it will  */
+          /* be referred to in the game. e.g. This is the name   */
+          /* in messages like: 'Stab wears cloak'. Do not use    */
+          /* indefinite articles such as 'a', 'an' etc in your   */
+          /* names or short descriptions.                        */
+
+set_id( ({"cloak","grey cloak","elf cloak","grey elf cloak"}) );
+          /* This is the array of names that the player can use  */
+          /* to refer to the cloak. i.e. Instead of just         */
+          /* 'look at cloak', the player could type 'look at elf */
+          /* cloak'. Each of these is called an 'id'.            */
+
+set_short("Grey Elf Cloak");
+          /* This sets the cloak's short description, i.e. the   */
+          /* one seen by a player who looks at her environment   */
+          /* (such as typing 'look' when in a room and the cloak */
+          /* is on the floor, or typing 'inventory'. Again,      */
+          /* don't ever use indefinite articles!                 */         
+
+set_long("The cloak is made of a strange greyish cloth.");
+          /* This is what is seen when the cloak is looked at.   */
+
+set_type("cloak");
+          /* This defines what TYPE of armour the object is. A   */
+          /* player can only wear one type of each armour at a   */
+          /* time on any given limb. See                         */
+          /* /doc/coding/approval/balance/armour for a list of   */
+	  /* armour types that are allowed.                      */
+
+set_subtype("cloth");
+	  /* This sets a subtype for the armour, ie what it is   */
+    	  /* (roughly) made of. The options are 'plate', 'mail'  */
+	  /* 'leather' and 'cloth'. Some classes can only wear   */
+	  /*  some subtypes. This needs only to be set for the   */
+ 	  /* main armour types, ie helmet, armour, gloves and    */
+  	  /* boots. It has no effect on others.                  */
+
+set_level(10);
+	  /* This sets the balance level for the item, which  sets*/
+	  /* sets armour class, weight and value.                 */
+
+This is all that needs to be done to create a basic piece of armour! 
+What follows allows you to add special functions that create great
+pieces of armour that reside on player's want lists. 
+
+Examples of basic armour are numerous, but here's the path to one:
+    %^GREEN%^/d/outlands/lizardmen/obj/armour.c
+
+
+

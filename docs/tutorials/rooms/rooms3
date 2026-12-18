@@ -1,0 +1,161 @@
+
+3) ROOM-SPECIFIC ACTIONS FOR PLAYERS
+
+To those who don't know, the EleMUD Mudlib was updated to a new 
+improved version. The new Mudlib means that we have to approach 
+certain parts of coding in different ways. Function pointers have 
+now become more important and have to be used.  If you don't know 
+what these are, don't worry about it for now, just read the document
+and refer to the "function pointers" tutorial in the advanced section
+when you feel brave enough!
+
+It is likely that in many of your rooms, you will want the player to 
+be able to do more than enter, look at items, maybe hit a monster or 
+two, and then leave. If the room is part of a forest, maybe you'd 
+like them to be able to climb a tree (and then jump out!), drink from 
+a stream, pray at an altar, or the like. To do this you must use the 
+function 'add_action', from inside a function called 'init' which you 
+will put in your room. An example init() looks like this:
+
+void init()
+{
+    ::init();
+    add_action("climb_function","climb");
+}
+
+Create, we know, is called when the room is created. Reset is called 
+every 30 minutes or so. Well init gets called whenever a player (or 
+monster) enters the room. Thus by putting the right function inside 
+init(), any commands the player needs can be automatically 'given' 
+to him/her. Such commands are also automatically removed when they 
+leave. 
+
+In the example above, first of all, ::init() is called. Remember 
+that line of code you put at the top of every room file - 'inherit 
+ROOM'? That line of code tells the mud to import everything found 
+in the file '/std/room.c'. Much like ::create() and ::reset(), 
+::init() calls the 'init' function in that inherited, standard room,
+which has a number of things it has to set up. If you don't do this,
+a lot of things won't work (exits for example!).
+
+Next, it calls the function 'add_action'. Add_action is a function 
+that adds commands onto the player. In this case, it adds the command 
+'climb' onto the player's list, and, when the player types it, it will 
+cause the function 'climb_function' to be called in the room, using 
+the function pointer. You need to define the function 'climb_function' 
+yourself in the room code. It must be of the following format:
+
+int climb_function(string str)
+
+The argument passed to the function is whatever the player typed 
+after the word 'climb', so if the player typed 'climb tree', the 
+value of str will be "tree". The following is an example for 
+climb_function().
+
+int climb_function(string str)
+{
+    if(!str)
+     {
+       return notify_fail("Climb what?\n");              
+           /* Note, when using notify_fail, you must use a      */     
+           /* carriage return (i.e. \n) to end on a new line.   */
+     }
+	   /* If the player didn't type anything after 'climb'  */
+           /* then if(!str) is called; !str meaning the absence */
+           /* of an argument or value.                          */
+    
+   if(str!= "tree" && str!= "trees")
+     {
+       return notify_fail("You cant climb that!\n");
+     }
+           /* The if() tests whether the argument 'str' typed       */
+           /* by the player is tree or trees. If it isn't, then     */
+           /* this if() function is called. If the player typed     */
+           /* an argument and it matched 'tree' or 'trees' then the */
+           /* Mudlib continues on to print out the following message*/
+    
+    message(M_MYACTION,"You climb up the tree.",this_player());
+    message(M_OTHERACTION,TP->query_cap_name()+" climbs up the tree!",TO,TP);
+    TP->move("/d/tree/treetop");
+    return 1;
+}
+
+The value (in this case either '1' or '0') returned by the function 
+is very important, as it tells the mud whether the command was really
+supposed to call THIS function. As an example, there might be a book
+chained down in a room, so you put in a function called 'read'. Great. 
+However, the player might also have several objects on him which 
+contain the command 'read' as well. Maybe a portable book, or a list,
+or the like. So you should always test the argument to try and see 
+if the player meant to 'read' THIS item.
+
+When a function is called by a player command, it should return either 
+1 or 0. A 1 means that this function was the function that the player 
+meant to call, whereas a 0 means the player probably meant something 
+else, or was using it in an ambiguous manner. If, in our example, the 
+player typed 'climb tree', then you can probably bet that he meant to 
+climb the tree, so we would do whatever we want to do to him and 
+return 1. If he or she typed 'climb wall' though, or just 'climb' then 
+its unlikely that he/she meant to climb the tree, so we return 0. 
+
+The default message when a function returns 0 is 'What?' and will be
+displayed when the command that the player typed either did not call
+a function, or when the function (or functions) all returned 0. 
+The mud will try to match the command typed with all the add_actions
+that the player has, until one returns 1, or until there are none 
+left, at which point we get 'What?'. However, you almost always 
+want to give the player some clue what's happening - not just a 
+'What?'. For this, we use notify_fail(), a function that alters
+the default error message. There is additional documentation for 
+notify_fail() at /doc/coding/tutorials/etc/notify_fail.
+
+With this in mind, lets look at our example. First of all, it checks 
+if str has a value. If it does not (i.e. the player typed 'climb' 
+without an argument), then we change the default message to 'Climb 
+what?' and return 0. See how much more user friendly this is than just 
+'What?'. Always try to use notify_fail! (Unless it's a SECRET 
+command :) Next it sees if the player was trying to climb the tree. 
+If they weren't, then it changes the default error message to 'You 
+can't climb that!' and returns 0. This is what the player would see 
+if he typed 'climb sword' or something.
+
+Because it has returned 0, the mud keeps searching for a match for 
+the command 'climb'. If the player has a ladder which also has a 
+'climb' add_action, it will pass to that, and if that 'matches' (i.e. 
+returns 1), then the notify_fail messages set here will never be seen. 
+This is why you should use notify_fail rather than printing a message 
+manually (using message, write etc) and return 1. If you did the 
+latter, you would maybe see something like:
+
+> climb ladder
+You can't climb that!           <from our climb tree function!>
+You climb the ladder.           <from the ladders climb function.>
+
+NOT very professional!
+
+The last part of our function is where we actually make the player 
+climb the tree once we are sure that's what they meant. Because we 
+have moved them, and are sure they meant to do this, we return 1. The 
+mud stops trying to match the command immediately.
+
+Note that init() can contain far more than just add_actions. It is 
+called whenever something enters the room, with the function 
+'this_player()' pointing to the object that just entered. The 
+following is an example. The room will chuck any player who isn't a 
+wizard that enters out to the square. 
+
+void init()
+{
+    ::init();
+    if(!wizardp(this_player()))
+      { 
+         message("my_action","A booming voice resounds: Get thee "
+                 "hence, mortal!!", this_player());
+         this_player()->move("/d/town/square");
+      }
+}
+
+Remember how hard it was to get into the rogue guild? You had to 'jump
+the bar' to get anywhere close. The reason you CAN jump the bar is because
+of an add_action in the room:
+    %^GREEN%^/d/outlands/mini/rads/rooms/bar

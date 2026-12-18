@@ -1,0 +1,17 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   tell_player()%^RESET%^
+
+void tell_player(object ob, string msg);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Send the message in argument "msg" to the interactive object "ob".
+
+NOTE:  This is an obsolete function and will be removed at some 
+       point in the future.  Use the message() efun instead of this.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/interactives/tell_player.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+message(), say(), tell_object(), tell_room(), shout()
+
+Contact the Docs department with any errors in this document. 

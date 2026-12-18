@@ -1,0 +1,9 @@
+random - return a pseudo-random number
+
+int random( int n );
+
+Return a pseudo-random number from the range [0 .. (n -1)] (inclusive).
+
+See also: rand
+
+ Tim Hollebeek  Beek@ZorkMUD, Lima Bean, IdeaExchange, and elsewhere

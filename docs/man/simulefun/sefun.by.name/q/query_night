@@ -1,0 +1,16 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   query_night()%^RESET%^
+
+int query_night();
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns 1 if it is fully night, or else returns 0 if it is day-time
+or in a state of transition.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/time/time.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+date(), day(), month(), year(), minutes(), season(), hour(),
+convert_time(), display_time(), short_time()
+
+Contact the Docs department with any errors in this document. 

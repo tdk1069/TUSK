@@ -1,0 +1,23 @@
+
+10) MISCELLANEOUS
+
+This section contains some little, miscellaneous things that could be of use.
+
+- Death 'shouts'. 
+  You can change the standard messages sent to all users when a 
+  player dies, by adding a function to your monster called 
+  'query_death_shout()'. It takes the player (remember players are
+  classed as 'objects'!) being killed as an argument (defined as 
+  'dead') , and then returns a STRING. It is this string that is 
+  printed instead. The following is an example:
+
+string query_death_shout(object dead)
+   {
+   return dead->query_cap_name()+" gets horribly maimed and eaten " 
+                "by the Great Demon!";
+   }
+
+
+Larnen 31/08/94
+
+Updated by Thom - 11th Jan '98

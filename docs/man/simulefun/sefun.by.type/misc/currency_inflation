@@ -1,0 +1,16 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   currency_inflation()%^RESET%^
+
+float currency_inflation(string type);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the current inflation rate for the money of type passed as an
+argument.  It is determined by the ECONOMY_D, and should constantly be
+changing as money is passed back and forth.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/misc/economy.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+currency_rate(), exchange_value(), currency_weight(), mud_currencies()
+
+Contact the Docs department with any errors in this document. 

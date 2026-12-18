@@ -1,0 +1,12 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   valid_teleport()%^RESET%^
+
+int valid_teleport(object, object);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns 1 if teleportation is valid from the first room object to
+the second room object.  
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/misc/valid_teleport.c
+
+Contact the Docs department with any errors in this document. 

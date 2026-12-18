@@ -1,0 +1,67 @@
+16) VIRTUAL WILDERNESS AREAS
+
+Wildernesses are large areas of terrain, that are all interconncted. Compared
+to a normal virtual area, the only difference is the map file, which is
+considerably simpler than normal. A wilderness map file obeys the same
+basic rules though, and is called 'area.w' instead of the normal 'area.m'.
+
+Here is an example .w file, note that most of the special characters
+from a .m file (eg '(', '+', ')' etc) have the same meanings:
+
+(++++ppp++++)
+(++pppppp+++)
+(+pppffpppp+)
+(+pppffppp++)
+(+++ppppp+++)
+(++++pp+++++)
+
+Instead of map entries like 'rocky:123' which says the room 'tag' is type
+'rocky' and '123' defines the available exits, in a wilderness the single
+character 'p' or 'd' is the room tag, and it automatically connects to
+EVERY adjacent room that is also existant. This allows significantly
+easier to write, more easily visualised and larger maps that with .m's.
+
+In the above example, 'p' may be plains, and 'f' may be forest, giving
+a forest in the middle of some plains. What characters you use are
+completely arbitary however.
+
+Your definitions file should be EXACTLY the same as for normal virtual
+areas. You would thus have entries like:
+
+p:terrain:plains
+p:long:You are on the plains north of Valena, blah blah blah.
+
+etc. Dont forget the tags are arbitary, you dont have to make all forests 'f'
+or plains 'p'. Thus you can build up varied descriptions just like in a normal
+virtual area.
+
+Connecting Wilderness Areas
+---------------------------
+
+It is possible to link adjacent wilderness areas (or indeed normal virtual
+areas, although it makes much more sense for wilderness ones.) Suppose you
+have an area that is 50 by 50. And directly to the south there is another
+that is 50 rooms across, and you want to seamlessly connect them. Now you
+COULD make 50 entries in the connections.db used by the EXIT_D (not described
+here), but that is rather laborious. Admin, however, can define a 'wilderness
+database' in /adm/db which says 'area a is north of area b' or the like.
+
+Then, when the area loads, each room on the boundary will look to see if an
+equivelently numbered room exists in the area on the other side of the boundary
+and if so will automatically create a link. 
+
+Eg if area 'sea' is north of area 'deepsea', and sea is 20 down by 30 across,
+and deepsea is 40 down by 30 across. When deepsea.1.25 loads, it knows that:
+
+a) It is on the north edge of 'deepsea' (as row 1 in the furthest north)
+b) That area 'sea' is to the north of it.
+
+It will thus try and see if there is a room called 'sea.x.25' where x is
+the most southerly row in area sea - in this case 20, so it looks for
+'sea.20.25'. If that room is defined (it doesnt even have to be loaded)
+then an exit is created between the two.
+
+Between these two features, it is possible to create absolutely vast 
+virtual areas. By combining with the Vdesc feature (see next tutorial)
+these huge areas can be interestingly described too - giving us an ideal
+method to make huge linking and filler areas :)

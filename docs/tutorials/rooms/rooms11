@@ -1,0 +1,89 @@
+
+11) ATMOSPHERICS
+
+A system exists whereby rooms can display 'atmospheric' messages to 
+the people in them without any form of trigger from the users. In 
+form, this is similar to 'emotes' on monsters.
+
+Before you can use any of these functions, you must first add the following
+to your file, just after your normal 'inherit ROOM;':
+
+inherit ATMOS;
+
+Next, you must make sure that the atmos code gets triggered. It turns itself
+off when nobody is in the room, and turns itself back on when 'init' is
+called. Because both your normal 'inherit ROOM;' and your new 'inherit ATMOS;'
+definie 'init' functions, you must make sure both get called. If you already
+have defined an init function in your room, change the:
+
+    ::init();
+
+to:
+
+    room::init();
+    atmos::init();
+
+And all will be well. If you have not defined one, just make one that looks
+like this:
+
+void init()
+{
+    room::init();
+    atmos::init();
+}
+
+Looks complicated, but it isnt really. What youre saying here is 'When init()
+is called in this room, call the init function in the standard room via
+'room::init()', and then the init function in the atmos code via 'atmos::init()'
+
+There are 3 commands that you can now use:
+
+set_atmos(int x, string *list, int flag);
+
+The int 'x' is the chance of a message being displayed, and works 
+just like in monsters.  The higher it is, the more chance of a 
+message. Unlike monsters, however, this chance is only checked every 
+20 seconds, instead of every round (2 seconds); so a chance of 100 
+gives a message every 20 secs, a chance of 50 gives one roughly 
+every 40 secs etc.
+
+The list is an array of strings. Every time a message is to be 
+displayed, one is picked randomly from this list.
+
+The final 'flag' is optional. If it is given, and it is non-zero, 
+then instead of choosing the messages randomly, it will start from 
+the very first one in the array, next time the 2nd, then the 3rd etc 
+in order. When it reaches the end, it goes back to the 1st again. 
+This allows you to have chains of events occurring. e.g. 
+
+set_atmos(50,
+       ({"A gust of wind swirls around you.",
+         "The sign creaks as the wind playfully blows against it.",
+         "The air grows still and the rusty hinges of the sign cease"
+         "creaking."}),1);
+
+You can add or remove a message from the END of the list of messages.
+The fact that it is at the end is obviously only important if you 
+have set the flag in set_atmos.
+
+void add_atmos(string new);
+void remove_atmos(string old);
+
+You can also do:
+ 
+    disable_atmos();
+
+This will stop atmos from working in the room until you do an:
+
+    enable_atmos();
+
+To start it off again.
+  
+Obviously, not every room should use this, for set_atmos does take 
+up some extra overhead, but it should be obvious how a few well 
+placed set_atmos' can make players feel that they are in a room that 
+is 'alive', rather than just something that players and monsters 
+fight in.
+
+Aziz Ra'oof's camp in the desert makes good use of set_atmos():
+    %^GREEN%^/d/desert/nomads/rooms/bad1.c

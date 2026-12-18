@@ -1,0 +1,155 @@
+%^CYAN%^Elephant Mudlib Local Function:%^RESET%^   add_eot()
+
+%^CYAN%^SYNTAX%^RESET%^
+
+varargs int add_eot(int tick, int num_ticks, object who, mixed func, int itime,
+		     string message, mixed callback, int stack, string tag)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+The add_eot function is a way to set off 'Effects Over Time', ie things that
+need to repeatedly happen on a regular basis until some end point is reached.
+Classic examples would include a DoT (damage over time) spell, a HoT (heal
+over time), or even poisons. However it is completely generic and can be 
+used for more or less anything.
+
+EoT's are persistent, and will continue to run over logins, but do be aware
+that this means you CANNOT pass args of type object or function pointer in
+the func or callback fields.
+
+It returns a unique handle to the EoT being created, which can be used to 
+query or remove the effect at a later date.
+
+EoT's are designed to run on living objects, so this is not a way to 
+schedule things like atmospheric messages, or actions that are not tied
+to a specific living object. For more general (and longer term) timed events,
+you should take a look at /daemon/event_d.c
+
+%^YELLOW%^Tick%^RESET%^
+The number of seconds between each 'tick' of the effect. This can have a 
+minimum granularity of 0.1 seconds.
+
+%^YELLOW%^Num_ticks%^RESET%^
+The number of ticks that will happen before the effect ceases. So for a 20 
+second effect, ticking every 4 seconds, this would be set to 5.
+
+%^YELLOW%^Who%^RESET%^
+The person (or monster) that the effect is being applied 'as'. This will get
+passed to the effect function as an extra argument at each tick. A damaging
+effect could then use hit_player_as to ensure that the damage gets correctly
+assigned to the right person (and likewise deaths!) This has persistence
+handling built in, so dont worry about the fact its an object.
+
+%^YELLOW%^Function%^RESET%^
+This is what actually causes the effect to happen. It should be an array with
+at least 2 elements; the file in which to call, and the function that should
+be called in that file. Eg
+
+({"/wizards/larnen/daemon/splat_d","splat_player"})
+
+You can optionally pass other arguments to the function too, in which case
+these will be passed first.
+
+In addition the following arguments are called after any you have passed:
+
+* The creature the EoT is being run on.
+* The handle to the EoT (returned when you do add_eot)
+* The number of stacks currently ticking
+* The creature the effect is being done AS
+* The number of remaining ticks (including the current one)
+
+Thus:
+
+({"/wizards/larnen/daemon/splat_d","splat_player",10})
+
+Would do:
+
+"/wizards/larnen/daemon/splat_d"->splat_player(10,victim,handle,stack,who);
+
+You may pass any many extra arguments as you like.
+
+%^YELLOW%^Itime%^RESET%^
+How many seconds into the future is the initial tick. By default it will be 
+in 'tick' seconds time (as passed as arg 2), but using Itime you can set it to
+-1 (so it happens on the next heartbeat), or any time in the future.
+
+%^YELLOW%^Message%^RESET%^
+A message to be displayed when the effect wears off.
+
+If the message is a string, it is displayed to the object upon whom the effect
+is running.
+
+If the message is an array, the 1st element will go to the object, the
+2nd element to the environment of the object (which is optional), and the
+3rd argument to the creator of the effect (if they exist - optional).
+
+%^YELLOW%^Callback%^RESET%^
+This function is called when the effect ends. The format is exactly the same
+as the 'Function' section above.
+
+%^YELLOW%^Stack%^RESET%^
+EoT's are able to stack. When a new EoT is added it checks if there is another
+with the same 'tag' (see below), and if so merges the two. The old one is
+removed, and the new one now starts with an additional stack, up to the
+value passed here. So if you pass '3' as the value for stack, this effect
+can stack up to 3 times. 
+
+The value here only effects the MAXIMUM, each cast will only increase the stack
+by one.
+
+%^YELLOW%^Tag%^RESET%^
+A unique identifier for the effect. This can be used to find the handle of the
+effect using 'query_eot_handle(tag)', but is also used to determine if 2
+EoT's are unique or whether they should stack. Obviously you want this to
+be a very unique value, not just something like "MyPoison".
+
+%^CYAN%^EXAMPLES%^RESET%^
+add_eot(4,10,TP,({"/d/town/daemon/poison","poison_player"}));
+
+add_eot(10,50,ob,({"/wizards/larnen/ob/curse_ob","do_curse",10}),
+        120,"The unease seems to vanish.");
+
+%^CYAN%^Using add_eot in add_buff%^RESET%^
+It is very likely that coders will want to tie their EoT effects to player
+visible buffs much of the time. This isnt quite as trivial as it sounds, as
+EoT's have their own persistence and indeed operate outside of the
+persistent_mods framework. However, Ive written a way to do it.
+
+Add_buff should be called as normal, and  all the normal fields apply as
+before, but you should be aware of a couple of things:
+
+* The 'stack' field stacks the buff, not the EoT. The EoT has its own
+  independent stack field that you will pass in the data (see below). This
+  is because EoTs could stack from multiple sources. Also buffs may contain
+  more than one effect, not just the EoT. If you want the EoT to stack, 
+  you must set so in the data, and it will stack up even if the upper level
+  buff does not.
+
+* The Msg and Callback fields will fire for the Buff AND the EoT. Which means
+  if you have a message when the buff wears off, and pass a message (or
+  callback) to the EoT too, you will get 2 messages. I would recommend just
+  using one or the other.
+
+The 'data' field for a buff EoT is quite complex, but should be a mapping in
+the following form:
+
+([T_EOT:({tick, who, function, itime, msg, callback, stack, tag }) ])
+
+All of these fields must be present, even the normally optional ones. Make sure
+you put a 0 in for any you dont want. Also notice you havent passed the
+num_tick field. This is because an EoT contained in a buff will rely on the
+buff to tell it when to stop. Until the buff is removed the EoT will tick
+endlessly.
+
+In all other ways though it will act like a normal buff. The EoT will vanish
+when the buff is removed, it maintains full persistence etc.
+
+%^CYAN%^SEE ALSO%^RESET%^
+remove_eot
+add_buff
+remove_buff
+
+
+%^CYAN%^LOCATION%^RESET%^
+/std/persistence.c
+
+Contact the Docs department with any errors in this document. 

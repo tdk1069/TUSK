@@ -1,0 +1,34 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   message123()
+
+void message123(array, mixed, mixed, mixed);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+
+This function simulates using the message function three times,
+intending to make passing messages easier in some circumstances.
+
+The first arguement is an array of three messages, for instance:
+({"one","two","three"})
+
+The second arguement is the object/array of objects which will
+see the first message (ie 'one'). This is typically the player.
+
+The third arguement is the 'victim', and the recipient of the
+second message in the array - 'two' in this case. 
+
+The last arguement is the environment, so anyone who is not
+the player or the victim will see this message. 
+
+%^CYAN%^EXAMPLES%^RESET%^
+message123( ({"one","two","three"}),TP,VICTIM,environment(tp) );
+
+The player would see one, the victim two and the room three.
+See 'examples message123'.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/interactives/message123.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+message()
+
+Contact the Docs department with any errors in this document.

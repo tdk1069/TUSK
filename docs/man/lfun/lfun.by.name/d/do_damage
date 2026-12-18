@@ -1,0 +1,11 @@
+Elephant Mudlib living lfun: do_damage()
+
+varargs int do_damage(string limb, int damage, int flag)
+
+This function is in living objects.  It causes "damage" hit points of damage
+to the "limb" specified, and also to the general hit points of the living 
+object.  Also causes the status report to be given to the object, unless the
+optional flag is set.
+
+See also: add_hp()
+Defined in /std/living/combat.c

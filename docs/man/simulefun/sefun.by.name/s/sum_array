@@ -1,0 +1,22 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   sum_array()%^RESET%^
+
+mixed *sum_array(mixed *);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+This simulefun will return the value which is obtained by summing all the
+individual elements of the argument array. Arrays of ints, floats, arrays,
+mappings and strings are all valid. Note that implode is quicker for doing
+string array compaction however.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/array/sum_array.c
+
+%^CYAN%^EXAMPLES%^RESET%^
+sum_array( ({1,2,3,4}) ) returns 10
+sum_array( ({ ({1,2,3}),({4,5,6}) }) ) returns ({ 1,2,3,4,5,6 })
+sum_array( ({ (["a":1]), (["b":2]) }) ) returns (["a":1,"b":2])
+
+%^CYAN%^SEE ALSO%^RESET%^
+implode()
+
+Contact the Docs department with any errors in this document. 

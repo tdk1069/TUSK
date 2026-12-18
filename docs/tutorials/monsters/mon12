@@ -1,0 +1,154 @@
+12) WAITERS AND BARKEEPS
+
+
+Waiters, waitresses, and barkeepers are a vital presence on Elephant 
+Mud. In general, they shouldn't be TOO common, but certainly major 
+villages are going to have a place where citizens can gather for food.
+This tutorial explains what it takes to create a barkeeper or other
+food service personnel.
+
+First, you need to include this line: 
+   
+    inherit BARKEEP;
+
+This tells the mud that the following monster serves food and/or 
+drink and does all the nice things that Elephant Mud barkeepers 
+do.
+
+Waiters, waitresses, and barkeepers require all the basic stuff
+in any monster - they need set_name(), set_short(), set_long(),
+etc. In addition, however, they require certain other elements.
+First, they need to know what pub they work in so they can 
+appropriately greet travelers:
+ 
+     set_pub_name("Moloch's Wine Bar for Sophisticated Fighters");
+
+We also must set the currency that the barkeep trades in:
+     
+     set_currency("silver");
+
+Waiters who know what pub they work in and what sort of money to 
+use don't do us much good, however, unless they have something 
+to sell! So put your culinary cap on and get creative. Menus require
+each of the following things. We'll go into detail on each, but it
+will be easiest to list them all at once:
+
+     set_menu(({array of items for sale}),({array of types}),
+         ({array of prices}));
+     set_my_mess(({array of messages to the person who eats the food}));
+     set_your_mess(({array of messages to people in the same room as 
+         the person eating the food}));
+     set_menu_short(({array of set_shorts for the food/drink items}));
+     set_menu_long(({array of set_longs for the menu items}));
+     set_menu_id(({array of arrays corresponding to the ids of the
+         menu items}));
+     set_empty_container(({array of names of empty containers}));
+
+Now, let's look at each of these one at a time before creating a 
+simple barkeeper. In set_menu() we give first an array of the 
+things that the restaurant serves (these are the names people will see
+when they type 'list' in our restaurant and should correspond to the
+set_short() of the items that will be sold). Then we tell the mud
+what type of item it is ("food","drink","alcoholic","caffeine"), and 
+finally how much each item costs:
+
+     set_menu(({"California Zinfandel","Crackers"}),({"alcoholic",
+         "food"}),({75,15}));
+
+This will create two items on the menu - a California Zinfandel that 
+is alcoholic of strength 75 and a Crackers that is type food 
+of strength 15. The strength of the food determines how much 
+damage it can heal. The cost of the food is calcuated direcly from
+its strength. Note that position 0 corresponds in each array
+as does position 1, etc. 
+
+The next items, set_my_mess() and set_your_mess() do just what they
+look like - they provide the messages that occur when someone drinks/eats
+the item:
+
+     set_my_mess(({"You drink a nice glass of Zinfandel.","You munch on "
+         "some tasty crackers."}));
+     set_your_mess(({"drinks a nice glass of Zinfandel.","munches some
+         crackers."}));
+
+Note that once again the positions in the arrays correspond - position
+0 is for our wine, position 1 for our crackers. Next we use set_menu_short()
+to define the set_short() for each item that the waiter sells. Similarly,
+set_menu_long() defines the set_long() for each item:
+
+     set_menu_short(({"California Zinfandel","Crackers"}));
+     set_menu_long(({"A glass of ruby red zinfandel made from the finest "
+         "grapes harvested in California.","A small packet of crackers "
+         "perfect for cleansing the pallet."}));
+
+Next we use set_menu_id() to define an array of words and phrases that
+will make up the set_id(({})) of each item on the menu. Note that in 
+this case, we are writing an array of arrays:
+
+     set_menu_id(({
+         ({"wine","zinfandel","california zinfandel","glass of wine"}),
+         ({"crackers","packet of crackers"})
+         }));
+
+As with the other items, the array in position 0 must correspond to our
+zinfandel and the array in position 1 must correspond to our crackers. 
+Finally, we use set_empty_container() to define the empty containers left
+after a player drinks something. This is only necessary for drinks. If 
+your waiter sells only food, you won't need a set_empty_container(). If
+it sells both, use a 0 for food:
+
+    set_empty_container(({"Empty glass",0}));
+
+Our wine will now leave an empty glass, but our crackers are environmentally
+friendly and leave no empty container. We now have written all the code
+for a functional waiter:
+
+    #include "../include/include.h"
+
+    inherit MONSTER;
+
+    void create()
+
+   {
+        ::create();
+        set_name("Frenchie");
+        set_id(({"frenchie","frenchie the waiter"}));
+        set_short("Frenchie the Waiter");
+        set_long("Frenchie serves nice American wine to fighters from the "
+            "Middle Ages");
+        set_race("gnome");
+        set_pub_name("Moloch's Wine Bar for Sophisticated Fighters");
+        set_currency("silver");
+        set_menu(({"California Zinfandel","Crackers"}),({"alcoholic",
+           "food"}),({75,15}));
+        set_my_mess(({"You drink a nice glass of Zinfandel.","You munch on "
+           "some tasty crackers."}));
+        set_your_mess(({"drinks a nice glass of Zinfandel.","munches some "
+            "crackers."}));
+        set_menu_short(({"California Zinfandel","Crackers"}));
+        set_menu_long(({"A glass of ruby red zinfandel made from the finest "
+            "grapes harvested in California.","A small packet of crackers "
+            "perfect for cleansing the pallet."}));
+        set_menu_ids(({
+           ({"wine","zinfandel","california zinfandel","glass of wine"}),
+           ({"crackers","packet of crackers"})
+           }));
+        set_empty_container(({"Empty glass",0}));
+        set_level(10);
+        set_gender("male");
+        set_class("rogue");
+    }
+
+One final bit that can be fun and useful. Some items (or all) can be
+made as 'eat in' only (i.e. the player has to eat the food in the restaurant
+and cannot take it with him). This is quite simple to do. In your set_menu()
+function, add a fourth array that consists either of 0s or 1s. 0 means that
+the item is take-out while 1 means it is eat-in only:
+
+     set_menu(({"California Zinfandel","Crackers"}),({"alcoholic","food}),
+         ({75,15}),(({0,1})));
+
+Now our wine can be taken out, but the crackers must be eaten in the restaurant.
+
+A live waiter who uses both eat-in and carry-outs is Martin the Waiter in Newbieland:
+%^GREEN%^/d/newbie/hermit/mon/martin.c%^RESET%^

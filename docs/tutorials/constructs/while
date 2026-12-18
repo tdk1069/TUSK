@@ -1,0 +1,99 @@
+                        %^GREEN%^Understanding the 'while' loop
+
+This tutorial looks at a single example of a 'while' loop. Not intended
+as technical documentation, it instead seeks to show exactly what
+happens during the loop. For technical info, see 
+%^GREEN%^/doc/coding/lpc/constructs/while%^RESET%^.
+
+For an example of the 'while' loop, we will use a quiver from the 
+cardin's area. This nice leather quiver comes fully equipped with
+a full set of arrows, and if you call now we'll even throw in a 
+free bow string! Oh, wait - tutorial, not salespitch. But, have
+you ever wondered how the mud knows how many arrows to put in a
+quiver when it loads? Certainly we could do something like:
+
+	add_object(OBDIR+"arrow");
+	add_object(OBDIR+"arrow");
+	add_object(OBDIR+"arrow");
+	add_object(OBDIR+"arrow");
+	add_object(OBDIR+"arrow");
+	add_object(OBDIR+"arrow");
+	add_object(OBDIR+"arrow");
+
+But that would be immensely annoying. Instead, this quiver uses a 
+while loop. Let's take a look at the code:
+
+inherit QUIVER;
+
+%^GREEN%^int num;
+
+void create()
+{
+  ::create();
+%^GREEN%^  num=15;
+  set_name("quiver");
+  set_id( ({"leather quiver","quiver","large black quiver",
+            "Large Black Quiver","black quiver","large quiver"}) );
+  set_short("Large Black Quiver");
+  set_long("This quiver has been made from leather which over "
+           "time has become quite soft and worn, making it look "
+           "quite comfortable. It has been dyed black so as not to "
+           "stand out while stalking ones target.");
+  set_weight(350);
+  set_value(100);
+  set_max_capacity(2000);
+%^GREEN%^  while(num--) new(OBJ"arrow")->move(TO);
+}
+
+The parts we will be interested in are highhlighted in green. Before the
+create() function, Eversor has declared int num. Within the create(),
+he then declares 'num = 15.' This variable will be used in the 'while'
+loop.
+
+It is the 'while' loop at the very end that adds the arrows to the quiver.
+There are two parts to the loop. The first part, '%^GREEN%^while(num--)%^RESET%^', checks
+to see if the loop will continue or not. If whatever is contained within
+the parentheses is anything other than 0, mud will continue on to the
+second part of the loop, the code that is executed - in this case
+'%^GREEN%^new(OBJ"arrow")->move(TO)%^RESET%^'. This code creates one arrow and moves it into
+the quiver. The mud then runs the loop again.
+
+Since we declared 'num = 15' at the beginning of our quiver, when the mud
+first gets to 'if(num--)', the loop will continue because num is equal to
+15 which is, quite obviously, not 0. After it creates the first arrow, the
+mud then runs the code again. Here is why the '--' part is so important. 
+When the mud first encountered 'while(num--)', not only did it check to
+see that 'num' was something other than 0, it subtracted 1 from whatever 'num' 
+was. Using your stellar math skills, you should correctly deduce that if 'num'
+was 15 and we subtracted 1, num now equals 14. Since 14 is not 0, the mud 
+executes the code to put another arrow in the quiver and then returns to the 
+beginning of the loop. Since num now equals 13 and 13 isn't 0, we add another
+arrow and so on until 'num = 0'. At that point, the loop stops, and we have 
+successfully added 15 arrows to the quiver.
+
+Several further points about 'while.' First, it is %^RED%^IMPERATIVE%^RESET%^ that
+at some point the first part of the loop will evaluate to 0. Why? Imagine our
+quiver again. We declared 'num = 15'. If, when we got to the loop, we simply
+had '%^GREEN%^while(num) new(OBJ"arrow")->move(TO)%^RESET%^, imagine what would
+happen. Since the '--' has been left off, 'num' will ALWAY equal 15. If it 
+always equals 15, then it can never equal 0, and the loop will go on 
+indefinitely. This would be very very very bad, at best creating a horrible 
+bug and at worst breaking the mud. Since 'while' has this potential to do 
+very bad things, at least one very wise wizard has suggested using a 'for' 
+loop instead if at all possible.
+
+Second, the code that is executed can be far more complicated than simply
+adding an arrow to a quiver. If your code is more than a single line, you
+will need to put it in curly brackets {}. Consider the following:
+
+int num = 10;
+while(num--)
+{
+    object monster = new(MONDIR+"gremlin");
+    monster->move(environment(find_player("moloch")));
+    monster->command("bite moloch");
+}
+
+This would create 10 Gremlins, each of which would be moved to wherever
+Moloch is and each of which would then bite Moloch. Obviously this
+would be a very, very, exceedingly foolish thing to code.

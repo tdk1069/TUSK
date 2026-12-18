@@ -1,0 +1,33 @@
+%^CYAN%^Elephant Mudlib Local Function:%^RESET%^   query_reset_object()%^RESET%^
+
+object query_reset_object(int index)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+This simulefun is used in conjunction with add_object. When add_object
+creates a new object in the reset of the room it is in, the actual
+object reference of the created object is stored, and can be retrieved.
+That is the function of query_reset_object. This way, you can use the
+functionality of add_object() without losing the ability to know what
+your object reference is, and thus without losing the ability to do
+other actions upon it.
+
+Query_reset_object takes a single argument, this being the 'index' into
+the list of objects created in this room via add_object. Finding this
+index is easy....add_object actually returns it. Additionally, if you
+only have one add_object() in a room, this index will always be 0, and 
+thus you can do query_reset_object(), with no argument passed.
+
+Dont forget, that the object this returns will change each time it is killed
+and reset. You cannot just store it once in create and use it thereafter.
+
+%^CYAN%^EXAMPLES%^RESET%^
+x = add_object(MONDIR+"orc","A large orc enters.",RT_TRACK);
+ob = query_reset_object(x);
+
+%^CYAN%^SEE ALSO%^RESET%^
+add_object()
+
+%^CYAN%^LOCATION%^RESET%^
+/std/add_object.c
+
+Contact the Docs department with any errors in this document. 

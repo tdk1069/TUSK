@@ -1,0 +1,60 @@
+
+5) MONSTERS IN TEAMS
+
+Ever wondered why Mr Troll stands idly by while you kill Mrs Troll? Why can't
+monsters defend each other if attacked?  Well....in fact they can!
+
+Players can be in parties in order to work together. Monsters can also
+be in parties (we'll come to those later!), but can also be in what are
+called 'bands'. Bands are a way for monsters to share attackers. So, when
+a player attacks a monster, every other monster in the same band is considered
+to have been attacked as well!
+
+Putting a monster in a band is very simple - just add 'set_band("band name")'
+to the monsters create() function. For example, if you wanted your band to
+be 'Killer Gibbons Ahoy' youd do:
+
+    set_band("Killer Gobbons Ahoy");
+
+In your create. Try and pick original band names, as they must be unique across
+the entire mud.
+
+Bands can really make your areas leap out at players, as non-aggressive monsters
+suddenly leap to the attack when their friends are threatened!
+
+In addition, monsters can be in parties, just like a player. However, these
+should be rare, and exist for one purpose only - to allow monsters to be in
+ranks, just like players can.
+
+Before trying to do anything with ranks, it is vital you understand how they
+do and do not work, or you will spend many hours trying to debug a problem
+in your code when in fact youve just not understood how the system works!
+Reading 'help ranks' is a must.
+
+Before monsters can use ranks, you must set up a party for them. You do
+this exactly as you do for set_band() above, by putting it in their
+create, eg:
+
+    set_party("Larnens party 'O OrcDoom");
+
+Again, please keep the names unique!
+
+Once they are in the party, you can call the function 'party_retreat' in
+a monster to make it retreat a rank, and 'party_advance' to move forward
+one. You can call 'query_rank()' in a monster to see what rank it is in
+(the rank nearest its enemies is rank 0, the first rank back is rank 1 etc).
+
+Why might you want to do this? Well you could put two huge hulking and
+very powerful fighters in the way of a spindley mage who throws spells
+at the players with glee. Spells arent effected by ranks, but the players
+had better have bows, spells or long weapons like halberds if they want
+to get at the mage without having to hack their way through the fighters
+first.
+
+You could also potentially use this to make a monster shelter behind 
+guardians that cannot be harmed while the caster lives - or any number
+of other ideas.
+
+The temple guards in Drow City function in a band - see their code at
+%^GREEN%^/d/underdark/drow/drow/mon/tguard.c%^RESET%^. Just don't get 
+confused by all the extra code Larnen put in these monsters!

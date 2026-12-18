@@ -1,0 +1,10 @@
+group_coords - divides a set of points into groups which are all connected.
+
+mixed *group_coords (mixed *, int);
+
+Takes an array of points and a number giving the number of dimensions of the
+points, with which all points must correspond.  Returns an array of arrays of
+points where each element of the array is a group of points which are all
+connected to each other but discrete from the points in all the other groups.
+
+See also: get_adjacent, get_connected.

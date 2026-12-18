@@ -1,0 +1,92 @@
+		%^GREEN%^Armour Mitigation Values
+		%^GREEN%^========================
+
+%^CYAN%^Overview%^RESET%^
+The way that armour mitigates damage is reasonably complex to work out in
+your head, but quite simple in practice.
+
+When a player takes damage, any resistances to that damage are checked for
+and modifieres applied. Whatever is left then gets mitigated by armour (normal
+physical damage) or just by magical armour (magic damage).
+
+Mitigation is a sliding non-liner scale. What that means in practice is the
+higher your ac gets, the less additional mitigation the next point of armour
+will provide. This is to allow us to ensure that players can not easily 
+'max out' their mitigation at 100% while simultaneously letting it build
+up quickly for lower levels.
+
+The basic mitigation table is as follows:
+
+Ac: 0, Resist: 0.000000
+Ac: 10, Resist: 8.413952
+Ac: 20, Resist: 15.975437
+Ac: 30, Resist: 23.245409
+Ac: 40, Resist: 30.332312
+Ac: 50, Resist: 37.286125
+Ac: 60, Resist: 44.135693
+Ac: 70, Resist: 50.899757
+Ac: 80, Resist: 57.591484
+Ac: 90, Resist: 64.220596
+Ac: 100, Resist: 70.794579
+
+You can calculate a specific mitigation value via the following forumla:
+
+Resist = pow(Ac,0.925);
+
+In addition to these a level based scaling factor is applied. This ensure that
+newbies dont get hammered with their very low resists. This scaling factor is:
+
+Bonus Resist = 40 - level
+
+Thus:
+
+Level          Bonus Mitigation
+5                   35%
+10                  30%
+15                  25%
+20                  20%
+25                  15%
+30                  10%
+35                  5%
+40                  0%
+
+The two are then combined to give the overall damage mitigation provided.
+
+%^CYAN%^Examples%^RESET%^
+Fred the Warmage is level 26 with ac 20. His total mitigation is:
+
+16% (armour) + 14% (level) = 30%
+
+Jim the Warrior is level 30 with ac 65. His total mitigation is:
+
+44% (armour) + 10 (level) = 54%
+
+Newbie Bunyip the Boy is level 2 with ac 4. His total mitigation is:
+
+4% (armour) + 38% (level) = 40%
+
+As you can see the newbie is taking less damage than the higher level mage,
+but as his level increases this damage will steadily rise unless he keeps his
+armour rising at the same rate.
+
+An astute observer will notice that once Shroud is taken into consideration,
+the Warmage and the Warrior are both hitting a total damage taken of 46%.
+This is deliberate - we want the damage taken by people using all their skills,
+maxxing their armour etc to be comparable. Of course, different classes will
+have additional abilities to increase or decrease these numbers.
+
+%^CYAN%^Why are we doing this?%^RESET%^
+A few reasons, some of which I mentioned on the main board. But fundamentally
+its to do with scalaing and predictability. At present by going for a monster
+a couple of levels below you, you can vastly reduce the damage taken, which
+we do not really like.
+
+Secondly its hard to model the old system as a wizard. Under the new - if you
+double the damage done, you double the damage taken. Easy. If you add 5% more
+resistance, the target takes 5% less damage. Easy. You dont get situations
+where the damage goes tickle, tickle, tickle, MASSACRE which can occur now.
+
+Finally this change opens the door on other projects which will depend on a 
+more predictable (as a wizard) damage system.
+
+Larnen 8/6/2010

@@ -1,0 +1,18 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   event_pending()%^RESET%^
+
+varargs int event_pending(object ob, int id);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Returns the id of the first of any queued events for the object in question,
+and 0 otherwise.  If the second parameter is specified, then the search
+is narrowed to that particular event only.  This is useful if there are
+multiple events on the object, and you need to check if a particular one
+has occured or not.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/time/events.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+event(), event_with_ob(), cancel_event()
+
+Contact the Docs department with any errors in this document. 

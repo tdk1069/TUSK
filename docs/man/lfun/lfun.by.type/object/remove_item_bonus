@@ -1,0 +1,28 @@
+%^CYAN%^Elephant Mudlib Local Function:%^RESET%^   remove_item_bonus()
+
+%^CYAN%^SYNTAX%^RESET%^
+
+vod remove_item_bonus(int handle)
+
+%^CYAN%^DESCRIPTION%^RESET%^
+This function allows you to remove an item bonus from an object. It will also
+remove any bonuses that have already been applied by it. Once done, the 
+object will no longer add the bonus on wield/wear
+
+The handle is the value returned by add_item_bonus
+
+%^CYAN%^EXAMPLES%^RESET%^
+
+remove_item_bonus(171);
+
+%^CYAN%^SEE ALSO%^RESET%^
+add_item_bonus
+add_persistent_mod
+remove_persistent_mod
+add_buff
+remove_buff
+
+%^CYAN%^LOCATION%^RESET%^
+/std/item_bonus.c
+
+Contact the Docs department with any errors in this document. 

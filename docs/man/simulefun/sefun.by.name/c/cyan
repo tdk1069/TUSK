@@ -1,0 +1,17 @@
+%^CYAN%^Elephant Mudlib SimulEfun:%^RESET%^   cyan()%^RESET%^
+
+string cyan(string);
+
+%^CYAN%^DESCRIPTION%^RESET%^
+Return the input string with the correct ansi colour sequence to
+display the string in cyan colour.
+
+%^CYAN%^LOCATION%^RESET%^
+/adm/obj/sefun/string/ansi.c
+
+%^CYAN%^SEE ALSO%^RESET%^
+ansi_item(), ansi_inventory(), inverse(), bold(), underscore(), cls(),
+clear_line(), cursor_up(), red(), blue(), yellow(), green(),
+magenta(), erase_line()
+
+Contact the Docs department with any errors in this document. 

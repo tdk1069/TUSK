@@ -1,0 +1,62 @@
+%^CYAN%^Elephant Mudlib Lfun:%^RESET%^ hit_player()
+
+varargs int hit_player(string limb, int damage, int type, int flags, 
+			string name, float aggro, float cast_time)
+
+Does 'damage' points of damage to the targets total hp and to his/her 'limb'.
+It then checks whether they should be dead, or if not, whether they should
+wimpy out.
+
+The int type is optional. If included, it defines the type or types of
+damage being done as a bit-mask. For instance, damage from a flaming sword
+would be specified as:
+
+    DAMAGE_BLADE | DAMAGE_FIRE
+
+This will then adjust the damage according to any resistances the target may
+have, and any armour currently worn.  To use damage-types, include
+damage_types.h. See this file for the complete list of damage types.
+
+You can modify the behaviour of this function by using flags. To do this,
+first #include <hit_player.h> and you can then use the following:
+
+HP_STATUS: No status message is displayed for the target as the damage is taken.
+HP_WIMPY:  No wimpy check will be made as the damage is taken.
+HP_ARMOUR: Damage will ignore non-magical armour.
+
+If you wish to use more than one of these (eg no status message AND ignores
+armour) then list the ones you want, seperated by '|', ie:
+
+HP_STATUS | HP_ARMOUR;
+
+The optional argument 'name' allows the damage profiling system to have a
+readable name to associate this damage with. If none exists it will use
+either query_spell_name() or the filename of the ability generating it.
+
+Next, if the optional arg 'aggro' is set, the damage done will be multiplied
+by this when generating threat. Thus if you pass '2.0' it will do double
+threat, while 0.5 would do half.
+
+The final also optional arg is 'cast_time'. This is used purely in DpCT
+calculations (Damage per Cast Time) in Recount, and only needs to be specified 
+for non class spells that are castable by players (VERY rare), or in EoT's 
+that do damage. An EoT that ticks 10 times would incorrectly record 10 times
+the cast time (and so appear to have a lower DpCT). So in an EoT effect that
+damage a player either directly or via another function it is advised to 
+pass cast_time as the actual time required to use the ability/spell divided
+by the number of ticks. Thus a spell that takes 2s to cast and ticks 5
+times would have cast_time set at 0.4.
+
+%^CYAN%^LOCATION%^RESET%^
+/std/living/combat.c
+
+%^CYAN%^EXAMPLES%^RESET%^
+hit_player("head",10);
+hit_player("left arm",10, DAMAGE_BLADE | DAMAGE_FIRE;   // A flaming sword!
+hit_player("head",10,0,HP_ARMOUR); // Normal damage but through armour
+hit_player("head",10,DAMAGE_FIRE ,HP_ARMOUR | HP_WIMPY);
+                        // Fire damage, ignores armour and doesnt cause wimpy
+
+%^CYAN%^SEE ALSO%^RESET%^
+hit_player_as(), do_damage(), get_net_damage()
+
